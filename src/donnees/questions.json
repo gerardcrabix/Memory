@@ -21,81 +21,81 @@
   },
   {
    "id": "f-oubli-1",
-   "question": "Quel chercheur du XIXe siècle a mesuré sa propre vitesse d’oubli ?",
+   "question": "Vous apprenez lundi un code d’accès que vous n’utiliserez que dans un mois. Que faites-vous ?",
    "options": [
     {
-     "texte": "Hermann Ebbinghaus",
+     "texte": "Je le redis de tête mardi, puis en fin de semaine, puis plus tard",
      "juste": true
     },
     {
-     "texte": "George Miller",
+     "texte": "Je le relis dix fois lundi soir",
      "juste": false
     },
     {
-     "texte": "Tony Buzan",
+     "texte": "J’attends la veille pour le relire",
      "juste": false
     }
    ],
-   "explication": "Miller a travaillé sur la mémoire de travail, Buzan sur la carte heuristique."
+   "explication": "Plusieurs rappels espacés freinent l’oubli."
   },
   {
    "id": "f-oubli-2",
-   "question": "Stanislas Dehaene décrit quatre conditions pour bien apprendre. Laquelle de ces propositions n’en fait pas partie ?",
+   "question": "Vous vous testez sur une liste et vous vous trompez sur un mot. Que faire tout de suite ?",
    "options": [
     {
-     "texte": "Relire plusieurs fois",
+     "texte": "Regarder la bonne réponse, renforcer l’image, puis réessayer plus tard",
      "juste": true
     },
     {
-     "texte": "Être attentif",
+     "texte": "Passer au mot suivant sans vérifier",
      "juste": false
     },
     {
-     "texte": "Être corrigé après une erreur",
+     "texte": "Arrêter la séance pour aujourd’hui",
      "juste": false
     }
    ],
-   "explication": "Les quatre conditions sont l’attention, l’engagement actif, le retour sur erreur et la consolidation."
+   "explication": "Une erreur corrigée aussitôt devient un appui."
   }
  ],
  "theorie": [
   {
    "id": "f-theorie-0",
-   "question": "Un groupe relit un texte, un autre se teste dessus sans le revoir. Une semaine plus tard, quel groupe s’en souvient le mieux ?",
+   "question": "Vous avez dix minutes pour préparer une présentation de la semaine prochaine. Quel usage est le plus efficace ?",
    "options": [
     {
-     "texte": "Celui qui s’est testé",
+     "texte": "Lire une fois, puis redire le plan sans regarder",
      "juste": true
     },
     {
-     "texte": "Celui qui a relu",
+     "texte": "Lire trois fois de suite",
      "juste": false
     },
     {
-     "texte": "Les deux à égalité",
+     "texte": "Recopier le texte proprement",
      "juste": false
     }
    ],
-   "explication": "Résultat de Roediger et Karpicke (2006) : se tester aide à retenir plus longtemps."
+   "explication": "L’effort de rappel fixe mieux que la relecture."
   },
   {
    "id": "f-theorie-1",
-   "question": "Un groupe relit un texte, un autre se teste dessus. Cinq minutes plus tard, quel groupe s’en souvient le mieux ?",
+   "question": "Pendant un rappel, un point ne revient pas. Quelle conduite vous fait le plus progresser ?",
    "options": [
     {
-     "texte": "Celui qui a relu",
+     "texte": "Chercher quelques secondes avant de regarder la réponse",
      "juste": true
     },
     {
-     "texte": "Celui qui s’est testé",
+     "texte": "Regarder immédiatement la réponse",
      "juste": false
     },
     {
-     "texte": "Les deux à égalité",
+     "texte": "Sauter ce point définitivement",
      "juste": false
     }
    ],
-   "explication": "Relire gagne à très court terme, puis perd l’avantage. C’est ce qui trompe."
+   "explication": "La recherche, même infructueuse, prépare la mémoire à retenir la réponse."
   },
   {
    "id": "f-theorie-2",
@@ -248,30 +248,22 @@
   },
   {
    "id": "f-acronymes-1",
-   "question": "Dans la phrase « Mon Vieux, Tu M’as Jeté Sur Une Nappe », chaque initiale donne une planète, en partant du Soleil. Laquelle correspond à « Jeté » ?",
+   "question": "Fabriquez l’acronyme de votre liste de courses : quel mot forment les initiales, dans l’ordre ?",
    "reponses": [
-    "Jupiter"
+    "sel"
    ],
-   "explication": "Mercure, Vénus, Terre, Mars, Jupiter, Saturne, Uranus, Neptune."
+   "explication": "S, E, L : un mot prononçable retient les trois articles.",
+   "memoriser": "Courses, dans l’ordre : Savon, Éponges, Lait."
   },
   {
    "id": "f-acronymes-2",
-   "question": "« Mon Vieux, Tu M’as Jeté Sur Une Nappe » : comment appelle-t-on une phrase dont les initiales aident à retenir une liste ?",
-   "options": [
-    {
-     "texte": "Un acrostiche",
-     "juste": true
-    },
-    {
-     "texte": "Un acronyme",
-     "juste": false
-    },
-    {
-     "texte": "Une rime",
-     "juste": false
-    }
+   "question": "Votre acronyme est PAF. Quel est le deuxième article de la liste ?",
+   "reponses": [
+    "ampoules",
+    "ampoule"
    ],
-   "explication": "L’acronyme est un mot (OTAN), l’acrostiche une phrase."
+   "explication": "Dans PAF, le A donne « ampoules ».",
+   "memoriser": "Le mot PAF : Piles, Ampoules, Fusibles."
   }
  ],
  "chaine": [
@@ -453,21 +445,21 @@
  "vocabulaire": [
   {
    "id": "f-vocabulaire-0",
-   "question": "En espagnol, que veut dire « ventana » ?",
+   "question": "Dans la langue inventée que vous venez d’apprendre, que veut dire « brilvo » ?",
    "reponses": [
-    "fenêtre"
+    "valise"
    ],
-   "explication": "Le vent entre par la fenêtre.",
-   "memoriser": "Espagnol : « ventana » veut dire « fenêtre ». Pour s’en souvenir : le vent entre par la fenêtre."
+   "explication": "Le mot-clé « brille » éclaire la valise.",
+   "memoriser": "« brilvo » veut dire « valise ». Image : une valise qui brille et s’envole."
   },
   {
    "id": "f-vocabulaire-1",
-   "question": "En espagnol, que veut dire « cama » ?",
+   "question": "Dans la langue inventée que vous venez d’apprendre, que veut dire « gorvane » ?",
    "reponses": [
-    "lit"
+    "marteau"
    ],
-   "explication": "Un camarade dort dans votre lit.",
-   "memoriser": "Espagnol : « cama » veut dire « lit ». Pour s’en souvenir : un camarade dort dans votre lit."
+   "explication": "« Gorge » fait penser à « gorvane » : le marteau dans la gorge.",
+   "memoriser": "« gorvane » veut dire « marteau ». Image : un marteau chatouille la gorge d’une vanne."
   },
   {
    "id": "f-vocabulaire-2",
@@ -520,22 +512,13 @@
   },
   {
    "id": "f-regrouper-2",
-   "question": "Combien d’éléments nouveaux peut-on garder en tête à la fois, selon le chercheur Nelson Cowan (2001) ?",
-   "options": [
-    {
-     "texte": "Environ 4",
-     "juste": true
-    },
-    {
-     "texte": "Environ 12",
-     "juste": false
-    },
-    {
-     "texte": "Environ 20",
-     "juste": false
-    }
+   "question": "Retapez le numéro que vous venez de mémoriser, en le découpant à votre façon.",
+   "reponses": [
+    "1789191420",
+    "17 89 19 14 20"
    ],
-   "explication": "D’où l’intérêt de faire des paquets courts. Miller (1956) avançait 7, plus ou moins 2."
+   "explication": "1789, 1914, 20 : trois blocs au lieu de dix chiffres.",
+   "memoriser": "1789191420"
   }
  ],
  "chiffres": [

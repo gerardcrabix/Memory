@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { JEUX } from '../src/donnees/jeux.js';
+import { METHODES, juste as bonne, niveau, partie } from '../src/moteur/methodes.js';
 import { eclair, questionDeJeu, tailler } from '../src/moteur/eclair.js';
 import { aRevoir, joursAvant, noter, prevoir } from '../src/moteur/revision.js';
 import { poser, composer, estJuste, normaliser } from '../src/moteur/questions.js';
@@ -201,15 +202,28 @@ test('jeux éclair : table complète et juste, quatre choix sans doublon, cartes
       }
     }
   }
-  // Une date ne se devine pas au siècle.
-  const dates = JEUX.find((j) => j.id === 'dates');
-  for (const x of eclair(dates, dates.cartes)) assert.equal(new Set(x.choix.map((o) => o.texte.slice(0, 2))).size, 1, x.id);
   // Sa propre version, ou le mot et l'image de son document, remplacent ceux de l'app.
   const mes = [{ statut: 'a_valider', valeur: '18', mot: 'DIVA', image: 'data:x' }, { statut: 'gardee', valeur: '18', mot: 'DAUPHIN', image: 'data:y' }];
   const L = tailler(table, { 'j-table-18': { histoire: 'La mienne' } }, mes);
   // Son système remplace toute la table : rien d'inventé pour les autres nombres.
   assert.deepEqual(L.map((x) => [x.nombre, x.verso, x.histoire]), [['18', 'DIVA ou DAUPHIN', 'La mienne']]);
   const c = L[0];
-  assert.ok(estJuste(questionDeJeu(c, JEUX[1]), 'diva'));
-  assert.ok(estJuste(questionDeJeu(JEUX[0].cartes[6], JEUX[0]), 'ch j'));
+  assert.ok(estJuste(questionDeJeu(c), 'diva'));
+  assert.ok(estJuste(questionDeJeu(JEUX[0].cartes[6]), 'ch j'));
+});
+
+test('exercices de méthode : données neuves, à toutes les difficultés', () => {
+  for (const m of METHODES) {
+    for (let n = m.debut; n <= m.max; n++) {
+      const p = partie(m, n, ['07', '14', '42']);
+      assert.equal(p.lignes.length, n, `${m.id} ${n}`);
+      assert.equal(new Set(p.questions.map((l) => l.demande)).size, n, m.id);
+      for (const l of p.questions) assert.ok(bonne(l, l.reponse) && !bonne(l, ''), `${m.id} ${l.reponse}`);
+    }
+  }
+  // Avec son système, on ne tire que des paires qu'on sait coder.
+  for (const l of partie(METHODES[0], 10, ['07', '14']).lignes) assert.ok(['07', '14'].includes(l.reponse));
+  assert.equal(niveau(METHODES[0]), 2);
+  assert.equal(niveau(METHODES[0], { juste: 3, total: 3 }), 4);
+  assert.equal(niveau(METHODES[0], { juste: 1, total: 3 }), 2);
 });

@@ -64,14 +64,14 @@ export default function Jeu() {
           <Link to={`/theorie/${jeu.lecon}`}>Relire la méthode</Link>
         </>
       )}
-      {partie?.mode === 'voir' && <Apprendre key={partie.n} jeu={jeu} cartes={L} finir={quitter} />}
+      {partie?.mode === 'voir' && <Apprendre key={partie.n} cartes={L} finir={quitter} />}
       {partie?.mode === 'eclair' && <Eclair key={partie.n} jeu={{ ...jeu, cartes: toutes }} cartes={L} refaire={() => setPartie({ mode: 'eclair', n: Date.now() })} finir={quitter} />}
     </main>
   );
 }
 
 // Voir, se souvenir, retourner. Une carte manquée revient à la fin du paquet.
-function Apprendre({ jeu, cartes, finir }) {
+function Apprendre({ cartes, finir }) {
   const { perso, agir } = useMemoire();
   const [file, setFile] = useState(() => melanger(cartes.map((c) => c.id)));
   const [vue, setVue] = useState(false);
@@ -93,7 +93,6 @@ function Apprendre({ jeu, cartes, finir }) {
       <p className="discret">Encore {file.length} carte{file.length > 1 ? 's' : ''}.</p>
       <div className="carte eclair">
         <p className="enonce">{c.recto}</p>
-        {jeu.question && <p className="discret">{jeu.question}</p>}
         {vue && !saisie && (
           <>
             <p className="donnees">{c.verso}</p>
@@ -133,7 +132,7 @@ function Eclair({ jeu, cartes, refaire, finir }) {
   useEffect(() => () => clearTimeout(attente.current), []);
   const q = Q[R.length];
   const passer = (juste) => {
-    const suite = [...R, { q: questionDeJeu(q.carte, jeu), carte: q.carte, juste }];
+    const suite = [...R, { q: questionDeJeu(q.carte), carte: q.carte, juste }];
     setR(suite);
     setChoisi(null);
     if (suite.length === Q.length) {

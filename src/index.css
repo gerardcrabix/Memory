@@ -308,3 +308,8 @@ a.bande-tete .chevron { transform: rotate(-45deg); margin-top: 0; }
 button.lien { background: none; border: 0; padding: 0; color: var(--feuille); text-decoration: underline; justify-content: flex-start; }
 .eclair :is(.une, .deux) { display: grid; gap: 8px; width: 100%; justify-items: center; }
 .eclair .deux { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.b-methodes { --c: #6b2f7a; }
+.nombre-long { font: 700 2.2rem/1.5 var(--titre); letter-spacing: .06em; text-align: center; overflow-wrap: anywhere; }
+.encoder { padding: 10px 0; font-size: 1.15rem; }
+.liste .deux { display: flex; gap: 8px; }
+.liste .deux img { max-width: 130px; }
