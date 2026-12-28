@@ -37,7 +37,7 @@ export default function Revision() {
     <main className="page epreuve">
       <div><Link className="retour" to="/">Arrêter</Link><h1>Révision</h1></div>
       <div className="avancement"><progress max={L.length} value={i} aria-label="Avancement" />{c.rappel ? 'Encore une fois' : `Carte ${i + 1} sur ${L.length}`}</div>
-      <Question key={i} q={c.q} sujet={leconDeQuestion(c.q.id)?.titre ?? paquets.find((p) => p.id === c.q.paquet)?.titre} suite={(juste, corriger) =>
+      <Question key={i} q={c.q} sujet={leconDeQuestion(c.q.id)?.titre ?? paquets.find((p) => p.id === c.q.paquet)?.titre ?? (c.q.id.startsWith('j-') ? 'Jeu de cartes' : '')} suite={(juste, corriger) =>
         juste ? (c.rappel ? <button type="button" className="plein" onClick={() => passer('bien')}>Continuer</button> : (
           <div className="notes" role="group" aria-label="Était-ce facile ?">{[['difficile', 'Difficile'], ['bien', 'Bien'], ['facile', 'Facile']].map(([k, nom]) => <button type="button" key={k} disabled={envoi} className={k === 'bien' ? 'plein' : ''} onClick={() => passer(k)}><span>{nom}<small>{jours(joursAvant(e, k))}</small></span></button>)}</div>
         )) : (

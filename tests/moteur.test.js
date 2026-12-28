@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { JEUX } from '../src/donnees/jeux.js';
+import { eclair, questionDeJeu, tailler } from '../src/moteur/eclair.js';
 import { aRevoir, joursAvant, noter, prevoir } from '../src/moteur/revision.js';
 import { poser, composer, estJuste, normaliser } from '../src/moteur/questions.js';
 import { demandeCartes, demandeHistoire, lireCartes, lireDonnees, lireFiches, lireHistoire, lireImages } from '../src/moteur/lots.js';
@@ -29,6 +31,8 @@ test('chaque leçon a son test, et chaque question une seule lecture possible', 
   for (const q of Object.values(BANQUE).flat()) {
     assert.doesNotMatch(q.question, /du cours|de la leçon/, q.id);
     assert.ok(q.question.length >= 35, q.id);
+    // Une question ne souffle pas le code qu'elle fait réviser.
+    assert.doesNotMatch(q.question, /devient une lettre|chaque chiffre a une|vaut \d|\b\d (est|A|pour) /, q.id);
   }
   for (const l of lecons) assert.ok(l.principe && l.piege && groupes.some((g) => g.id === l.groupe), l.id);
 });
@@ -178,4 +182,31 @@ test('prompt des livres : son exemple s’importe, sa liste de leçons est à jo
   for (const l of lecons) assert.ok(prompt.includes(l.titre.replace('’', "'")), l.titre);
   const [f] = lireFiches(exemple.replaceAll('exemple-01', 'exemple-11'));
   assert.equal(f.ordre, 11);
+});
+
+test('jeux éclair : table complète et juste, quatre choix sans doublon, cartes à soi', () => {
+  const table = JEUX.find((j) => j.id === 'table').cartes;
+  const sons = { S: 0, Z: 0, T: 1, D: 1, N: 2, M: 3, R: 4, L: 5, CH: 6, J: 6, K: 7, G: 7, F: 8, V: 8, P: 9, B: 9 };
+  assert.equal(table.length, 100);
+  table.forEach((c, i) => assert.equal(c.sons.split(' ').map((x) => sons[x]).join(''), String(i).padStart(2, '0'), c.mot));
+  assert.equal(new Set(table.map((c) => c.mot)).size, 100);
+  const ids = JEUX.flatMap((j) => j.cartes.map((c) => c.id));
+  assert.equal(new Set(ids).size, ids.length);
+  for (const j of JEUX) {
+    for (const c of j.cartes) assert.ok(c.recto && c.verso && c.histoire, c.id);
+    for (let n = 0; n < 30; n++) {
+      for (const x of eclair(j, j.cartes)) {
+        assert.equal(new Set(x.choix.map((o) => o.texte)).size, 4, x.id);
+        assert.equal(x.choix.filter((o) => o.juste).length, 1, x.id);
+      }
+    }
+  }
+  // Une date ne se devine pas au siècle.
+  const dates = JEUX.find((j) => j.id === 'dates');
+  for (const x of eclair(dates, dates.cartes)) assert.equal(new Set(x.choix.map((o) => o.texte.slice(0, 2))).size, 1, x.id);
+  // Sa propre version, ou le mot et l'image de son document, remplacent ceux de l'app.
+  const [c] = tailler(table.slice(18, 19), { 'j-table-18': { histoire: 'La mienne' } }, [{ statut: 'gardee', valeur: '18', mot: 'DIVA', image: 'data:x', explication: 'D = 1, V = 8' }]);
+  assert.deepEqual([c.verso, c.image, c.histoire], ['DIVA', 'data:x', 'La mienne']);
+  assert.ok(estJuste(questionDeJeu(c, JEUX[1]), 'diva'));
+  assert.ok(estJuste(questionDeJeu(JEUX[0].cartes[6], JEUX[0]), 'ch j'));
 });

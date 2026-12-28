@@ -325,7 +325,7 @@
   },
   {
    "id": "f-crochets-1",
-   "question": "Dans la méthode des chiffres en images, le cygne représente le 2. Vous avez imaginé un cygne qui attaque le facteur. À quelle place de la liste est le facteur ?",
+   "question": "Avec les chiffres en images, vous avez imaginé un cygne qui attaque le facteur. À quelle place de la liste est le facteur ?",
    "reponses": [
     "2",
     "deux"
@@ -541,23 +541,25 @@
  "chiffres": [
   {
    "id": "f-chiffres-0",
-   "question": "Dans la méthode des chiffres en images, chaque chiffre devient un objet de même forme. Quel objet à trois pointes représente le 3 ?",
+   "question": "Dans la méthode des chiffres en images, quel objet représente le 7 ?",
    "reponses": [
-    "trident"
+    "faux",
+    "la faux",
+    "une faux"
    ],
-   "explication": "Trois pointes, comme le 3 couché."
+   "explication": "La lame et le manche de la faux dessinent un 7."
   },
   {
    "id": "f-chiffres-1",
-   "question": "Chiffres en images : 1 est une bougie, 2 un cygne, 8 un sablier. Un cygne renverse un sablier, qui écrase une bougie. Quel nombre à trois chiffres cette scène donne-t-elle ?",
+   "question": "Chiffres en images : un cygne renverse un sablier, qui écrase une bougie. Quel nombre à trois chiffres cette scène donne-t-elle ?",
    "reponses": [
     "281"
    ],
-   "explication": "Cygne 2, sablier 8, bougie 1."
+   "explication": "Cygne 2, sablier 8, bougie 1, dans l’ordre de la scène : 281."
   },
   {
    "id": "f-chiffres-2",
-   "question": "Chiffres en images : 1 est une bougie, 4 un trèfle. Quelle scène représente le mieux 14 ?",
+   "question": "Avec les chiffres en images, quelle scène représente le mieux le nombre 14 ?",
    "options": [
     {
      "texte": "Une bougie met le feu à un trèfle",
@@ -626,7 +628,7 @@
  "majeur": [
   {
    "id": "f-majeur-0",
-   "question": "Dans le système majeur, chaque chiffre a une consonne : M pour 3, N pour 2, L pour 5, R pour 4. Quel mot représente 32 ?",
+   "question": "Avec le système majeur, quel mot représente le nombre 32 ?",
    "options": [
     {
      "texte": "Mine",
@@ -645,7 +647,7 @@
   },
   {
    "id": "f-majeur-1",
-   "question": "Dans le système majeur, T vaut 1 et le son S vaut 0. Les voyelles ne comptent pas. Quel nombre représente le mot « tasse » ?",
+   "question": "Avec le système majeur, quel nombre représente le mot « tasse » ?",
    "reponses": [
     "10"
    ],
@@ -674,25 +676,26 @@
  "dominic": [
   {
    "id": "f-dominic-0",
-   "question": "Dans le système Dominic, chaque chiffre devient une lettre : 1 A, 2 B, 3 C, 4 D, 5 E. Quelles initiales donne 25 ?",
+   "question": "Avec le système Dominic, quelles initiales donne le nombre 68 ?",
    "reponses": [
-    "BE",
-    "B E",
-    "B, E"
+    "SH",
+    "S H",
+    "S, H"
    ],
-   "explication": "2 donne B, 5 donne E."
+   "explication": "6 donne S, 8 donne H : par exemple Sherlock Holmes."
   },
   {
    "id": "f-dominic-1",
-   "question": "Système Dominic : 33 est Charlie Chaplin, 13 est Agatha Christie, qui cherche à la loupe. Pour quatre chiffres, la première personne fait le geste de la seconde. Charlie Chaplin cherche à la loupe : quels sont les quatre chiffres ?",
+   "question": "Dans votre scène Dominic, qui fait quoi ? Écrivez le nombre à quatre chiffres.",
    "reponses": [
     "3313"
    ],
-   "explication": "Charlie Chaplin donne 33, le geste d’Agatha Christie donne 13 : 3313."
+   "explication": "La personne donne 33, le geste donne 13 : 3313.",
+   "memoriser": "Personnes apprises : Charlie Chaplin = 33, Agatha Christie = 13 (elle cherche à la loupe). La scène : Charlie Chaplin cherche à la loupe."
   },
   {
    "id": "f-dominic-2",
-   "question": "Avec le système Dominic, 3313 devient « Charlie Chaplin (33) cherche à la loupe, comme Agatha Christie (13) ». Que donnent les deux derniers chiffres ?",
+   "question": "Dans une scène Dominic à quatre chiffres, que représentent les deux derniers chiffres ?",
    "options": [
     {
      "texte": "Le geste",
@@ -713,15 +716,16 @@
  "pao": [
   {
    "id": "f-pao-0",
-   "question": "Dans cette méthode, une scène réunit un personnage, une action et un objet, et chacun vaut deux chiffres. « Ali Baba (40) ausculte (33) une voiture (07) » : quels sont les six chiffres, dans l’ordre ?",
+   "question": "Quel nombre à six chiffres raconte votre scène ?",
    "reponses": [
     "403307"
    ],
-   "explication": "Personnage, action, objet, dans cet ordre."
+   "explication": "Personnage, action, objet, dans cet ordre.",
+   "memoriser": "Personnage : Ali Baba = 40. Action : ausculter = 33. Objet : une voiture = 07. La scène : Ali Baba ausculte une voiture."
   },
   {
    "id": "f-pao-1",
-   "question": "Pour retenir 403307, on imagine une seule scène : un personnage (40), une action (33) et un objet (07). Si les chiffres du milieu changent, qu’est-ce qui change dans la scène ?",
+   "question": "Dans une scène « personnage, action, objet » à six chiffres, seuls les deux chiffres du milieu changent. Qu’est-ce qui change dans la scène ?",
    "options": [
     {
      "texte": "L’action",
@@ -736,7 +740,7 @@
      "juste": false
     }
    ],
-   "explication": "L’ordre est toujours le même : personnage, action, objet."
+   "explication": "Les chiffres vont par deux, dans l’ordre : personnage, action, objet."
   },
   {
    "id": "f-pao-2",

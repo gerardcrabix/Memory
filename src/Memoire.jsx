@@ -5,6 +5,8 @@ import * as base from './donnees/base.js';
 import * as nuage from './donnees/nuage.js';
 import { assembler } from './donnees/cours.js';
 import CHIFFRES from './donnees/chiffres.json';
+import { JEUX } from './donnees/jeux.js';
+import { questionDeJeu, tailler } from './moteur/eclair.js';
 import { aRevoir, noter, prevoir } from './moteur/revision.js';
 import { iso } from './moteur/dates.js';
 
@@ -91,12 +93,14 @@ export function FournisseurMemoire({ children }) {
     if (!d) return null;
     const cours = assembler(d.fiches);
     const etats = new Map(d.etats.map((e) => [e.id, e]));
-    // Les questions de Formation n'entrent en révision qu'une fois ratées.
-    const actives = [...d.cartes.filter((c) => c.statut === 'gardee'), ...Object.values(cours.banque).flat().filter((q) => etats.has(q.id))];
+    const jeux = JEUX.flatMap((j) => tailler(j.cartes, d.perso, d.cartes).map((c) => questionDeJeu(c, j)));
+    // Les questions de Formation et les cartes des jeux n'entrent en révision qu'une fois ratées.
+    const actives = [...d.cartes.filter((c) => c.statut === 'gardee'), ...[...Object.values(cours.banque).flat(), ...jeux].filter((q) => etats.has(q.id))];
     const nouvelles = d.revisions.filter((r) => r.premiere && r.date === auj).length;
     return {
       ...d,
       ...cours,
+      nomDuTest: (t) => JEUX.find((j) => `jeu:${j.id}` === t)?.nom ?? cours.nomDuTest(t),
       auj,
       etatDe: (id) => etats.get(id),
       prevues: prevoir(actives, d.etats, auj),

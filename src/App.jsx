@@ -11,6 +11,7 @@ import Formation from './pages/Formation.jsx';
 import Epreuve, { EpreuveDocument } from './pages/Epreuve.jsx';
 import Documents from './pages/Documents.jsx';
 import Document from './pages/Document.jsx';
+import Jeu from './pages/Jeu.jsx';
 import Histoires from './pages/Histoires.jsx';
 import Histoire from './pages/Histoire.jsx';
 import Reglages from './pages/Reglages.jsx';
@@ -69,6 +70,7 @@ export default function App() {
           <Route path="/documents" element={<Documents />} />
           <Route path="/documents/:id" element={<Document />} />
           <Route path="/documents/:id/test/:combien" element={<EpreuveDocument />} />
+          <Route path="/jeux/:id" element={<Jeu />} />
           <Route path="/histoires" element={<Histoires />} />
           <Route path="/histoires/:id" element={<Histoire />} />
           <Route path="/reglages" element={<Reglages />} />

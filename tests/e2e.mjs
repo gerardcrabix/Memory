@@ -5,6 +5,7 @@ import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { preview } from 'vite';
 import { illisibles, ouvrirTout } from './lisible.mjs';
+import { JEUX } from '../src/donnees/jeux.js';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
 const json = (f) => JSON.parse(readFileSync(new URL(`../src/donnees/${f}.json`, import.meta.url)));
@@ -79,6 +80,44 @@ try {
   for (let i = 0; i < 40; i++) await repondre(p, i >= 5);
   await p.getByText('Examen réussi : il fallait 35.').waitFor();
   await cap(p, 'examen');
+
+  // Jeux éclair : apprendre, mettre sa propre histoire, jouer, réviser le raté.
+  const j = await ouvrir();
+  await aller(j.p, 'formation');
+  await j.p.getByRole('link', { name: /Capitales/ }).click();
+  await bouton(j.p, '1. Apprendre les histoires').click();
+  await bouton(j.p, 'Retourner la carte').click();
+  const pays = await j.p.locator('.eclair .enonce').textContent();
+  await bouton(j.p, 'Modifier').click();
+  await j.p.getByLabel('Mon histoire').fill('Mon histoire à moi.');
+  await bouton(j.p, 'Enregistrer').click();
+  await j.p.getByText('Mon histoire à moi.').waitFor();
+  await cap(j.p, 'jeu-carte');
+  await j.p.getByRole('button', { name: 'Capitales' }).click();
+  await bouton(j.p, '2. Jeu éclair').click();
+  const solutions = new Map(JEUX.find((x) => x.id === 'capitales').cartes.map((x) => [x.recto, x.verso]));
+  let manquee;
+  for (let i = 0; i < 10; i++) {
+    await j.p.getByText(`${i + 1} sur 10`, { exact: true }).waitFor();
+    const enonce = await j.p.locator('.eclair .enonce').textContent();
+    const bonne = solutions.get(enonce);
+    if (i) await j.p.locator('.quatre button', { hasText: bonne }).click();
+    else {
+      manquee = enonce;
+      await j.p.locator('.quatre button').filter({ hasNotText: bonne }).first().click();
+      await cap(j.p, 'jeu-rate');
+      await bouton(j.p, 'Continuer').click();
+    }
+  }
+  await j.p.getByText('9 sur 10').waitFor();
+  await j.p.locator('.liste strong', { hasText: manquee }).waitFor();
+  await cap(j.p, 'jeu-score');
+  await j.p.reload();
+  await aller(j.p, 'formation/melange');
+  await aller(j.p, '');
+  await j.p.getByText('Capitales', { exact: true }).waitFor();
+  assert.ok(pays);
+  await j.c.close();
 
   // Documents : lot refusé, puis accepté, validé et révisé.
   await aller(p, 'documents');
@@ -186,7 +225,7 @@ try {
 
   // Lisible partout : petit téléphone, grand écran, thème sombre.
   const id = await p.evaluate(() => new Promise((ok) => { const o = indexedDB.open('cajac-memoire'); o.onsuccess = () => { const t = o.result.transaction(['paquets', 'histoires']); const R = []; for (const s of ['paquets', 'histoires']) t.objectStore(s).getAllKeys().onsuccess = (e) => R.push(e.target.result[0]); t.oncomplete = () => { o.result.close(); ok(R); }; }; }));
-  const routes = ['', 'theorie', ...lecons.map((l) => `theorie/${l.id}`), 'formation', 'formation/palais', 'formation/dominic', 'theorie/essai-01', 'formation/essai-01', 'documents', `documents/${id[0]}`, 'histoires', `histoires/${id[1]}`, 'reglages'];
+  const routes = ['', 'theorie', ...lecons.map((l) => `theorie/${l.id}`), 'formation', 'formation/palais', 'formation/dominic', 'theorie/essai-01', 'formation/essai-01', 'jeux/table', 'jeux/dates', 'documents', `documents/${id[0]}`, 'histoires', `histoires/${id[1]}`, 'reglages'];
   await Promise.all([[320, 'light'], [390, 'dark'], [1280, 'light']].map(async ([width, colorScheme]) => {
     const v = await c.newPage();
     v.on('pageerror', (e) => erreurs.push(e.message));

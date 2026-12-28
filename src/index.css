@@ -296,3 +296,13 @@ a.bande-tete .chevron { transform: rotate(-45deg); margin-top: 0; }
 .validations.en-grille > li { align-content: start; border: 0; padding: 0; }
 .en-grille .actions { gap: 6px; }
 .en-grille .actions button { padding: 0 12px; }
+.b-jeux { --c: #a8232d; }
+.eclair { display: grid; gap: 10px; justify-items: center; text-align: center; padding: 20px 14px; }
+.eclair .enonce { font: 700 2rem/1.15 var(--titre); }
+.eclair .formulaire { width: 100%; text-align: left; }
+.quatre { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.quatre button { width: 100%; min-height: 76px; padding: 8px; border-radius: 16px; border-width: 2px; font-size: 1.15rem; line-height: 1.2; overflow-wrap: anywhere; }
+.quatre button:disabled { opacity: 1; }
+.quatre .juste { border-color: var(--feuille); background: var(--feuille-pale); }
+.quatre .faux { border-color: var(--rouge); color: var(--rouge); }
+button.lien { background: none; border: 0; padding: 0; color: var(--feuille); text-decoration: underline; justify-content: flex-start; }

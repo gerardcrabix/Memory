@@ -1,6 +1,7 @@
 import { useMemoire } from '../Memoire.jsx';
 import { Bande, BandeLien, Rangee } from '../composants/Bande.jsx';
 import { EXAMEN } from '../moteur/questions.js';
+import { JEUX } from '../donnees/jeux.js';
 
 export default function Formation() {
   const { resultats, lecons, groupes } = useMemoire();
@@ -11,6 +12,9 @@ export default function Formation() {
   return (
     <main className="page bandeaux">
       <h1>Formation</h1>
+      <div className="bandes">
+        <Bande theme={{ id: 'jeux', nom: 'Jeux de cartes éclair', icone: 'cartes', aide: 'des histoires, puis quatre choix contre la montre' }} L={JEUX} ouverte rendre={(j) => <Rangee key={j.id} vers={`/jeux/${j.id}`} titre={j.nom} sous={j.aide} bout={dernier(`jeu:${j.id}`)} />} />
+      </div>
       <p>Des tests indépendants des leçons, avec d’autres exemples que ceux du cours. Une question ratée revient dans vos révisions.</p>
       <div className="bandes">
         <BandeLien theme={{ id: 'melange', nom: 'Test mélangé', icone: 'melange', aide: '10 questions, plusieurs leçons' }} vers="/formation/melange" n={dernier('melange')} />
