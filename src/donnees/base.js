@@ -158,6 +158,12 @@ export async function exporter() {
   return JSON.stringify({ app: 'cajac-memoire', version: 1, exporteLe: new Date().toISOString(), ...d });
 }
 // Valide sans rien écrire : un mauvais fichier ne touche pas aux données.
+// Un lot de cartes devient un document, à valider avant toute révision.
+export async function ajouterCartes(lot, source) {
+  const p = { id: nouvelId(), titre: source?.titre || lot.titre, auteur: source?.auteur || lot.auteur };
+  await ecrire({ paquets: [p], cartes: lot.cartes.map((c) => ({ ...c, id: nouvelId(), paquet: p.id, statut: 'a_valider' })) });
+  return p.id;
+}
 export function lireSauvegarde(texte) {
   let d;
   try {

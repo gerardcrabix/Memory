@@ -1,16 +1,18 @@
 // Fiches des livres : préparées par Claude hors de l'app, importées ici en JSON.
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useMemoire } from '../Memoire.jsx';
 import { Bande } from './Bande.jsx';
 import { confirmer } from './confirmer.js';
-import { lireFiches } from '../moteur/lots.js';
+import { estJeuDeCartes, lireCartes, lireFiches } from '../moteur/lots.js';
+import * as base from '../donnees/base.js';
 import * as nuage from '../donnees/nuage.js';
 
 const THEME = { id: 'biblio', nom: 'Fiches des livres', icone: 'livre' };
 
 export default function Bibliotheque() {
   const { fiches, livres, admin, agir, nuageEtat } = useMemoire();
+  const aller = useNavigate();
   const [msg, setMsg] = useState('');
   const peut = !nuageEtat.connecte || admin;
   const importer = async (e) => {
@@ -18,6 +20,13 @@ export default function Bibliotheque() {
     e.target.value = '';
     setMsg('');
     try {
+      const seul = F.length === 1 ? await F[0].text() : '';
+      if (estJeuDeCartes(seul)) {
+        const lot = lireCartes(seul);
+        let id;
+        if (await agir(async () => { id = await base.ajouterCartes(lot); }, `${lot.cartes.length} cartes à valider`)) aller(`/documents/${id}`);
+        return;
+      }
       // Tous les fichiers sont contrôlés avant le premier envoi.
       const L = [];
       for (const f of F) {

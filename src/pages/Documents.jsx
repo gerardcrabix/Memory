@@ -9,7 +9,7 @@ import { chercheur, enTexte, jusquOu, LIMITE, taille } from '../moteur/document.
 import { ACCEPTES, lireDocument } from '../moteur/lecture.js';
 import * as base from '../donnees/base.js';
 
-const T = { paquets: { id: 'documents', nom: 'Mes documents', icone: 'livre' }, ajout: { id: 'ajout', nom: 'Ajouter un document', icone: 'sauvegarde', aide: 'PDF, EPUB ou texte' } };
+const T = { paquets: { id: 'documents', nom: 'Mes documents', icone: 'livre' }, ajout: { id: 'ajout', nom: 'Ajouter un document', icone: 'sauvegarde', aide: 'PDF, EPUB, texte ou jeu de cartes' } };
 const compter = (t) => `Claude écrit les questions : ${t.split('"question"').length - 1} pour l’instant.`;
 const nb = (n) => n.toLocaleString('fr-FR');
 
@@ -58,10 +58,10 @@ export default function Documents() {
     await ranger(lot, seul ? null : doc);
   };
   const ranger = async (lot, source) => {
-    const p = { id: base.nouvelId(), titre: source?.titre || lot.titre, auteur: source?.auteur || lot.auteur };
-    const L = lot.cartes.map((c) => ({ ...c, id: base.nouvelId(), paquet: p.id, statut: 'a_valider' }));
+    const L = lot.cartes;
+    let id;
     const mot = `${L.length} carte${L.length > 1 ? 's' : ''} à valider${lot.ecartees ? `, ${lot.ecartees} écartée${lot.ecartees > 1 ? 's' : ''} (citation introuvable ou question incomplète)` : ''}${lot.oubliees ? `, ${lot.oubliees} image${lot.oubliees > 1 ? 's' : ''} sans réponse sûre` : ''}`;
-    if (await agir(() => base.ecrire({ paquets: [p], cartes: L }), mot)) aller(`/documents/${p.id}`);
+    if (await agir(async () => { id = await base.ajouterCartes(lot, source); }, mot)) aller(`/documents/${id}`);
   };
   const sous = (p) => {
     const L = cartes.filter((c) => c.paquet === p.id);
@@ -76,7 +76,8 @@ export default function Documents() {
       <div className="bandes">
         {paquets.length > 0 && <Bande theme={T.paquets} L={[...paquets].sort((x, y) => x.titre.localeCompare(y.titre))} ouverte rendre={(p) => <Rangee key={p.id} vers={`/documents/${p.id}`} titre={p.titre} sous={p.auteur} bout={sous(p)} />} />}
         <Bande theme={T.ajout} ouverte={!paquets.length}>
-          <label className={doc ? 'bouton' : 'bouton plein'} htmlFor="document">{doc ? 'Changer de fichier' : 'Choisir un PDF, un EPUB ou un texte'}<input id="document" className="masque" type="file" accept={ACCEPTES} onChange={ouvrir} /></label>
+          <label className={doc ? 'bouton' : 'bouton plein'} htmlFor="document">{doc ? 'Changer de fichier' : 'Choisir un fichier'}<input id="document" className="masque" type="file" accept={ACCEPTES} onChange={ouvrir} /></label>
+          {!doc && <p className="discret">PDF, EPUB, texte, ou jeu de cartes déjà prêt (.json).</p>}
           <p role="status" className="condition">{msg}</p>
           {doc && (
             <>

@@ -101,6 +101,21 @@ try {
   }
   assert.equal(sens.size, 2);
 
+  // Un jeu de cartes prêt s'ajoute depuis Documents comme depuis Réglages.
+  const image = `data:image/png;base64,${Buffer.from('x').toString('base64')}`;
+  const jeu = { name: 'jeu.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify({ titre: 'Mon jeu', cartes: [{ image, valeur: '18', mot: 'DAUPHIN' }] })) };
+  const j = await ouvrir([]);
+  await j.getByText('jeu de cartes déjà prêt (.json)').waitFor();
+  await j.locator('#document').setInputFiles(jeu);
+  await j.getByText('18 : DAUPHIN').waitFor();
+  await j.goto(j.url().replace(/#.*/, '#/reglages'));
+  await j.locator('#fiches').setInputFiles(jeu);
+  await j.getByRole('heading', { name: 'Mon jeu' }).waitFor();
+  await j.goto(j.url().replace(/#.*/, '#/documents'));
+  await j.getByRole('button', { name: /Ajouter un document/ }).click();
+  await j.locator('#document').setInputFiles(new URL('./fiches-essai.json', import.meta.url).pathname);
+  await j.getByText(/contient des fiches de livre/).waitFor();
+
   // Sans accès direct : la demande copiée contient le texte de l'EPUB.
   const q = await ouvrir();
   await charger(q, 'livre.epub', epub([['Un', 'Premier chapitre du livre, à propos de l’attention.'], ['Deux', 'Second chapitre du livre, à propos du sommeil.']]));

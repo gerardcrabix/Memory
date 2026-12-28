@@ -101,6 +101,7 @@ function lireReponses(c, ko) {
 // formées, au lieu de refuser le lot.
 export function lireCartes(texte, { trouver, indulgent = false } = {}) {
   const lot = lireJson(texte, indulgent);
+  if (Array.isArray(lot.fiches)) throw new Error('ce fichier contient des fiches de livre. Importez-le dans Réglages, Fiches des livres');
   if (!mot(lot.titre) && !trouver) throw new Error('le titre du document manque');
   if (!Array.isArray(lot.cartes) || !lot.cartes.length) throw new Error('le lot ne contient aucune carte');
   if (lot.cartes.length > 500) throw new Error('500 cartes au plus par lot');
@@ -140,6 +141,14 @@ const empreinte = (x) => {
   return h.toString(36);
 };
 const CITATION = 250;
+// Un jeu de cartes choisi au mauvais endroit est reconnu, pas refusé.
+export const estJeuDeCartes = (texte) => {
+  try {
+    return Array.isArray(lireJson(texte).cartes);
+  } catch {
+    return false;
+  }
+};
 export function lireFiches(texte) {
   const lot = lireJson(texte);
   const livre = { id: mot(lot.livre?.id), titre: mot(lot.livre?.titre), auteur: mot(lot.livre?.auteur), annee: String(lot.livre?.annee ?? '').trim() };
