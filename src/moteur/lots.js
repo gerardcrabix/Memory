@@ -175,8 +175,9 @@ export function lireFiches(texte) {
       return { id: `f-${id}-${empreinte(question)}`, question, ...lireReponses(q, koq), explication: mot(q.explication) || koq('sans explication'), ...(m && { memoriser: m }) };
     });
     if (questions.length < 3) ko('il faut au moins 3 questions');
+    // Le numéro de l'identifiant : un livre peut arriver en plusieurs lots.
     return {
-      id, livre, ordre: i, titre: mot(f.titre) || ko('titre vide'), principe: mot(f.principe) || ko('principe vide'),
+      id, livre, ordre: Number(id.match(/\d+$/)?.[0] ?? i), titre: mot(f.titre) || ko('titre vide'), principe: mot(f.principe) || ko('principe vide'),
       etapes: liste(f.etapes).map(mot).filter(Boolean), exemples, piege: mot(f.piege), passages, questions,
     };
   });

@@ -4,6 +4,8 @@ Chemin d'un livre : PDF ou EPUB confié à Claude, lot JSON, import dans l'app (
 
 **Les livres et les lots ne vont jamais dans ce dépôt** : il est public. Les dossiers `livres/` et `lots/` sont ignorés par Git.
 
+Le prompt prêt à coller est dans [`PROMPT-LIVRES.md`](PROMPT-LIVRES.md).
+
 ## Règles de préparation
 
 1. Une fiche par idée ou méthode. Uniquement ce qui est dans le livre.

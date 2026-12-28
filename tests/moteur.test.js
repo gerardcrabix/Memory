@@ -169,3 +169,13 @@ test('cartes-images : posées dans les deux sens, sans piège ni doublon', () =>
   assert.deepEqual(lireImages('{"images":[{"id":1,"valeur":18,"cacher":[[1,2,3,4],[5,5,1,1],"x"]},{"id":2,"valeur":""}]}').map((x) => [x.valeur, x.cacher.length]), [['18', 1]]);
   assert.match(demandeCartes(5), /Jamais sur la mise en page/);
 });
+
+test('prompt des livres : son exemple s’importe, sa liste de leçons est à jour, les lots se suivent', () => {
+  const prompt = readFileSync(new URL('../docs/PROMPT-LIVRES.md', import.meta.url), 'utf8');
+  const exemple = prompt.slice(prompt.indexOf('{\n  "livre"'), prompt.indexOf('\n}\nCet exemple') + 2);
+  assert.equal(lireFiches(exemple).length, 1);
+  const { lecons } = JSON.parse(readFileSync(new URL('../src/donnees/lecons.json', import.meta.url), 'utf8'));
+  for (const l of lecons) assert.ok(prompt.includes(l.titre.replace('’', "'")), l.titre);
+  const [f] = lireFiches(exemple.replaceAll('exemple-01', 'exemple-11'));
+  assert.equal(f.ordre, 11);
+});
