@@ -43,7 +43,7 @@ Un PDF scanné n'a pas de texte à comparer. Ses cartes sont signalées et deman
 
 ### Programme de méthodes
 
-Plan de départ issu de connaissances générales, à confronter aux ouvrages déposés. Il n'est attribué à aucun auteur.
+Plan tiré de `docs/BASE_CONNAISSANCES.md`, qui donne pour chaque méthode la source, le statut de vérification et la leçon. Les ouvrages déposés viendront le préciser.
 
 | À retenir | Méthode | Principe | Niveau |
 |---|---|---|---|
@@ -55,6 +55,11 @@ Plan de départ issu de connaissances générales, à confronter aux ouvrages d�
 | Noms et visages | Nom transformé en image | L'image du nom est accrochée à un trait du visage | Intermédiaire |
 | Vocabulaire étranger | Mot-clé | Un mot français de son proche, mis en scène avec le sens | Intermédiaire |
 | Très longs nombres, cartes | Personnage, action, objet | Trois éléments par scène | Avancé |
+| Série de chiffres ou de lettres | Regroupement | Des paquets courts qui ont un sens | Débutant |
+| Liste courte de noms connus | Acronyme, acrostiche | Les initiales forment un mot ou une phrase | Débutant |
+| Seconde liste numérotée | Chiffres qui riment | Un mot par chiffre, de même son | Débutant |
+| Nombres de quatre chiffres | Système Dominic | Deux chiffres = une personne, deux chiffres = son action | Avancé |
+| Cours, idée | Feynman, entrelacement, double codage, carte heuristique | Comprendre avant de retenir | Débutant |
 | Cours, texte, concept | Auto-test et espacement | Retrouver de tête, à intervalles croissants | Socle de tout |
 
 ### Limite à enseigner avec chaque méthode
@@ -76,7 +81,7 @@ Plan de départ issu de connaissances générales, à confronter aux ouvrages d�
 4. Quatre chiffres par scène au plus, chaque scène dans un lieu distinct.
 5. Un chiffre répété devient un objet dédoublé ou géant, choix à fixer par l'utilisateur.
 
-Les images de 5 à 9 et de 0 sont des propositions. Chaque utilisateur peut remplacer les dix, dans une table `images_chiffres` (`user_id`, chiffre, objet).
+0 ballon et 8 sablier viennent de la base de connaissances. 5 main, 6 cerise, 7 faux et 9 raquette sont des propositions. Chaque utilisateur peut remplacer les dix, dans une table `images_chiffres` (`user_id`, chiffre, objet).
 
 ## 3. Architecture
 
