@@ -2,26 +2,26 @@
  "oubli": [
   {
    "id": "f-oubli-0",
-   "question": "Quand oublie-t-on le plus vite ?",
+   "question": "Vous apprenez une leçon aujourd’hui et ne la révisez jamais. Quand en oubliez-vous le plus ?",
    "options": [
     {
-     "texte": "Juste après l’apprentissage",
+     "texte": "Dans les premiers jours",
      "juste": true
     },
     {
-     "texte": "Au bout d’un mois",
+     "texte": "Au bout de plusieurs mois",
      "juste": false
     },
     {
-     "texte": "Toujours au même rythme",
+     "texte": "Toujours à la même vitesse",
      "juste": false
     }
    ],
-   "explication": "La chute est forte au début, puis ralentit."
+   "explication": "L’oubli est rapide juste après l’apprentissage, puis il ralentit. D’où l’intérêt de réviser tôt."
   },
   {
    "id": "f-oubli-1",
-   "question": "Qui a mesuré l’oubli sur lui-même au XIXe siècle ?",
+   "question": "Quel chercheur du XIXe siècle a mesuré sa propre vitesse d’oubli ?",
    "options": [
     {
      "texte": "Hermann Ebbinghaus",
@@ -40,94 +40,94 @@
   },
   {
    "id": "f-oubli-2",
-   "question": "Lequel n’est pas un des quatre piliers de Dehaene ?",
+   "question": "Stanislas Dehaene décrit quatre conditions pour bien apprendre. Laquelle de ces propositions n’en fait pas partie ?",
    "options": [
     {
-     "texte": "La relecture",
+     "texte": "Relire plusieurs fois",
      "juste": true
     },
     {
-     "texte": "L’attention",
+     "texte": "Être attentif",
      "juste": false
     },
     {
-     "texte": "Le retour sur erreur",
+     "texte": "Être corrigé après une erreur",
      "juste": false
     }
    ],
-   "explication": "Les quatre : attention, engagement actif, retour sur erreur, consolidation."
+   "explication": "Les quatre conditions sont l’attention, l’engagement actif, le retour sur erreur et la consolidation."
   }
  ],
  "theorie": [
   {
    "id": "f-theorie-0",
-   "question": "Une semaine après, qui se rappelle le mieux ?",
+   "question": "Un groupe relit un texte, un autre se teste dessus sans le revoir. Une semaine plus tard, quel groupe s’en souvient le mieux ?",
    "options": [
     {
-     "texte": "Ceux qui se sont testés",
+     "texte": "Celui qui s’est testé",
      "juste": true
     },
     {
-     "texte": "Ceux qui ont relu",
+     "texte": "Celui qui a relu",
      "juste": false
     },
     {
-     "texte": "Aucune différence",
+     "texte": "Les deux à égalité",
      "juste": false
     }
    ],
-   "explication": "Résultat de Roediger et Karpicke (2006)."
+   "explication": "Résultat de Roediger et Karpicke (2006) : se tester aide à retenir plus longtemps."
   },
   {
    "id": "f-theorie-1",
-   "question": "Et cinq minutes après ?",
+   "question": "Un groupe relit un texte, un autre se teste dessus. Cinq minutes plus tard, quel groupe s’en souvient le mieux ?",
    "options": [
     {
-     "texte": "Ceux qui ont relu",
+     "texte": "Celui qui a relu",
      "juste": true
     },
     {
-     "texte": "Ceux qui se sont testés",
+     "texte": "Celui qui s’est testé",
      "juste": false
     },
     {
-     "texte": "Aucune différence",
+     "texte": "Les deux à égalité",
      "juste": false
     }
    ],
-   "explication": "Relire gagne à court terme. C’est ce qui trompe."
+   "explication": "Relire gagne à très court terme, puis perd l’avantage. C’est ce qui trompe."
   },
   {
    "id": "f-theorie-2",
-   "question": "Vous finissez un chapitre. Que faire d’abord ?",
+   "question": "Vous venez de finir un chapitre et voulez le retenir. Que faire en premier ?",
    "options": [
     {
-     "texte": "Fermer le livre et redire les idées",
+     "texte": "Fermer le livre et redire les idées de tête",
      "juste": true
     },
     {
-     "texte": "Surligner l’essentiel",
+     "texte": "Surligner les passages importants",
      "juste": false
     },
     {
-     "texte": "Relire tout de suite",
+     "texte": "Relire le chapitre aussitôt",
      "juste": false
     }
    ],
-   "explication": "Chercher de tête, puis vérifier."
+   "explication": "Chercher de tête, puis rouvrir le livre pour corriger."
   }
  ],
  "espacement": [
   {
    "id": "f-espacement-0",
-   "question": "Une carte est réussie. Quand la revoir ?",
+   "question": "Vous répondez juste à une carte de révision. Quand vaut-il mieux la revoir ?",
    "options": [
     {
-     "texte": "Plus tard que la fois précédente",
+     "texte": "Après une attente plus longue que la précédente",
      "juste": true
     },
     {
-     "texte": "Le lendemain, toujours",
+     "texte": "Le lendemain, à chaque fois",
      "juste": false
     },
     {
@@ -135,111 +135,120 @@
      "juste": false
     }
    ],
-   "explication": "Chaque réussite allonge l’attente."
+   "explication": "Chaque réussite montre que le souvenir tient : on peut attendre plus longtemps."
   },
   {
    "id": "f-espacement-1",
-   "question": "Une carte est ratée. Que devient l’attente ?",
+   "question": "Vous vous trompez sur une carte que vous n’aviez pas vue depuis un mois. Quand la revoir ?",
    "options": [
     {
-     "texte": "Elle redevient courte",
+     "texte": "Très vite, dès le lendemain par exemple",
      "juste": true
     },
     {
-     "texte": "Elle double",
+     "texte": "Dans deux mois",
      "juste": false
     },
     {
-     "texte": "Elle ne change pas",
+     "texte": "Encore dans un mois",
      "juste": false
     }
    ],
-   "explication": "La règle simplifiée du cours la ramène à un jour."
+   "explication": "Le souvenir n’a pas tenu un mois : on repart d’une attente courte."
   },
   {
    "id": "f-espacement-2",
-   "question": "Réussite après 4 jours d’attente. Avec la règle simplifiée du cours, combien de jours ensuite ?",
-   "reponses": [
-    "8",
-    "huit",
-    "8 jours"
-   ],
-   "explication": "Une réussite double l’attente."
+   "question": "Quel calendrier de révision fait le mieux durer un souvenir ?",
+   "explication": "Plusieurs révisions, de plus en plus espacées, valent mieux que tout le même soir.",
+   "options": [
+    {
+     "texte": "Demain, dans 3 jours, dans 1 semaine, dans 1 mois",
+     "juste": true
+    },
+    {
+     "texte": "Quatre fois ce soir",
+     "juste": false
+    },
+    {
+     "texte": "Une seule fois, dans 1 mois",
+     "juste": false
+    }
+   ]
   }
  ],
  "comprendre": [
   {
    "id": "f-comprendre-0",
-   "question": "Vous expliquez une idée simplement, et vous butez. Que faire ?",
+   "question": "Vous expliquez une idée avec des mots simples et vous restez bloqué à un endroit. Que faire ?",
    "options": [
     {
-     "texte": "Reprendre le cours sur ce point",
+     "texte": "Reprendre le cours sur ce point précis",
      "juste": true
     },
     {
-     "texte": "Employer le mot savant",
+     "texte": "Employer le mot savant à la place",
      "juste": false
     },
     {
-     "texte": "Passer à la suite",
+     "texte": "Sauter ce passage",
      "juste": false
     }
    ],
-   "explication": "L’endroit où l’on bute montre la lacune."
+   "explication": "L’endroit où l’on bloque montre ce qu’on n’a pas compris. C’est la technique Feynman."
   },
   {
    "id": "f-comprendre-1",
-   "question": "Pour quel contenu l’entrelacement est-il déconseillé ?",
+   "question": "Mélanger plusieurs types d’exercices s’appelle l’entrelacement. Pour quel contenu est-ce déconseillé ?",
    "options": [
     {
-     "texte": "Une liste de mots",
+     "texte": "Une liste de mots à apprendre",
      "juste": true
     },
     {
-     "texte": "Des problèmes de maths",
+     "texte": "Des problèmes de maths variés",
      "juste": false
     },
     {
-     "texte": "Des notions proches",
+     "texte": "Des notions qui se ressemblent",
      "juste": false
     }
    ],
-   "explication": "Pour les mots, travailler par blocs fait mieux (Brunmair et Richter, 2019)."
+   "explication": "Pour des mots, travailler par blocs donne de meilleurs résultats (Brunmair et Richter, 2019)."
   },
   {
    "id": "f-comprendre-2",
-   "question": "Quand une carte heuristique teste-t-elle la mémoire ?",
+   "question": "Une carte heuristique est un schéma avec une idée au centre et des branches. Quand vous fait-elle vraiment travailler la mémoire ?",
    "options": [
     {
-     "texte": "Quand on la dessine de tête",
+     "texte": "Quand vous la dessinez sans regarder le cours",
      "juste": true
     },
     {
-     "texte": "Quand on la recopie",
+     "texte": "Quand vous la recopiez",
      "juste": false
     },
     {
-     "texte": "Quand on la colorie",
+     "texte": "Quand vous la coloriez",
      "juste": false
     }
    ],
-   "explication": "Recopier ne demande aucun rappel."
+   "explication": "Recopier ou colorier n’oblige pas à chercher dans sa mémoire."
   }
  ],
  "acronymes": [
   {
    "id": "f-acronymes-0",
-   "question": "Que cache le M ?",
+   "question": "Le mot AMIS résume le contenu de votre valise. Quel objet correspond à la lettre M ?",
    "reponses": [
     "médicaments",
     "médicament"
    ],
    "explication": "AMIS : Adaptateur, Médicaments, Identité, Serviette.",
-   "memoriser": "Valise : AMIS. Adaptateur, Médicaments, Identité, Serviette."
+   "memoriser": "Le mot AMIS pour ne rien oublier dans la valise : Adaptateur, Médicaments, Identité, Serviette."
   },
   {
    "id": "f-acronymes-1",
-   "question": "« Mon Vieux, Tu M’as Jeté Sur Une Nappe » donne les planètes. Laquelle se cache derrière « Jeté » ?",
+   "question": "Dans la phrase « Mon Vieux, Tu M’as Jeté Sur Une Nappe », chaque initiale donne une planète, en partant du Soleil. Laquelle correspond à « Jeté » ?",
    "reponses": [
     "Jupiter"
    ],
@@ -247,7 +256,7 @@
   },
   {
    "id": "f-acronymes-2",
-   "question": "Une phrase dont chaque mot donne une initiale est :",
+   "question": "« Mon Vieux, Tu M’as Jeté Sur Une Nappe » : comment appelle-t-on une phrase dont les initiales aident à retenir une liste ?",
    "options": [
     {
      "texte": "Un acrostiche",
@@ -258,17 +267,17 @@
      "juste": false
     },
     {
-     "texte": "Un crochet",
+     "texte": "Une rime",
      "juste": false
     }
    ],
-   "explication": "L’acronyme est un mot, l’acrostiche une phrase."
+   "explication": "L’acronyme est un mot (OTAN), l’acrostiche une phrase."
   }
  ],
  "chaine": [
   {
    "id": "f-chaine-0",
-   "question": "Que vient juste après la lampe ?",
+   "question": "Dans la liste que vous venez de mémoriser, quel objet vient juste après la lampe ?",
    "reponses": [
     "corde"
    ],
@@ -277,7 +286,7 @@
   },
   {
    "id": "f-chaine-1",
-   "question": "Quel est le dernier élément ?",
+   "question": "Quel était le dernier objet de la liste que vous venez de mémoriser ?",
    "reponses": [
     "piano"
    ],
@@ -286,83 +295,83 @@
   },
   {
    "id": "f-chaine-2",
-   "question": "Quel lien tiendra le mieux ?",
+   "question": "Vous devez retenir « marteau » puis « lampe ». Quelle image vous aidera le plus ?",
    "options": [
     {
      "texte": "Le marteau fracasse la lampe",
      "juste": true
     },
     {
-     "texte": "Le marteau est à côté de la lampe",
+     "texte": "Le marteau est posé à côté de la lampe",
      "juste": false
     },
     {
-     "texte": "Le marteau, puis la lampe",
+     "texte": "Vous répétez « marteau, lampe »",
      "juste": false
     }
    ],
-   "explication": "Il faut une action entre les deux objets."
+   "explication": "Quand un objet agit sur l’autre, le premier fait revenir le second."
   }
  ],
  "crochets": [
   {
    "id": "f-crochets-0",
-   "question": "Quel est le point 4 ?",
+   "question": "Dans la liste numérotée que vous venez de mémoriser, quel est le point 4 ?",
    "reponses": [
     "dentiste"
    ],
-   "explication": "Le trèfle du 4 se coince entre les dents du dentiste.",
+   "explication": "Avec l’image du 4, un trèfle : il se coince entre les dents du dentiste.",
    "memoriser": "1. Pain   2. Timbres   3. Peinture   4. Dentiste   5. Essence"
   },
   {
    "id": "f-crochets-1",
-   "question": "Un cygne attaque le facteur. Quel est le numéro du facteur ?",
+   "question": "Dans la méthode des chiffres en images, le cygne représente le 2. Vous avez imaginé un cygne qui attaque le facteur. À quelle place de la liste est le facteur ?",
    "reponses": [
     "2",
     "deux"
    ],
-   "explication": "Le cygne est l’image du 2."
+   "explication": "Le cygne est l’image du 2 : le facteur est donc le deuxième."
   },
   {
    "id": "f-crochets-2",
-   "question": "Deux listes numérotées le même jour. Que faire ?",
+   "question": "Vous retenez deux listes numérotées le même jour, en associant une image à chaque numéro. Comment éviter de les confondre ?",
    "options": [
     {
-     "texte": "Une table d’images par liste",
+     "texte": "Prendre des images de numéros différentes pour chaque liste",
      "juste": true
     },
     {
-     "texte": "Les mêmes crochets pour les deux",
+     "texte": "Garder les mêmes images pour les deux",
      "juste": false
     },
     {
-     "texte": "Réciter les deux d’affilée",
+     "texte": "Réciter les deux listes à la suite",
      "juste": false
     }
    ],
-   "explication": "Les mêmes crochets feraient se mélanger les listes."
+   "explication": "Avec les mêmes images, le point 2 de la première liste se mélange au point 2 de la seconde."
   }
  ],
  "palais": [
   {
    "id": "f-palais-0",
-   "question": "Qu’y a-t-il dans la cuisine ?",
+   "question": "Dans la maison que vous venez de mémoriser, qu’y a-t-il dans la cuisine ?",
    "reponses": [
     "volcan"
    ],
    "explication": "Porte, ours. Escalier, violon. Cuisine, volcan. Lit, requin.",
-   "memoriser": "Porte : ours. Escalier : violon. Cuisine : volcan. Lit : requin."
+   "memoriser": "Une image par pièce. Porte : un ours. Escalier : un violon. Cuisine : un volcan. Lit : un requin."
   },
   {
    "id": "f-palais-1",
-   "question": "Quel trajet choisir pour commencer ?",
+   "question": "Le palais de mémoire consiste à poser des images le long d’un trajet. Quel trajet choisir pour débuter ?",
    "options": [
     {
-     "texte": "Celui de votre logement",
+     "texte": "Le tour de votre logement",
      "juste": true
     },
     {
-     "texte": "Un château imaginaire",
+     "texte": "Un château que vous inventez",
      "juste": false
     },
     {
@@ -370,11 +379,11 @@
      "juste": false
     }
    ],
-   "explication": "Un lieu connu se parcourt sans effort."
+   "explication": "Un lieu bien connu se parcourt de tête sans effort, et ses pièces ne se confondent pas."
   },
   {
    "id": "f-palais-2",
-   "question": "Combien d’images par lieu ?",
+   "question": "Dans un palais de mémoire, combien d’images poser à chaque endroit du trajet ?",
    "options": [
     {
      "texte": "Une seule",
@@ -385,7 +394,7 @@
      "juste": false
     },
     {
-     "texte": "Autant que possible",
+     "texte": "Le plus possible",
      "juste": false
     }
    ],
@@ -395,16 +404,16 @@
  "noms": [
   {
    "id": "f-noms-0",
-   "question": "Comment s’appelle la personne aux sourcils roux ?",
+   "question": "Parmi les deux personnes que vous venez de mémoriser, comment s’appelle celle aux sourcils roux ?",
    "reponses": [
     "Renard"
    ],
-   "explication": "Mme Renard : sourcils roux. M. Dupré : menton vert comme un pré.",
+   "explication": "Renard, roux comme l’animal. L’autre, Dupré, a une barbe verte comme un pré.",
    "memoriser": "Mme Renard a d’épais sourcils roux. M. Dupré a une barbe verte."
   },
   {
    "id": "f-noms-1",
-   "question": "Quel trait est le plus sûr ?",
+   "question": "Pour retenir un nom, on accroche une image à un trait du visage. Quel trait choisir pour reconnaître la personne dans un an ?",
    "options": [
     {
      "texte": "La mâchoire",
@@ -419,120 +428,120 @@
      "juste": false
     }
    ],
-   "explication": "Lunettes et coiffure changent."
+   "explication": "Les lunettes et la coiffure changent, la mâchoire non."
   },
   {
    "id": "f-noms-2",
-   "question": "Faut-il raconter l’image à la personne ?",
+   "question": "Pour retenir le nom d’un collègue, vous avez inventé une image moqueuse de son visage. Faut-il la lui raconter ?",
    "options": [
     {
-     "texte": "Non, jamais",
+     "texte": "Non, elle reste dans votre tête",
      "juste": true
     },
     {
-     "texte": "Oui, toujours",
+     "texte": "Oui, pour l’aider à retenir le vôtre",
      "juste": false
     },
     {
-     "texte": "Seulement si elle est drôle",
+     "texte": "Oui, si elle est drôle",
      "juste": false
     }
    ],
-   "explication": "L’image caricature : elle reste dans votre tête."
+   "explication": "L’image est une caricature : elle peut blesser."
   }
  ],
  "vocabulaire": [
   {
    "id": "f-vocabulaire-0",
-   "question": "Que veut dire « ventana » ?",
+   "question": "En espagnol, que veut dire « ventana » ?",
    "reponses": [
     "fenêtre"
    ],
    "explication": "Le vent entre par la fenêtre.",
-   "memoriser": "« ventana » : fenêtre. Le vent entre par la fenêtre."
+   "memoriser": "Espagnol : « ventana » veut dire « fenêtre ». Pour s’en souvenir : le vent entre par la fenêtre."
   },
   {
    "id": "f-vocabulaire-1",
-   "question": "Que veut dire « cama » ?",
+   "question": "En espagnol, que veut dire « cama » ?",
    "reponses": [
     "lit"
    ],
    "explication": "Un camarade dort dans votre lit.",
-   "memoriser": "« cama » : lit. Un camarade dort dans votre lit."
+   "memoriser": "Espagnol : « cama » veut dire « lit ». Pour s’en souvenir : un camarade dort dans votre lit."
   },
   {
    "id": "f-vocabulaire-2",
-   "question": "Que donne le mot-clé ?",
+   "question": "Pour retenir que « pato » veut dire canard, vous pensez à « patte haut ». Qu’est-ce que cette astuce ne vous apprend pas ?",
    "options": [
     {
-     "texte": "Le sens du mot",
+     "texte": "La bonne prononciation",
      "juste": true
     },
     {
-     "texte": "L’accent",
+     "texte": "Le sens du mot",
      "juste": false
     },
     {
-     "texte": "La grammaire",
+     "texte": "Le lien entre le mot et l’animal",
      "juste": false
     }
    ],
-   "explication": "Pour l’accent, il faut écouter la vraie prononciation."
+   "explication": "Le mot français ne sonne que de façon approchée : il faut écouter la vraie prononciation."
   }
  ],
  "regrouper": [
   {
    "id": "f-regrouper-0",
-   "question": "Retapez les huit chiffres",
+   "question": "Écrivez les huit chiffres que vous venez de mémoriser.",
    "reponses": [
     "19452001"
    ],
-   "explication": "Deux dates : 1945 et 2001.",
+   "explication": "Deux dates se cachent dans la série : 1945 et 2001.",
    "memoriser": "19452001"
   },
   {
    "id": "f-regrouper-1",
-   "question": "Comment découper ONUUEOTAN ?",
+   "question": "Vous devez retenir la suite de lettres ONUUEOTAN. Quel découpage est le plus facile à retenir ?",
    "options": [
     {
-     "texte": "ONU · UE · OTAN",
+     "texte": "ONU, UE, OTAN",
      "juste": true
     },
     {
-     "texte": "ONUU · EOTAN",
+     "texte": "ONUU, EOTAN",
      "juste": false
     },
     {
-     "texte": "ON · UU · EO · TAN",
+     "texte": "ON, UU, EO, TAN",
      "juste": false
     }
    ],
-   "explication": "On coupe là où le sens change."
+   "explication": "Trois sigles connus remplacent neuf lettres."
   },
   {
    "id": "f-regrouper-2",
-   "question": "Selon Cowan (2001), combien de paquets tient-on en tête ?",
+   "question": "Combien d’éléments nouveaux peut-on garder en tête à la fois, selon le chercheur Nelson Cowan (2001) ?",
    "options": [
     {
      "texte": "Environ 4",
      "juste": true
     },
     {
-     "texte": "Environ 7",
+     "texte": "Environ 12",
      "juste": false
     },
     {
-     "texte": "Environ 12",
+     "texte": "Environ 20",
      "juste": false
     }
    ],
-   "explication": "7, plus ou moins 2, était l’estimation de Miller (1956)."
+   "explication": "D’où l’intérêt de faire des paquets courts. Miller (1956) avançait 7, plus ou moins 2."
   }
  ],
  "chiffres": [
   {
    "id": "f-chiffres-0",
-   "question": "Quelle est l’image du 3 ?",
+   "question": "Dans la méthode des chiffres en images, chaque chiffre devient un objet de même forme. Quel objet à trois pointes représente le 3 ?",
    "reponses": [
     "trident"
    ],
@@ -540,7 +549,7 @@
   },
   {
    "id": "f-chiffres-1",
-   "question": "Un cygne renverse un sablier, qui écrase une bougie. Quel nombre ?",
+   "question": "Chiffres en images : 1 est une bougie, 2 un cygne, 8 un sablier. Un cygne renverse un sablier, qui écrase une bougie. Quel nombre à trois chiffres cette scène donne-t-elle ?",
    "reponses": [
     "281"
    ],
@@ -548,65 +557,76 @@
   },
   {
    "id": "f-chiffres-2",
-   "question": "Quelle scène convient pour 14 ?",
+   "question": "Chiffres en images : 1 est une bougie, 4 un trèfle. Quelle scène représente le mieux 14 ?",
    "options": [
     {
-     "texte": "La bougie met le feu au trèfle",
+     "texte": "Une bougie met le feu à un trèfle",
      "juste": true
     },
     {
-     "texte": "Le trèfle éteint la bougie",
+     "texte": "Un trèfle éteint une bougie",
      "juste": false
     },
     {
-     "texte": "À 2 mètres de la bougie, un trèfle",
+     "texte": "Une bougie est à 2 mètres d’un trèfle",
      "juste": false
     }
    ],
-   "explication": "L’ordre compte, et aucun autre chiffre ne doit entrer dans la scène."
+   "explication": "La bougie vient d’abord, car le 1 est en premier. Et aucun autre chiffre, comme « 2 mètres », ne doit entrer dans la scène."
   }
  ],
  "rimes": [
   {
    "id": "f-rimes-0",
-   "question": "Quel mot du cours rime avec 2 ?",
-   "reponses": [
-    "feu"
-   ],
-   "explication": "Deux, feu."
-  },
-  {
-   "id": "f-rimes-1",
-   "question": "Un roi glisse sur une truite. Quel nombre ?",
-   "reponses": [
-    "38"
-   ],
-   "explication": "Trois, roi. Huit, truite."
-  },
-  {
-   "id": "f-rimes-2",
-   "question": "Pourquoi ne pas mêler rimes et formes ?",
+   "question": "Dans la méthode des rimes, chaque chiffre a un mot qui rime avec lui. Lequel de ces mots convient pour 2 ?",
+   "explication": "Deux, feu. Roi rime avec trois, vis avec six.",
    "options": [
     {
-     "texte": "Un chiffre aurait deux images",
+     "texte": "Feu",
      "juste": true
     },
     {
-     "texte": "Les rimes sont trop longues",
+     "texte": "Roi",
      "juste": false
     },
     {
-     "texte": "Les formes sont plus justes",
+     "texte": "Vis",
+     "juste": false
+    }
+   ]
+  },
+  {
+   "id": "f-rimes-1",
+   "question": "Dans la méthode des rimes, chaque chiffre devient un mot qui rime avec lui. Un roi glisse sur une truite : quel nombre à deux chiffres est-ce ?",
+   "reponses": [
+    "38"
+   ],
+   "explication": "Roi rime avec trois, truite avec huit : 38."
+  },
+  {
+   "id": "f-rimes-2",
+   "question": "Le 2 peut devenir « feu » (la rime) ou « cygne » (la forme). Pourquoi ne pas utiliser les deux méthodes dans la même histoire ?",
+   "options": [
+    {
+     "texte": "On ne saurait plus quelle image représente quel chiffre",
+     "juste": true
+    },
+    {
+     "texte": "Les rimes sont trop longues à dire",
+     "juste": false
+    },
+    {
+     "texte": "Les formes sont interdites avec les rimes",
      "juste": false
     }
    ],
-   "explication": "Le 2 serait à la fois feu et cygne."
+   "explication": "Un chiffre doit toujours avoir une seule image dans une même histoire."
   }
  ],
  "majeur": [
   {
    "id": "f-majeur-0",
-   "question": "Quel mot code 32 ?",
+   "question": "Dans le système majeur, chaque chiffre a une consonne : M pour 3, N pour 2, L pour 5, R pour 4. Quel mot représente 32 ?",
    "options": [
     {
      "texte": "Mine",
@@ -621,40 +641,40 @@
      "juste": false
     }
    ],
-   "explication": "M pour 3, N pour 2."
+   "explication": "Mine : M pour 3, N pour 2. Lune donnerait 52 et reine 42."
   },
   {
    "id": "f-majeur-1",
-   "question": "Quel nombre code le mot « tasse » ?",
+   "question": "Dans le système majeur, T vaut 1 et le son S vaut 0. Les voyelles ne comptent pas. Quel nombre représente le mot « tasse » ?",
    "reponses": [
     "10"
    ],
-   "explication": "T pour 1, S pour 0. Le double S ne fait qu’un son."
+   "explication": "T donne 1, le son S donne 0. Les deux S ne font qu’un seul son."
   },
   {
    "id": "f-majeur-2",
-   "question": "Qu’est-ce qui ne compte jamais ?",
+   "question": "Le système majeur transforme un nombre en mot grâce aux lettres. Lesquelles ajoute-t-on librement, sans changer le nombre ?",
    "options": [
     {
      "texte": "Les voyelles",
      "juste": true
     },
     {
-     "texte": "Les M",
+     "texte": "Les consonnes",
      "juste": false
     },
     {
-     "texte": "Les R",
+     "texte": "Les majuscules",
      "juste": false
     }
    ],
-   "explication": "Seules les consonnes entendues comptent."
+   "explication": "Seules les consonnes que l’on entend codent un chiffre."
   }
  ],
  "dominic": [
   {
    "id": "f-dominic-0",
-   "question": "Quelles initiales donne 25 ?",
+   "question": "Dans le système Dominic, chaque chiffre devient une lettre : 1 A, 2 B, 3 C, 4 D, 5 E. Quelles initiales donne 25 ?",
    "reponses": [
     "BE",
     "B E",
@@ -664,36 +684,36 @@
   },
   {
    "id": "f-dominic-1",
-   "question": "Charlie Chaplin (33) cherche à la loupe, le geste d’Agatha Christie (13). Quels sont les quatre chiffres ?",
+   "question": "Système Dominic : 33 est Charlie Chaplin, 13 est Agatha Christie, qui cherche à la loupe. Pour quatre chiffres, la première personne fait le geste de la seconde. Charlie Chaplin cherche à la loupe : quels sont les quatre chiffres ?",
    "reponses": [
     "3313"
    ],
-   "explication": "La personne d’abord, le geste ensuite."
+   "explication": "Charlie Chaplin donne 33, le geste d’Agatha Christie donne 13 : 3313."
   },
   {
    "id": "f-dominic-2",
-   "question": "Dans quatre chiffres, que donnent les deux derniers ?",
+   "question": "Avec le système Dominic, 3313 devient « Charlie Chaplin (33) cherche à la loupe, comme Agatha Christie (13) ». Que donnent les deux derniers chiffres ?",
    "options": [
     {
      "texte": "Le geste",
      "juste": true
     },
     {
-     "texte": "La personne",
+     "texte": "La personne que l’on voit",
      "juste": false
     },
     {
-     "texte": "Le lieu",
+     "texte": "Le lieu de la scène",
      "juste": false
     }
    ],
-   "explication": "Les deux premiers donnent la personne."
+   "explication": "Les deux premiers chiffres donnent la personne, les deux derniers son geste."
   }
  ],
  "pao": [
   {
    "id": "f-pao-0",
-   "question": "« Ali Baba (40) ausculte (33) une voiture (07). » Quels sont les six chiffres ?",
+   "question": "Dans cette méthode, une scène réunit un personnage, une action et un objet, et chacun vaut deux chiffres. « Ali Baba (40) ausculte (33) une voiture (07) » : quels sont les six chiffres, dans l’ordre ?",
    "reponses": [
     "403307"
    ],
@@ -701,7 +721,7 @@
   },
   {
    "id": "f-pao-1",
-   "question": "Que donnent les deux chiffres du milieu ?",
+   "question": "Pour retenir 403307, on imagine une seule scène : un personnage (40), une action (33) et un objet (07). Si les chiffres du milieu changent, qu’est-ce qui change dans la scène ?",
    "options": [
     {
      "texte": "L’action",
@@ -716,26 +736,26 @@
      "juste": false
     }
    ],
-   "explication": "L’ordre est toujours personnage, action, objet."
+   "explication": "L’ordre est toujours le même : personnage, action, objet."
   },
   {
    "id": "f-pao-2",
-   "question": "Pour un simple code à quatre chiffres ?",
+   "question": "Vous voulez seulement retenir un code à quatre chiffres. Quelle méthode demande le moins de préparation ?",
    "options": [
     {
-     "texte": "Les chiffres en images suffisent",
+     "texte": "Les chiffres en images : 10 objets à connaître",
      "juste": true
     },
     {
-     "texte": "Il faut une table PAO complète",
+     "texte": "Personnage, action, objet : 300 éléments à connaître",
      "juste": false
     },
     {
-     "texte": "Aucune méthode ne convient",
+     "texte": "Le système Dominic : 100 personnes à connaître",
      "juste": false
     }
    ],
-   "explication": "La table PAO demande 300 éléments : trop pour un code."
+   "explication": "Les méthodes à 100 ou 300 éléments servent aux très longs nombres."
   }
  ]
 }

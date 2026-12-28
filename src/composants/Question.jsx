@@ -5,7 +5,7 @@ import { bonneReponse, estJuste, melanger } from '../moteur/questions.js';
 
 // « suite » reçoit vrai ou faux, et rend les boutons affichés après la correction.
 // Sans correction (examen), « repondre » est appelé dès la validation.
-export default function Question({ q, suite, repondre, bouton = 'Vérifier' }) {
+export default function Question({ q, sujet, suite, repondre, bouton = 'Vérifier' }) {
   const [cache, setCache] = useState(!q.memoriser);
   const [choix, setChoix] = useState([]);
   const [texte, setTexte] = useState('');
@@ -18,7 +18,7 @@ export default function Question({ q, suite, repondre, bouton = 'Vérifier' }) {
   if (!cache)
     return (
       <div className="carte memoriser">
-        <p className="discret">À mémoriser avec la méthode</p>
+        <p className="discret">{sujet && `${sujet}. `}Mémorisez ceci. Une question suivra, le texte sera caché.</p>
         <p className="donnees">{q.memoriser}</p>
         <button className="plein" onClick={() => setCache(true)}>C’est mémorisé, cacher</button>
       </div>
@@ -34,7 +34,7 @@ export default function Question({ q, suite, repondre, bouton = 'Vérifier' }) {
   const classe = (i) => (fini ? (q.options[i].juste ? 'juste' : choix.includes(i) ? 'faux' : '') : '');
   return (
     <form className="question" onSubmit={valider}>
-      <h2>{q.question}</h2>
+      <div>{sujet && <p className="sujet">{sujet}</p>}<h2>{q.question}</h2></div>
       {q.options ? (
         <>
           {plusieurs && <p className="discret">Plusieurs réponses à trouver.</p>}

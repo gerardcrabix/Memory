@@ -7,7 +7,7 @@ import { joursAvant } from '../moteur/revision.js';
 const jours = (n) => (n === 1 ? 'demain' : `dans ${n} jours`);
 
 export default function Revision() {
-  const { file, etatDe, noterCarte } = useMemoire();
+  const { file, etatDe, noterCarte, leconDeQuestion, paquets } = useMemoire();
   // La file est figée à l'ouverture ; une carte ratée repasse à la fin, sans
   // être notée une seconde fois.
   const [L, setL] = useState(() => file.map((q) => ({ q })));
@@ -36,7 +36,7 @@ export default function Revision() {
     <main className="page epreuve">
       <div><Link className="retour" to="/">Arrêter</Link><h1>Révision</h1></div>
       <div className="avancement"><progress max={L.length} value={i} aria-label="Avancement" />{c.rappel ? 'Encore une fois' : `Carte ${i + 1} sur ${L.length}`}</div>
-      <Question key={i} q={c.q} suite={(juste, corriger) =>
+      <Question key={i} q={c.q} sujet={leconDeQuestion(c.q.id)?.titre ?? paquets.find((p) => p.id === c.q.paquet)?.titre} suite={(juste, corriger) =>
         juste ? (c.rappel ? <button type="button" className="plein" onClick={() => passer('bien')}>Continuer</button> : (
           <div className="notes" role="group" aria-label="Était-ce facile ?">{[['difficile', 'Difficile'], ['bien', 'Bien'], ['facile', 'Facile']].map(([k, nom]) => <button type="button" key={k} disabled={envoi} className={k === 'bien' ? 'plein' : ''} onClick={() => passer(k)}><span>{nom}<small>{jours(joursAvant(e, k))}</small></span></button>)}</div>
         )) : (

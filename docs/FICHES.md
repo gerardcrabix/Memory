@@ -11,8 +11,9 @@ Chemin d'un livre : PDF ou EPUB confié à Claude, lot JSON, import dans l'app (
 3. Chaque passage porte sa page, ou sa section pour un EPUB.
 4. `exemples` : ceux du livre, reformulés. Un exemple inventé le dit dans `note`.
 5. Au moins 3 questions par fiche, avec d'autres données que celles des exemples. Une erreur proposée doit être plausible et réellement fausse d'après le livre.
-6. En cas de désaccord avec une leçon de l'app, le dire dans `piege` avec la source.
-7. Avant de livrer : `npm run fiches -- lots/livre.json livres/livre.txt` retrouve chaque citation dans le texte du livre. Le contrôle ne dit pas si une question est bien posée : relire.
+6. Chaque question se comprend seule, dans un test mélangé : nommer la méthode, rappeler la règle utile, écrire une phrase complète. Pas de « la règle du cours » ni de « que donne le milieu ? ».
+7. En cas de désaccord avec une leçon de l'app, le dire dans `piege` avec la source.
+8. Avant de livrer : `npm run fiches -- lots/livre.json livres/livre.txt` retrouve chaque citation dans le texte du livre. Le contrôle ne dit pas si une question est bien posée : relire.
 
 ## Format
 

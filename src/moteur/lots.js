@@ -14,6 +14,7 @@ export const demandeCartes = (nombre) => `Voici un document joint ou collé dans
 Règles :
 - Uniquement ce qui est écrit dans le document. N'invente rien.
 - Chaque question cite le passage exact, mot pour mot, avec sa page ou sa section.
+- Chaque question se comprend seule, sans le document sous les yeux : nomme le sujet, ne renvoie pas à « la règle du cours ».
 - Choix multiple : 3 ou 4 options, une ou plusieurs justes, erreurs plausibles. Réponse courte : « reponses » contient toutes les formes acceptées.
 - Une explication d'une phrase par question.
 

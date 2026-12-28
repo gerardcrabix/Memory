@@ -24,6 +24,11 @@ test('chaque leçon a son test, et chaque question une seule lecture possible', 
     }
   }
   assert.equal(ids.size, 48);
+  // Une question doit se comprendre seule : ni renvoi au cours, ni énoncé télégraphique.
+  for (const q of Object.values(BANQUE).flat()) {
+    assert.doesNotMatch(q.question, /du cours|de la leçon/, q.id);
+    assert.ok(q.question.length >= 35, q.id);
+  }
   for (const l of lecons) assert.ok(l.principe && l.piege && groupes.some((g) => g.id === l.groupe), l.id);
 });
 

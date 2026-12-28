@@ -29,7 +29,7 @@ function Deroule({ test, refaire }) {
       <main className="page epreuve">
         {tete}
         <div className="avancement"><progress max={Q.length} value={R.length} aria-label="Avancement" />Question {R.length + 1} sur {Q.length}</div>
-        <Question key={q.id} q={q} repondre={examen ? avancer : undefined} bouton={examen ? 'Valider' : 'Vérifier'} suite={(juste) => <button type="button" className="plein" onClick={() => avancer(juste)}>{R.length + 1 < Q.length ? 'Question suivante' : 'Voir le résultat'}</button>} />
+        <Question key={q.id} q={q} sujet={banque[test] ? '' : leconDeQuestion(q.id).titre} repondre={examen ? avancer : undefined} bouton={examen ? 'Valider' : 'Vérifier'} suite={(juste) => <button type="button" className="plein" onClick={() => avancer(juste)}>{R.length + 1 < Q.length ? 'Question suivante' : 'Voir le résultat'}</button>} />
       </main>
     );
   const juste = R.filter((r) => r.juste).length;
