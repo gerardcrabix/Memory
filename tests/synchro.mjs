@@ -69,7 +69,6 @@ async function appareil() {
   c.setDefaultTimeout(8000);
   const p = await c.newPage();
   p.on('pageerror', (e) => erreurs.push(e.message));
-  p.on('dialog', (d) => d.accept());
   await p.goto('http://localhost:4180/');
   return p;
 }
@@ -127,6 +126,7 @@ try {
   await voit(tel, 'Écrite sur ordinateur');
   await tel.getByRole('link', { name: 'Avant le compte' }).click();
   await bouton(tel, 'Supprimer cette histoire').click();
+  await bouton(tel, 'Supprimer').click();
   await tel.getByText('Histoire supprimée').waitFor();
   await pousser(tel);
   await pousser(ordi);
@@ -158,6 +158,7 @@ try {
   assert.equal(await tel.locator('#fiches').count(), 0);
   await aller(ordi, 'reglages');
   await bouton(ordi, "Retirer Livre d'essai (fictif)").click();
+  await bouton(ordi, 'Retirer le livre').click();
   await ordi.getByText('Livre retiré').waitFor();
   await pousser(tel);
   await aller(tel, 'theorie');
@@ -170,6 +171,7 @@ try {
   await aller(tel, 'reglages');
   await tel.getByText(/Synchronisation impossible/).waitFor();
   await bouton(tel, 'Se déconnecter').click();
+  await bouton(tel, 'Me déconnecter').click();
   await tel.locator('#n-email').waitFor();
   panne = false;
   await connecter(tel, 'alice');

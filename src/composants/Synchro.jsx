@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useMemoire } from '../Memoire.jsx';
 import { Bande } from './Bande.jsx';
+import { confirmer } from './confirmer.js';
 import * as nuage from '../donnees/nuage.js';
 
 const THEME = { id: 'synchro', nom: 'Compte et synchronisation', icone: 'nuage' };
@@ -19,6 +20,7 @@ export default function Synchro() {
     if (connecte) nuage.compte().then(setCompte, () => {});
   }, [connecte, occupe]);
 
+  if (import.meta.env.MODE === 'essai') return <Bande theme={THEME} ouverte resume="version d’essai"><p>Version d’essai, sans compte. Vos données restent dans ce navigateur, sur cet appareil. Pour les garder, exportez-les plus bas : le fichier pourra être restauré dans la version finale.</p></Bande>;
   if (!nuage.configure) return <Bande theme={THEME} ouverte resume="base à relier"><p>La base en ligne n’est pas encore reliée. Tout fonctionne sur cet appareil, et vos données suivront votre compte à la première connexion.</p></Bande>;
 
   async function faire(fn) {
@@ -45,8 +47,8 @@ export default function Synchro() {
       }
     });
   };
-  const partir = () => {
-    if (nbAttente && !confirm(`${nbAttente} changements ne sont pas encore en ligne. Ils resteront sur cet appareil jusqu'à votre prochaine connexion. Se déconnecter ?`)) return;
+  const partir = async () => {
+    if (nbAttente && !(await confirmer(`${nbAttente} changements ne sont pas encore en ligne. Ils resteront sur cet appareil jusqu'à votre prochaine connexion. Se déconnecter ?`, 'Me déconnecter'))) return;
     faire(async () => { await nuage.deconnecter(); location.reload(); });
   };
   const formulaire = (

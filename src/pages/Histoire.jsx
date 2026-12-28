@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useMemoire } from '../Memoire.jsx';
 import { Bande } from '../composants/Bande.jsx';
+import { confirmer } from '../composants/confirmer.js';
 import Claude from '../composants/Claude.jsx';
 import { Images } from '../composants/Dessin.jsx';
 import { TONS, demandeHistoire, lireHistoire } from '../moteur/lots.js';
@@ -29,7 +30,7 @@ function Ouverte({ h }) {
     }
   };
   const supprimer = async () => {
-    if (confirm(`Supprimer « ${h.titre} », sur tous vos appareils ?`) && (await agir(() => base.ecrire({}, { histoires: [h.id] }), 'Histoire supprimée'))) aller('/histoires');
+    if ((await confirmer(`Supprimer « ${h.titre} », sur tous vos appareils ?`, 'Supprimer')) && (await agir(() => base.ecrire({}, { histoires: [h.id] }), 'Histoire supprimée'))) aller('/histoires');
   };
   const donnees = h.scenes.map((s) => s.donnee);
   return (

@@ -2,13 +2,14 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
   // Chemins relatifs : l'app est servie dans un sous-dossier par GitHub Pages.
   base: './',
   define: { __VERSION_BUILD__: JSON.stringify(new Date().toISOString()) },
   plugins: [
     react(),
     VitePWA({
+      disable: mode === 'essai',
       // « prompt » et non « autoUpdate » : un rechargement automatique ferait
       // perdre une histoire en cours de saisie.
       registerType: 'prompt',
@@ -31,4 +32,4 @@ export default defineConfig({
       },
     }),
   ],
-});
+}));

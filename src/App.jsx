@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { HashRouter, NavLink, Route, Routes, useLocation } from 'react-router-dom';
+import { HashRouter, MemoryRouter, NavLink, Route, Routes, useLocation } from 'react-router-dom';
 import { useRegisterSW } from 'virtual:pwa-register/react';
 import { FournisseurMemoire } from './Memoire.jsx';
 import { Icone } from './composants/Icone.jsx';
@@ -15,6 +15,8 @@ import Histoires from './pages/Histoires.jsx';
 import Histoire from './pages/Histoire.jsx';
 import Reglages from './pages/Reglages.jsx';
 
+// La version d'essai est affichée dans un cadre : l'adresse n'y suit pas les pages.
+const Routeur = import.meta.env.MODE === 'essai' ? MemoryRouter : HashRouter;
 const ONGLETS = [
   ['/', 'soleil', "Aujourd'hui"],
   ['/theorie', 'livre', 'Théorie'],
@@ -53,7 +55,7 @@ function MiseAJour() {
 
 export default function App() {
   return (
-    <HashRouter>
+    <Routeur>
       <MiseAJour />
       <FournisseurMemoire>
         <HautDePage />
@@ -80,6 +82,6 @@ export default function App() {
           ))}
         </nav>
       </FournisseurMemoire>
-    </HashRouter>
+    </Routeur>
   );
 }

@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import { useMemoire } from '../Memoire.jsx';
 import { Bande } from './Bande.jsx';
+import { confirmer } from './confirmer.js';
 import { lireFiches } from '../moteur/lots.js';
 import * as nuage from '../donnees/nuage.js';
 
@@ -31,9 +32,9 @@ export default function Bibliotheque() {
       setMsg(`Rien n'a été ajouté : ${err.message}.`);
     }
   };
-  const retirer = (l) => {
+  const retirer = async (l) => {
     const L = fiches.filter((f) => f.livre.id === l.id);
-    if (confirm(`Retirer « ${l.titre} » et ses ${L.length} fiches${nuageEtat.connecte ? ', pour tous les membres' : ''} ?`)) agir(() => nuage.publierFiches(L, true), 'Livre retiré');
+    if (await confirmer(`Retirer « ${l.titre} » et ses ${L.length} fiches${nuageEtat.connecte ? ', pour tous les membres' : ''} ?`, 'Retirer le livre')) agir(() => nuage.publierFiches(L, true), 'Livre retiré');
   };
   if (!peut && !livres.length) return null;
   return (

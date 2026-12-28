@@ -1,6 +1,7 @@
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useMemoire } from '../Memoire.jsx';
 import { Bande, Depliable } from '../composants/Bande.jsx';
+import { confirmer } from '../composants/confirmer.js';
 import { bonneReponse } from '../moteur/questions.js';
 import { dateCourte, iso } from '../moteur/dates.js';
 import * as base from '../donnees/base.js';
@@ -29,7 +30,7 @@ export default function Document() {
     return agir(() => base.ecrire({}, { cartes: [c.id], ...(e && { etats: [c.id] }) }), 'Carte écartée', () => agir(() => base.ecrire({ cartes: [c], ...(e && { etats: [e] }) })));
   };
   const supprimer = async () => {
-    if (!confirm(`Supprimer « ${p.titre} » et ses ${L.length} cartes, sur tous vos appareils ?`)) return;
+    if (!(await confirmer(`Supprimer « ${p.titre} » et ses ${L.length} cartes, sur tous vos appareils ?`, 'Supprimer'))) return;
     if (await agir(() => base.ecrire({}, { paquets: [id], cartes: L.map((c) => c.id), etats: L.filter((c) => etatDe(c.id)).map((c) => c.id) }), 'Document supprimé')) aller('/documents');
   };
   return (

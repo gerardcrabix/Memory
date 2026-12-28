@@ -20,7 +20,6 @@ async function ouvrir(options = {}) {
   c.setDefaultTimeout(6000);
   const p = await c.newPage();
   p.on('pageerror', (e) => erreurs.push(e.message));
-  p.on('dialog', (d) => d.accept());
   await p.goto(URL_APP);
   return { c, p };
 }
@@ -156,6 +155,13 @@ try {
   await aller(p, 'formation/livre:essai');
   await p.getByText('Question 1 sur 6').waitFor();
 
+  // Retirer demande confirmation ; Annuler ne touche à rien.
+  await aller(p, 'reglages');
+  await bouton(p, "Retirer Livre d'essai (fictif)").click();
+  await p.locator('.confirmer').getByRole('button', { name: 'Annuler' }).click();
+  await bouton(p, "Retirer Livre d'essai (fictif)").waitFor();
+  await p.locator('.confirmer').waitFor({ state: 'detached' });
+
   // Réglages : image remplacée, sauvegarde remise sur un appareil neuf.
   await aller(p, 'reglages');
   await p.getByRole('button', { name: /Mes images de chiffres/ }).click();
@@ -172,6 +178,7 @@ try {
   await neuf.p.locator('#restaurer').setInputFiles({ name: 'x.json', mimeType: 'application/json', buffer: Buffer.from('{}') });
   await neuf.p.getByText(/Rien n'a été modifié/).waitFor();
   await neuf.p.locator('#restaurer').setInputFiles(fichier);
+  await bouton(neuf.p, 'Remettre').click();
   await neuf.p.getByText('Sauvegarde restaurée').waitFor();
   await aller(neuf.p, 'histoires');
   await neuf.p.getByText('Le trident et le thermomètre').waitFor();

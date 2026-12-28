@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import { Bande } from '../composants/Bande.jsx';
 import Bibliotheque from '../composants/Bibliotheque.jsx';
+import { confirmer } from '../composants/confirmer.js';
 import Synchro from '../composants/Synchro.jsx';
 import { useMemoire } from '../Memoire.jsx';
 import CHIFFRES from '../donnees/chiffres.json';
@@ -17,7 +18,11 @@ export default function Reglages() {
   const [msg, setMsg] = useState('');
   const sauver = async () => {
     const blob = new Blob([await base.exporter()], { type: 'application/json' });
-    if (await remettre(blob, `cajac-memoire-${auj}.json`)) await agir(() => base.regler('sauvegardeLe', auj));
+    try {
+      if (await remettre(blob, `cajac-memoire-${auj}.json`)) await agir(() => base.regler('sauvegardeLe', auj), 'Sauvegarde enregistrée');
+    } catch (e) {
+      setMsg(`La sauvegarde n'a pas pu être enregistrée : ${e.message}.`);
+    }
   };
   const restaurer = async (e) => {
     const f = e.target.files[0];
@@ -25,7 +30,7 @@ export default function Reglages() {
     if (!f) return;
     try {
       const d = base.lireSauvegarde(await f.text());
-      if (!confirm(`Remettre ${d.cartes.length} cartes et ${d.histoires.length} histoires ? Ce qui a changé depuis cette sauvegarde reprendra sa valeur d'alors.`)) return;
+      if (!(await confirmer(`Remettre ${d.cartes.length} cartes et ${d.histoires.length} histoires ? Ce qui a changé depuis cette sauvegarde reprendra sa valeur d'alors.`, 'Remettre', false))) return;
       setMsg('');
       await agir(() => base.restaurer(d), 'Sauvegarde restaurée');
     } catch (err) {
