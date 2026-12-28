@@ -115,6 +115,8 @@ Ce réglage vaut pour la suite. Le tout premier enregistrement du dépôt contie
 
 ### B2. Donner l'adresse et la clé à l'app
 
+> **Déjà fait** : l'adresse et la clé publique sont dans `src/donnees/projet.js`. Cette étape ne sert que pour changer de projet Supabase.
+
 1. Dans le dépôt : **Settings**, puis **Secrets and variables**, puis **Actions**.
 2. Onglet **Variables** (pas « Secrets »).
 3. **New repository variable**, deux fois :
