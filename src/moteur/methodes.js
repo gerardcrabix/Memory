@@ -22,7 +22,7 @@ export const METHODES = [
   {
     id: 'dates', nom: 'Dates que personne ne connaît', lecon: 'majeur', aide: 'inventions imaginaires et leur année', debut: 2, max: 6, unite: 'dates',
     etapes: ['Coupez l’année en deux paires : 14 et 62.', 'Changez chaque paire en votre mot.', 'Mettez les deux mots en scène avec l’invention.'],
-    creer: (n, permis, hasard) => tirer(INVENTIONS, n, hasard).map((x) => { const siecle = permis.filter((p) => p >= '11' && p <= '19'); const a = `${siecle.length ? nombre(hasard, siecle) : 11 + Math.floor(hasard() * 9)}${nombre(hasard, permis)}`; return { montre: `Invention de ${x} : ${a}`, demande: `Année de l’invention de ${x}`, reponse: a, paire: a.slice(2), siecle: a.slice(0, 2) }; }),
+    creer: (n, permis, hasard) => tirer(INVENTIONS, n, hasard).map((x) => { const de = `de ${x}`.replace(/^de le /, 'du '); const siecle = permis.filter((p) => p >= '11' && p <= '19'); const a = `${siecle.length ? nombre(hasard, siecle) : 11 + Math.floor(hasard() * 9)}${nombre(hasard, permis)}`; return { montre: `Invention ${de} : ${a}`, demande: `Année de l’invention ${de}`, reponse: a, paire: a.slice(2), siecle: a.slice(0, 2) }; }),
   },
   {
     id: 'chaine', nom: 'Une liste dans l’ordre', lecon: 'chaine', aide: 'l’histoire en chaîne', debut: 5, max: 20, unite: 'mots',
