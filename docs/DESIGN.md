@@ -10,9 +10,9 @@ Théorie, Formation, Documents et Histoires produisent tous le même objet, la c
 
 | Module | Entrée | Sortie | Écran |
 |---|---|---|---|
-| Théorie | PDF et EPUB de référence fournis par l'utilisateur | Leçons courtes, chaque idée liée au livre et à la page (ou à la section pour un EPUB) | Théorie |
+| Théorie | PDF et EPUB de référence fournis par l'utilisateur | Leçons courtes avec exemples, chaque idée liée au livre et à la page (ou à la section pour un EPUB) | Théorie |
 | Bibliothèque des méthodes | Livres et études déposés, nouvelles études proposées | Sources du cours, classées Expert ou Recherche | Bibliothèque des méthodes |
-| Formation | Techniques décrites dans la théorie | Séries d'exercices et mode examen | Formation |
+| Formation | Leçons de la théorie | Tests indépendants : par leçon, mélangé, examen | Formation, Un test en cours |
 | Documents | Fichiers personnels | Cartes A/B/C/D ou réponse libre, validées avant révision | Mes documents, Carte de révision |
 | Histoires | Liste de données | Une scène par donnée, ton Sérieux ou Borderline, puis test | Histoires |
 
@@ -39,7 +39,12 @@ Un PDF scanné n'a pas de texte à comparer. Ses cartes sont signalées et deman
 - Deux étiquettes : Expert (ce qu'un praticien recommande) et Recherche (ce qui a été mesuré). En cas de désaccord, la leçon montre les deux.
 - Exemple de désaccord : Dunlosky et al. (2013) classent l'auto-test et l'espacement en utilité élevée, mais le mot-clé mnémotechnique et l'imagerie pour l'apprentissage de textes en utilité faible. Conséquence : les histoires servent aux listes et données arbitraires, et finissent toujours par un test.
 
-**Chaque technique suit le même parcours.** Une leçon courte, les images à apprendre, un exercice sur une vraie donnée, puis un test sans aide. Chaque méthode du programme a sa leçon dans la maquette. Toutes finissent par un test à réponse tapée ou un exercice, sauf l'espacement, présenté par un simulateur (réussite : délai doublé ; échec : un jour).
+**Leçons et tests sont séparés.**
+- **Théorie** contient les 16 leçons : principe, étapes, exemples travaillés, piège. Aucune question notée. Le sommaire des leçons reste visible sur chaque page.
+- **Formation** contient les tests : une série de 3 questions par leçon, un test mélangé de 10 questions, un examen de 40 questions réussi à 35. Ils s'ouvrent sans avoir lu la leçon.
+- Un test n'emploie jamais les données de la leçon : sinon il mesurerait le souvenir de l'exemple, pas la maîtrise de la méthode.
+- Trois formes de question : choix unique, réponse tapée, données à mémoriser puis à restituer une fois cachées.
+- À l'examen, la correction n'arrive qu'à la fin et renvoie chaque erreur à sa leçon.
 
 ### Programme de méthodes
 

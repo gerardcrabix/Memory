@@ -45,7 +45,7 @@ Les contrôles reposent sur des résumés de recherche web, pas sur la lecture c
 | Palais mental | Une image par lieu d'un trajet connu | Niveau de preuve jugé faible par la revue de 2025 (PMC12514325) | Le palais de mémoire |
 | Liens, histoire | Chaque élément agit sur le suivant | Un maillon perdu peut faire perdre la suite | L'histoire en chaîne |
 | Regroupement | Petits groupes porteurs de sens | Un paquet sans signification reste à apprendre | Regrouper pour alléger |
-| Acronymes, acrostiches | Initiales formant un mot ou une phrase | Aide à rappeler ce que l'on connaît déjà | Acronymes et phrases à initiales |
+| Acronymes, acrostiches | Initiales formant un mot ou une phrase | Aide à rappeler ce que l'on connaît déjà | Acronymes et initiales |
 | Mind Mapping | Arborescence autour d'une idée | Farrand et al. (2002), 50 étudiants : gain à une semaine, motivation plus faible [15] | Quatre outils pour un cours |
 
 ### Chiffres
