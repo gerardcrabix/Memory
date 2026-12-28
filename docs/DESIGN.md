@@ -39,7 +39,7 @@ Un PDF scanné n'a pas de texte à comparer. Ses cartes sont signalées et deman
 - Deux étiquettes : Expert (ce qu'un praticien recommande) et Recherche (ce qui a été mesuré). En cas de désaccord, la leçon montre les deux.
 - Exemple de désaccord : Dunlosky et al. (2013) classent l'auto-test et l'espacement en utilité élevée, mais le mot-clé mnémotechnique et l'imagerie pour l'apprentissage de textes en utilité faible. Conséquence : les histoires servent aux listes et données arbitraires, et finissent toujours par un test.
 
-**Chaque technique suit le même parcours.** Une leçon courte, les images à apprendre, un exercice sur une vraie donnée, puis un test sans aide. Leçon modèle : « Les chiffres en images ».
+**Chaque technique suit le même parcours.** Une leçon courte, les images à apprendre, un exercice sur une vraie donnée, puis un test sans aide. Chaque méthode du programme a sa leçon dans la maquette. Toutes finissent par un test à réponse tapée ou un exercice, sauf l'espacement, présenté par un simulateur (réussite : délai doublé ; échec : un jour).
 
 ### Programme de méthodes
 
@@ -56,6 +56,17 @@ Plan de départ issu de connaissances générales, à confronter aux ouvrages d�
 | Vocabulaire étranger | Mot-clé | Un mot français de son proche, mis en scène avec le sens | Intermédiaire |
 | Très longs nombres, cartes | Personnage, action, objet | Trois éléments par scène | Avancé |
 | Cours, texte, concept | Auto-test et espacement | Retrouver de tête, à intervalles croissants | Socle de tout |
+
+### Limite à enseigner avec chaque méthode
+
+| Méthode | Limite affichée dans la leçon |
+|---|---|
+| Histoire en chaîne | Un maillon perdu peut faire perdre la suite |
+| Liste d'accroche | Les mêmes crochets sur deux listes proches se mélangent |
+| Palais de mémoire | Des lieux trop semblables se confondent |
+| Noms et visages | Un trait changeant (cheveux, lunettes) est un mauvais support |
+| Mot-clé | Utilité générale jugée faible par Dunlosky et al. (2013) ; à réserver aux mots qui résistent |
+| Personnage, action, objet | 300 éléments à apprendre pour une table complète |
 
 ### Règles d'une bonne scène de chiffres
 
