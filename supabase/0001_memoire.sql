@@ -39,7 +39,7 @@ create table if not exists public.memoire_objets (
   modifie_le timestamptz not null default now(),
   primary key (user_id, magasin, id),
   check (supprime or contenu is not null),
-  constraint memoire_taille check (contenu is null or octet_length(contenu::text) <= 200000)
+  constraint memoire_taille check (contenu is null or octet_length(contenu::text) <= 500000)
 );
 create index if not exists memoire_objets_modifie on public.memoire_objets (user_id, modifie_le);
 

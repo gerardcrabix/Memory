@@ -6,7 +6,8 @@ import { ADRESSE, CLE } from './projet.js';
 // GitHub Pages sert toutes les apps du compte sous la même origine : ce nom doit
 // rester différent de celui du jardin, sinon les sessions s'écraseraient.
 const SESSION = 'cajac-memoire-session';
-const PAGE = 500;
+// Une carte-image pèse environ 30 Ko : 200 lignes restent une réponse raisonnable.
+const PAGE = 200;
 export const configure = !!(ADRESSE && CLE);
 
 let client;
