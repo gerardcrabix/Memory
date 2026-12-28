@@ -21,6 +21,8 @@ const ouvrirBase = (uid) =>
     upgrade(db) {
       for (const s of STORES) db.createObjectStore(s, { keyPath: 'id' });
       db.createObjectStore('synchro', { keyPath: 'cle' });
+      // Fiches des livres : copie de la bibliothèque commune.
+      db.createObjectStore('fiches', { keyPath: 'id' });
       db.createObjectStore('kv');
     },
   });
@@ -35,9 +37,9 @@ const marquer = async (tx, store, id) => {
 
 export async function toutLire(db0) {
   const db = db0 ?? (await ouvrir);
-  const valeurs = await Promise.all([...STORES.map((s) => db.getAll(s)), ...['images', 'lues', 'borderline', 'sauvegardeLe', 'nuageLe'].map((k) => db.get('kv', k)), db.getAll('synchro')]);
-  const [paquets, cartes, etats, revisions, histoires, resultats, images, lues, borderline, sauvegardeLe, nuageLe, synchro] = valeurs;
-  return { paquets, cartes, etats, revisions, histoires, resultats, images: images ?? {}, lues: lues ?? {}, borderline: !!borderline, sauvegardeLe, nuageLe, nbAttente: synchro.filter((x) => x.attente).length };
+  const valeurs = await Promise.all([...STORES.map((s) => db.getAll(s)), ...['images', 'lues', 'borderline', 'sauvegardeLe', 'nuageLe'].map((k) => db.get('kv', k)), db.getAll('synchro'), db.getAll('fiches'), db.get('kv', 'admin')]);
+  const [paquets, cartes, etats, revisions, histoires, resultats, images, lues, borderline, sauvegardeLe, nuageLe, synchro, fiches, admin] = valeurs;
+  return { paquets, cartes, etats, revisions, histoires, resultats, images: images ?? {}, lues: lues ?? {}, borderline: !!borderline, sauvegardeLe, nuageLe, nbAttente: synchro.filter((x) => x.attente).length, fiches, admin: !!admin };
 }
 
 // Écrit et efface en une fois : tout ou rien.
@@ -139,9 +141,20 @@ export async function recevoir(lignes, curseur) {
   await tx.done;
 }
 
+// Bibliothèque : ce qui vient d'en ligne, ou d'un import fait sans compte.
+export async function rangerFiches(lignes, curseur) {
+  const tx = (await ouvrir).transaction(['fiches', 'kv'], 'readwrite');
+  for (const l of lignes) {
+    if (l.supprime) tx.objectStore('fiches').delete(l.id);
+    else tx.objectStore('fiches').put(l.contenu);
+  }
+  if (curseur) tx.objectStore('kv').put(curseur, 'fichesCurseur');
+  await tx.done;
+}
+
 // --- Sauvegarde ---
 export async function exporter() {
-  const { sauvegardeLe: _s, nuageLe: _n, nbAttente: _a, ...d } = await toutLire();
+  const { sauvegardeLe: _s, nuageLe: _n, nbAttente: _a, fiches: _f, admin: _d, ...d } = await toutLire();
   return JSON.stringify({ app: 'cajac-memoire', version: 1, exporteLe: new Date().toISOString(), ...d });
 }
 // Valide sans rien écrire : un mauvais fichier ne touche pas aux données.

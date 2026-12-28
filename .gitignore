@@ -22,3 +22,9 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Livres et lots de fiches : jamais dans un dépôt public
+/livres/
+/lots/
+*.pdf
+*.epub

@@ -1,6 +1,7 @@
 /* global __VERSION_BUILD__ */
 import { useState } from 'react';
 import { Bande } from '../composants/Bande.jsx';
+import Bibliotheque from '../composants/Bibliotheque.jsx';
 import Synchro from '../composants/Synchro.jsx';
 import { useMemoire } from '../Memoire.jsx';
 import CHIFFRES from '../donnees/chiffres.json';
@@ -36,6 +37,7 @@ export default function Reglages() {
       <h1>Réglages</h1>
       <div className="bandes">
         <Synchro />
+        <Bibliotheque />
         <Bande theme={T.sauvegarde} ouverte resume={sauvegardeLe ? `le ${dateLongue(sauvegardeLe)}` : 'jamais faite'}>
           <p>Un seul fichier JSON avec vos cartes, histoires, révisions et résultats. Gardez-le hors de l’app.</p>
           <p className={!sauvegardeLe || ecartJours(sauvegardeLe, auj) > 60 ? 'condition' : 'discret'}>{sauvegardeLe ? `Dernière sauvegarde : ${dateLongue(sauvegardeLe)}.` : 'Aucune sauvegarde pour le moment.'}</p>

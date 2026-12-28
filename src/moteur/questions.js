@@ -24,6 +24,8 @@ export function melanger(L, hasard = Math.random) {
 export const EXAMEN = { nombre: 40, seuil: 35 };
 export function composer(test, banque, hasard) {
   if (banque[test]) return melanger(banque[test], hasard);
-  const tout = melanger(Object.values(banque).flat(), hasard);
+  // « livre:xxx » : dix questions prises dans toutes les fiches du livre.
+  const livre = test.startsWith('livre:') && `${test.slice(6)}-`;
+  const tout = melanger(Object.entries(banque).filter(([id]) => !livre || id.startsWith(livre)).flatMap(([, Q]) => Q), hasard);
   return tout.slice(0, test === 'examen' ? EXAMEN.nombre : 10);
 }

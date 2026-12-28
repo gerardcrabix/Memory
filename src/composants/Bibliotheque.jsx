@@ -1,0 +1,52 @@
+// Fiches des livres : préparées par Claude hors de l'app, importées ici en JSON.
+import { useState } from 'react';
+import { useMemoire } from '../Memoire.jsx';
+import { Bande } from './Bande.jsx';
+import { lireFiches } from '../moteur/lots.js';
+import * as nuage from '../donnees/nuage.js';
+
+const THEME = { id: 'biblio', nom: 'Fiches des livres', icone: 'livre' };
+
+export default function Bibliotheque() {
+  const { fiches, livres, admin, agir, nuageEtat } = useMemoire();
+  const [msg, setMsg] = useState('');
+  const peut = !nuageEtat.connecte || admin;
+  const importer = async (e) => {
+    const F = [...e.target.files];
+    e.target.value = '';
+    setMsg('');
+    try {
+      // Tous les fichiers sont contrôlés avant le premier envoi.
+      const L = [];
+      for (const f of F) {
+        try {
+          L.push(...lireFiches(await f.text()));
+        } catch (err) {
+          throw new Error(`${f.name}, ${err.message}`, { cause: err });
+        }
+      }
+      if (new Set(L.map((f) => f.id)).size < L.length) throw new Error('la même fiche est dans deux fichiers');
+      if (L.length) await agir(() => nuage.publierFiches(L), `${L.length} fiche${L.length > 1 ? 's' : ''} ajoutée${L.length > 1 ? 's' : ''}`);
+    } catch (err) {
+      setMsg(`Rien n'a été ajouté : ${err.message}.`);
+    }
+  };
+  const retirer = (l) => {
+    const L = fiches.filter((f) => f.livre.id === l.id);
+    if (confirm(`Retirer « ${l.titre} » et ses ${L.length} fiches${nuageEtat.connecte ? ', pour tous les membres' : ''} ?`)) agir(() => nuage.publierFiches(L, true), 'Livre retiré');
+  };
+  if (!peut && !livres.length) return null;
+  return (
+    <Bande theme={THEME} ouverte={peut} n={fiches.length || null} resume={peut ? 'importer un lot JSON' : ''}>
+      {livres.length > 0 && <ul className="livres">{livres.map((l) => <li key={l.id}><span><strong>{l.titre}</strong><span className="discret">{l.auteur}, {fiches.filter((f) => f.livre.id === l.id).length} fiches</span></span>{peut && <button className="danger" onClick={() => retirer(l)} aria-label={`Retirer ${l.titre}`}>Retirer</button>}</li>)}</ul>}
+      {peut && (
+        <>
+          <p>Claude prépare les fiches à partir de vos PDF et EPUB. Leurs leçons arrivent dans Théorie, leurs questions dans Formation{nuageEtat.connecte ? ', pour tous les membres' : ''}.</p>
+          {!nuageEtat.connecte && <p className="discret">Sans compte connecté, les fiches importées restent sur cet appareil.</p>}
+          <label className="bouton plein" htmlFor="fiches">Importer des fiches (JSON)<input id="fiches" className="masque" type="file" multiple accept="application/json,.json" onChange={importer} /></label>
+          <p role="status" className="condition">{msg}</p>
+        </>
+      )}
+    </Bande>
+  );
+}

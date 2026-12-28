@@ -12,7 +12,7 @@ Les sections 1 à 3 décrivent ce qui est construit. Ce qui ne l'est pas est en 
 | Formation | 48 questions : par leçon, test mélangé, examen de 40 réussi à 35 |
 | Documents | Cartes tirées des textes de l'utilisateur, validées une par une |
 | Histoires | Une scène par donnée, ton Sérieux ou Borderline, puis test |
-| Réglages (icône) | Compte, synchronisation, sauvegarde, images des chiffres |
+| Réglages (icône) | Compte, synchronisation, fiches des livres, sauvegarde, images des chiffres |
 
 ## 2. Règles de fonctionnement
 
@@ -73,11 +73,13 @@ Plan tiré de `docs/BASE_CONNAISSANCES.md`, qui donne pour chaque méthode la so
 
 0 ballon et 8 sablier viennent de la base de connaissances. 5 main, 6 cerise, 7 faux et 9 raquette sont des propositions. Chaque utilisateur peut remplacer les dix dans Réglages.
 
+**Livres.** Claude lit le PDF ou l'EPUB hors de l'app et rend un lot de fiches JSON : leçon, exemples, questions, passages avec page. Règles et format : [FICHES.md](FICHES.md). L'import refuse une fiche sans source ou avec moins de 3 questions.
+
 ## 3. Architecture
 
 - **Client** : React, Vite, application installable (PWA), HashRouter. Mêmes couleurs, polices et composants que Jardin.
 - **Stockage** : IndexedDB est la référence, tout marche hors ligne. Chaque changement attend dans `synchro` puis part vers Supabase. En cas de conflit, la dernière écriture l'emporte.
-- **Supabase** : comptes et Postgres. Une table `memoire_objets`, un objet JSON par ligne.
+- **Supabase** : comptes et Postgres. `memoire_objets` garde les données de chacun, `memoire_fiches` les fiches des livres, communes à tous. Un objet JSON par ligne.
 - **GitHub** : un workflow vérifie chaque push, et publie `main` sur GitHub Pages si le dépôt est public.
 
 ### Ce qui diffère de Jardin
@@ -85,6 +87,7 @@ Plan tiré de `docs/BASE_CONNAISSANCES.md`, qui donne pour chaque méthode la so
 | Sujet | Jardin | Mémoire | Raison |
 |---|---|---|---|
 | Données en ligne | partagées entre membres | une ligne appartient à un compte | cartes et résultats sont personnels |
+| Import des fiches | tout membre | administrateurs | un import touche tous les membres |
 | Base sur l'appareil | une | une par compte | deux personnes peuvent partager un téléphone |
 | Clé de session | celle de Jardin | `cajac-memoire-session` | Pages sert les deux apps sous la même origine |
 
@@ -103,9 +106,10 @@ Sur invitation : un compte sans ligne dans `memoire_membres` ne lit et n'écrit 
 
 - Plusieurs utilisateurs, projet Supabase séparé, documents non confidentiels.
 - Leçons dans Théorie, tests dans Formation.
+- Dépôt public et GitHub Pages, comme Jardin.
+- Livres traités par Claude hors de l'app, en fiches JSON.
 
 ## 7. Pas construit
 
 - Lecture des PDF et EPUB dans l'app, et appel direct à une IA : demande une clé payante et une fonction serveur.
-- Ajout de leçons tirées des livres : attend les livres.
-- Droits d'auteur : reformuler les méthodes, citer court avec la source, ne jamais diffuser les fichiers.
+- Droits d'auteur : reformuler les méthodes, citer court avec la source, ne jamais diffuser les fichiers, ni les mettre dans le dépôt.

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { aRevoir, joursAvant, noter, prevoir } from '../src/moteur/revision.js';
 import { composer, estJuste, normaliser } from '../src/moteur/questions.js';
-import { demandeCartes, demandeHistoire, lireCartes, lireDonnees, lireHistoire } from '../src/moteur/lots.js';
+import { demandeCartes, demandeHistoire, lireCartes, lireDonnees, lireFiches, lireHistoire } from '../src/moteur/lots.js';
 import { ajouterJours, iso } from '../src/moteur/dates.js';
 
 const json = (f) => JSON.parse(readFileSync(new URL(`../src/donnees/${f}.json`, import.meta.url)));
@@ -88,6 +88,27 @@ test('lot de cartes : contrôlé avant toute écriture', () => {
   assert.throws(() => lireCartes(lot({ ...c, options: undefined })), /ni options ni réponse/);
   assert.throws(() => lireCartes('{"titre":"T","cartes":[]}'), /aucune carte/);
   assert.match(demandeCartes(20), /20 questions/);
+});
+
+test('lot de fiches : sources, questions et identifiants contrôlés', () => {
+  const lot = () => JSON.parse(readFileSync(new URL('./fiches-essai.json', import.meta.url)));
+  const avec = (fn) => { const l = lot(); fn(l); return () => lireFiches(JSON.stringify(l)); };
+  const F = avec(() => {})();
+  assert.deepEqual(F.map((f) => f.id), ['essai-01', 'essai-02']);
+  // Corriger une question ne change que son propre identifiant.
+  const G = avec((l) => { l.fiches[0].questions[0].question += ' Bis.'; })();
+  assert.notEqual(G[0].questions[0].id, F[0].questions[0].id);
+  assert.equal(G[0].questions[1].id, F[0].questions[1].id);
+  assert.throws(avec((l) => { l.fiches[1].passages = []; }), /fiche essai-02 : aucun passage source/);
+  assert.throws(avec((l) => { l.fiches[0].passages[0].page = ''; }), /passage sans page/);
+  assert.throws(avec((l) => { l.fiches[0].passages[0].citation = 'x'.repeat(251); }), /citation de plus de 250/);
+  assert.throws(avec((l) => { l.fiches[0].questions.pop(); }), /au moins 3 questions/);
+  assert.throws(avec((l) => { l.fiches[1].id = 'essai-01'; }), /identifiant en double/);
+  assert.throws(avec((l) => { l.fiches[0].id = 'autre-01'; }), /doit commencer par « essai- »/);
+  const banque = { palais: BANQUE.palais, ...Object.fromEntries(F.map((f) => [f.id, f.questions])) };
+  const T = composer('livre:essai', banque);
+  assert.equal(T.length, 6);
+  assert.ok(T.every((q) => q.id.startsWith('f-essai-')));
 });
 
 test('histoire : une scène par donnée, dans l’ordre', () => {

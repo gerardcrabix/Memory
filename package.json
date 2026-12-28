@@ -9,6 +9,7 @@
     "preview": "vite preview",
     "lint": "oxlint src tests",
     "test": "node --test \"tests/*.test.js\"",
+    "fiches": "node outils/verifier-fiches.mjs",
     "e2e": "node tests/e2e.mjs && node tests/synchro.mjs"
   },
   "dependencies": {

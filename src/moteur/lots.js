@@ -46,6 +46,18 @@ function lireJson(texte) {
 }
 const mot = (x) => (typeof x === 'string' ? x.trim() : '');
 
+function lireReponses(c, ko) {
+  if (Array.isArray(c.options)) {
+    const options = c.options.map((o) => ({ texte: mot(o?.texte) || ko('option vide'), juste: o.juste === true }));
+    if (options.length < 2 || options.length > 6) ko('il faut 2 à 6 options');
+    if (!options.some((o) => o.juste)) ko('aucune option juste');
+    if (options.every((o) => o.juste)) ko('toutes les options sont justes');
+    return { options };
+  }
+  const reponses = (Array.isArray(c.reponses) ? c.reponses : []).map(mot).filter(Boolean);
+  return reponses.length ? { reponses } : ko('ni options ni réponse');
+}
+
 export function lireCartes(texte) {
   const lot = lireJson(texte);
   if (!mot(lot.titre)) throw new Error('le titre du document manque');
@@ -56,17 +68,60 @@ export function lireCartes(texte) {
     const question = mot(c?.question) || ko('question vide');
     const citation = mot(c.citation) || ko('aucune citation du document');
     const base = { question, citation, page: mot(c.page), explication: mot(c.explication) };
-    if (Array.isArray(c.options)) {
-      const options = c.options.map((o) => ({ texte: mot(o?.texte) || ko('option vide'), juste: o.juste === true }));
-      if (options.length < 2 || options.length > 6) ko('il faut 2 à 6 options');
-      if (!options.some((o) => o.juste)) ko('aucune option juste');
-      if (options.every((o) => o.juste)) ko('toutes les options sont justes');
-      return { ...base, options };
-    }
-    const reponses = (Array.isArray(c.reponses) ? c.reponses : []).map(mot).filter(Boolean);
-    return reponses.length ? { ...base, reponses } : ko('ni options ni réponse');
+    return { ...base, ...lireReponses(c, ko) };
   });
   return { titre: mot(lot.titre), auteur: mot(lot.auteur), cartes };
+}
+
+// --- Fiches des livres ---
+// Le numéro d'une question suit son énoncé : une question corrigée repart à neuf,
+// les autres gardent leurs révisions.
+const empreinte = (x) => {
+  let h = 5381;
+  for (const c of x) h = (h * 33 + c.codePointAt(0)) % 4294967296;
+  return h.toString(36);
+};
+const CITATION = 250;
+export function lireFiches(texte) {
+  const lot = lireJson(texte);
+  const livre = { id: mot(lot.livre?.id), titre: mot(lot.livre?.titre), auteur: mot(lot.livre?.auteur), annee: String(lot.livre?.annee ?? '').trim() };
+  if (!/^[a-z0-9-]{2,30}$/.test(livre.id)) throw new Error("l'identifiant du livre manque ou est mal formé");
+  if (!livre.titre || !livre.auteur) throw new Error("le titre ou l'auteur du livre manque");
+  if (!Array.isArray(lot.fiches) || !lot.fiches.length) throw new Error('le lot ne contient aucune fiche');
+  if (lot.fiches.length > 200) throw new Error('200 fiches au plus par lot');
+  const vues = new Set();
+  return lot.fiches.map((f, i) => {
+    const ko = (quoi) => { throw new Error(`fiche ${mot(f?.id) || i + 1} : ${quoi}`); };
+    const liste = (x) => (Array.isArray(x) ? x : []);
+    const id = mot(f?.id);
+    if (!/^[a-z0-9-]{3,60}$/.test(id) || !id.startsWith(`${livre.id}-`)) ko(`l'identifiant doit commencer par « ${livre.id}- »`);
+    if (vues.has(id)) ko('identifiant en double');
+    vues.add(id);
+    const passages = liste(f.passages).map((p) => {
+      const citation = mot(p?.citation);
+      if (citation.length > CITATION) ko(`citation de plus de ${CITATION} caractères`);
+      return { page: mot(p?.page) || ko('passage sans page'), resume: mot(p.resume) || ko('passage sans résumé'), citation };
+    });
+    if (!passages.length) ko('aucun passage source');
+    const exemples = liste(f.exemples).map((e) => {
+      const items = liste(e?.items).map((x) => ({ t: mot(x?.t) || ko('exemple incomplet'), s: mot(x.s) }));
+      return { titre: mot(e?.titre) || ko('exemple sans titre'), note: mot(e.note), items: items.length ? items : ko('exemple vide') };
+    });
+    const enonces = new Set();
+    const questions = liste(f.questions).map((q, k) => {
+      const koq = (quoi) => ko(`question ${k + 1}, ${quoi}`);
+      const question = mot(q?.question) || koq('énoncé vide');
+      if (enonces.has(question)) koq('énoncé en double');
+      enonces.add(question);
+      const m = mot(q.memoriser);
+      return { id: `f-${id}-${empreinte(question)}`, question, ...lireReponses(q, koq), explication: mot(q.explication) || koq('sans explication'), ...(m && { memoriser: m }) };
+    });
+    if (questions.length < 3) ko('il faut au moins 3 questions');
+    return {
+      id, livre, ordre: i, titre: mot(f.titre) || ko('titre vide'), principe: mot(f.principe) || ko('principe vide'),
+      etapes: liste(f.etapes).map(mot).filter(Boolean), exemples, piege: mot(f.piege), passages, questions,
+    };
+  });
 }
 
 // Chaque donnée doit avoir sa scène, dans l'ordre.

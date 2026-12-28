@@ -2,13 +2,12 @@ import { Link } from 'react-router-dom';
 import { useMemoire } from '../Memoire.jsx';
 import Ciel from '../composants/Ciel.jsx';
 import { Bande, BandeLien, Rangee } from '../composants/Bande.jsx';
-import { LECONS, nomDuTest } from '../donnees/cours.js';
 import { dateCourte } from '../moteur/dates.js';
 
 export default function Aujourdhui() {
-  const { file, cartes, paquets, lues, resultats, revisions, auj, nuageEtat } = useMemoire();
+  const { file, cartes, paquets, lues, resultats, revisions, auj, nuageEtat, lecons, nomDuTest } = useMemoire();
   const faites = revisions.filter((r) => r.date === auj).length;
-  const suivante = LECONS.find((l) => !lues[l.id]);
+  const suivante = lecons.find((l) => !lues[l.id]);
   const aValider = paquets.map((p) => [p, cartes.filter((c) => c.paquet === p.id && c.statut === 'a_valider').length]).filter(([, n]) => n);
   const derniers = [...resultats].sort((a, b) => b.id.localeCompare(a.id)).slice(0, 3);
   const n = file.length;

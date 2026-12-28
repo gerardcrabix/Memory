@@ -195,6 +195,7 @@ a.bande-tete .chevron { transform: rotate(-45deg); margin-top: 0; }
 .b-chiffres, .b-examen { --c: #a8480b; }
 .b-valider { --c: #b9430a; }
 .b-resultats, .b-ajout { --c: #49584d; }
+.b-livre, .b-biblio { --c: #6b4a1f; }
 .b-histoires { --c: #7b3a78; }
 .b-claude { --c: #1d6485; }
 .b-ecrire { --c: #1f6b45; }
@@ -270,3 +271,6 @@ a.bande-tete .chevron { transform: rotate(-45deg); margin-top: 0; }
 .depliable > :is(p, ul, button) { margin-bottom: 10px; }
 .accueil > .bouton { justify-self: start; }
 @media (min-width: 900px) { .page, .ciel-texte { max-width: 820px; } }
+.livres { width: 100%; display: grid; gap: 10px; }
+.livres li { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.livres .discret { display: block; }

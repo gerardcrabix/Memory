@@ -140,6 +140,22 @@ try {
   await bouton(p, 'Corriger').click();
   await p.getByText('1 sur 2').waitFor();
 
+  // Fiches d'un livre : lot refusé, puis importé, lu et testé.
+  await aller(p, 'reglages');
+  await p.locator('#fiches').setInputFiles({ name: 'faux.json', mimeType: 'application/json', buffer: Buffer.from('{"livre":{}}') });
+  await p.getByText(/Rien n'a été ajouté : faux.json/).waitFor();
+  await p.locator('#fiches').setInputFiles(new URL('./fiches-essai.json', import.meta.url).pathname);
+  await p.getByText('2 fiches ajoutées').waitFor();
+  await cap(p, 'fiches');
+  await aller(p, 'theorie');
+  await p.getByRole('button', { name: /Livre d'essai/ }).click();
+  await p.getByRole('link', { name: /La table du petit-déjeuner/ }).click();
+  await p.getByRole('heading', { name: 'Exemple : trois capitales' }).waitFor();
+  await p.getByText('Chaque place de la table garde une idée.').waitFor();
+  await cap(p, 'fiche-livre');
+  await aller(p, 'formation/livre:essai');
+  await p.getByText('Question 1 sur 6').waitFor();
+
   // Réglages : image remplacée, sauvegarde remise sur un appareil neuf.
   await aller(p, 'reglages');
   await p.getByRole('button', { name: /Mes images de chiffres/ }).click();
@@ -163,7 +179,7 @@ try {
 
   // Lisible partout : petit téléphone, grand écran, thème sombre.
   const id = await p.evaluate(() => new Promise((ok) => { const o = indexedDB.open('cajac-memoire'); o.onsuccess = () => { const t = o.result.transaction(['paquets', 'histoires']); const R = []; for (const s of ['paquets', 'histoires']) t.objectStore(s).getAllKeys().onsuccess = (e) => R.push(e.target.result[0]); t.oncomplete = () => { o.result.close(); ok(R); }; }; }));
-  const routes = ['', 'theorie', ...lecons.map((l) => `theorie/${l.id}`), 'formation', 'formation/palais', 'formation/dominic', 'documents', `documents/${id[0]}`, 'histoires', `histoires/${id[1]}`, 'reglages'];
+  const routes = ['', 'theorie', ...lecons.map((l) => `theorie/${l.id}`), 'formation', 'formation/palais', 'formation/dominic', 'theorie/essai-01', 'formation/essai-01', 'documents', `documents/${id[0]}`, 'histoires', `histoires/${id[1]}`, 'reglages'];
   await Promise.all([[320, 'light'], [390, 'dark'], [1280, 'light']].map(async ([width, colorScheme]) => {
     const v = await c.newPage();
     v.on('pageerror', (e) => erreurs.push(e.message));

@@ -22,3 +22,20 @@ test('chaque compte ne lit et n’écrit que ses lignes', async () => {
   await assert.rejects(comme(ALICE, (tx) => tx.query("insert into memoire_objets (magasin, id, contenu) values ('cartes', 'gros', to_jsonb(repeat('x', 200001)))")), /memoire_taille/);
   await db.close();
 });
+
+test('fiches des livres : lues par les membres, écrites par les administrateurs', async () => {
+  const { db, comme } = await ouvrirBase();
+  const poser = (uid, id, contenu = { passages: [{ page: 'p. 1' }] }) => comme(uid, (tx) => tx.query('insert into memoire_fiches (id, contenu) values ($1, $2)', [id, JSON.stringify(contenu)]));
+  await poser(ALICE, 'essai-01');
+  await assert.rejects(poser(BRUNO, 'essai-02'), /row-level security/);
+  await assert.rejects(poser(INTRUS, 'essai-02'), /row-level security/);
+  await assert.rejects(poser(ALICE, 'essai-03', { passages: [] }), /memoire_fiche_source/);
+  await assert.rejects(poser(ALICE, 'essai-04', {}), /memoire_fiche_source/);
+  const nb = (uid) => comme(uid, async (tx) => (await tx.query('select id from memoire_fiches')).rows.length);
+  assert.deepEqual([await nb(ALICE), await nb(BRUNO), await nb(INTRUS)], [1, 1, 0]);
+  await assert.rejects(nb(null), /permission denied/);
+  const n = await comme(BRUNO, async (tx) => (await tx.query('update memoire_fiches set supprime = true')).affectedRows);
+  assert.equal(n, 0);
+  await assert.rejects(comme(BRUNO, (tx) => tx.query('update memoire_membres set admin = true')), /permission denied/);
+  await db.close();
+});

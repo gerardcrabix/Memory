@@ -12,7 +12,7 @@ export async function ouvrirBase() {
   await db.exec(schema);
   // Le fichier promet de pouvoir être rejoué.
   await db.exec(schema);
-  await db.query('insert into memoire_membres (user_id) values ($1), ($2)', [ALICE, BRUNO]);
+  await db.query('insert into memoire_membres (user_id, admin) values ($1, true), ($2, false)', [ALICE, BRUNO]);
   // Comme PostgREST : un rôle et une identité, le temps d'une transaction.
   const comme = (uid, fn) => db.transaction(async (tx) => {
     await tx.query("select set_config('request.jwt.claims', $1, true)", [uid ? JSON.stringify({ sub: uid }) : '']);

@@ -34,7 +34,14 @@ const passerelle = createServer(async (q, r) => {
   const uid = jeton && JSON.parse(Buffer.from(jeton, 'base64url')).sub;
   try {
     const lignes = await comme(uid, async (tx) => {
-      if (u.pathname === '/rest/v1/memoire_membres') return (await tx.query('select user_id from memoire_membres')).rows;
+      if (u.pathname === '/rest/v1/memoire_membres') return (await tx.query('select user_id, admin from memoire_membres')).rows;
+      if (u.pathname === '/rest/v1/memoire_fiches') {
+        if (q.method === 'POST') {
+          for (const l of JSON.parse(brut)) await tx.query('insert into memoire_fiches (id, contenu, supprime) values ($1, $2, $3) on conflict (id) do update set contenu = excluded.contenu, supprime = excluded.supprime', [l.id, JSON.stringify(l.contenu), l.supprime]);
+          return undefined;
+        }
+        return (await tx.query('select id, contenu, supprime, modifie_le from memoire_fiches where modifie_le >= $1 order by modifie_le, id', [u.searchParams.get('modifie_le')?.replace('gte.', '') ?? '1970-01-01'])).rows;
+      }
       assert.equal(u.pathname, '/rest/v1/memoire_objets');
       if (q.method === 'POST') {
         assert.equal(u.searchParams.get('on_conflict'), 'user_id,magasin,id');
@@ -125,6 +132,14 @@ try {
   await pousser(ordi);
   await voit(ordi, 'Avant le compte', false);
 
+  // Fiches d'un livre : Alice (administratrice) importe, son autre appareil reçoit.
+  await aller(ordi, 'reglages');
+  await ordi.locator('#fiches').setInputFiles(new URL('./fiches-essai.json', import.meta.url).pathname);
+  await ordi.getByText('2 fiches ajoutées').waitFor();
+  await pousser(tel);
+  await aller(tel, 'theorie');
+  await tel.getByRole('button', { name: /Livre d'essai/ }).waitFor();
+
   // Bruno, sur le même téléphone, après le départ d'Alice.
   await aller(tel, 'reglages');
   await bouton(tel, 'Se déconnecter').click();
@@ -134,6 +149,20 @@ try {
   await connecter(tel, 'bruno');
   await aJour(tel);
   await voit(tel, 'Écrite sur ordinateur', false);
+
+  // Simple membre : il lit les fiches, sans pouvoir en importer ni en retirer.
+  await aller(tel, 'theorie');
+  await tel.getByRole('button', { name: /Livre d'essai/ }).waitFor();
+  await aller(tel, 'reglages');
+  await tel.getByRole('button', { name: /Fiches des livres/ }).waitFor();
+  assert.equal(await tel.locator('#fiches').count(), 0);
+  await aller(ordi, 'reglages');
+  await bouton(ordi, "Retirer Livre d'essai (fictif)").click();
+  await ordi.getByText('Livre retiré').waitFor();
+  await pousser(tel);
+  await aller(tel, 'theorie');
+  await tel.getByRole('heading', { level: 1, name: 'Théorie' }).waitFor();
+  assert.equal(await tel.getByRole('button', { name: /Livre d'essai/ }).count(), 0);
 
   // Panne : le changement attend, survit à la déconnexion, et ne va qu'à son auteur.
   panne = true;

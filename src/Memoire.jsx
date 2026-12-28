@@ -3,14 +3,13 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import * as base from './donnees/base.js';
 import * as nuage from './donnees/nuage.js';
-import QUESTIONS from './donnees/questions.json';
+import { assembler } from './donnees/cours.js';
 import CHIFFRES from './donnees/chiffres.json';
 import { aRevoir, noter, prevoir } from './moteur/revision.js';
 import { iso } from './moteur/dates.js';
 
 const Ctx = createContext(null);
 export const useMemoire = () => useContext(Ctx);
-const BANQUE = Object.values(QUESTIONS).flat();
 
 export function FournisseurMemoire({ children }) {
   const [d, setD] = useState(null);
@@ -90,12 +89,14 @@ export function FournisseurMemoire({ children }) {
 
   const valeur = useMemo(() => {
     if (!d) return null;
+    const cours = assembler(d.fiches);
     const etats = new Map(d.etats.map((e) => [e.id, e]));
     // Les questions de Formation n'entrent en révision qu'une fois ratées.
-    const actives = [...d.cartes.filter((c) => c.statut === 'gardee'), ...BANQUE.filter((q) => etats.has(q.id))];
+    const actives = [...d.cartes.filter((c) => c.statut === 'gardee'), ...Object.values(cours.banque).flat().filter((q) => etats.has(q.id))];
     const nouvelles = d.revisions.filter((r) => r.premiere && r.date === auj).length;
     return {
       ...d,
+      ...cours,
       auj,
       etatDe: (id) => etats.get(id),
       prevues: prevoir(actives, d.etats, auj),

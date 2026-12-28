@@ -1,0 +1,174 @@
+{
+ "livre": {
+  "id": "essai",
+  "titre": "Livre d'essai (fictif)",
+  "auteur": "Auteur fictif",
+  "annee": "2026"
+ },
+ "fiches": [
+  {
+   "id": "essai-01",
+   "titre": "La table du petit-déjeuner",
+   "principe": "Fiche fictive, pour essayer l'import. Une liste courte se pose sur une table que l'on connaît.",
+   "etapes": [
+    "Voyez votre table.",
+    "Posez une donnée par place."
+   ],
+   "exemples": [
+    {
+     "titre": "trois capitales",
+     "note": "Exemple inventé.",
+     "items": [
+      {
+       "t": "Oslo",
+       "s": "Un os flotte dans le bol."
+      },
+      {
+       "t": "Rome",
+       "s": "Une bouteille de rhum remplace le lait."
+      },
+      {
+       "t": "Lima",
+       "s": "Une lime scie la table."
+      }
+     ]
+    },
+    {
+     "titre": "un code",
+     "note": "",
+     "items": [
+      {
+       "t": "34",
+       "s": "Un trident pique un trèfle sur l'assiette."
+      }
+     ]
+    }
+   ],
+   "piege": "Deux listes sur la même table se mélangent.",
+   "passages": [
+    {
+     "page": "p. 1",
+     "resume": "Une place connue sert de support à une donnée.",
+     "citation": "Chaque place de la table garde une idée."
+    }
+   ],
+   "questions": [
+    {
+     "question": "Où pose-t-on les données de cette fiche ?",
+     "options": [
+      {
+       "texte": "Sur une table connue",
+       "juste": true
+      },
+      {
+       "texte": "Sur un trajet inconnu",
+       "juste": false
+      },
+      {
+       "texte": "Aucun des deux",
+       "juste": false
+      }
+     ],
+     "explication": "Le support doit déjà être connu."
+    },
+    {
+     "question": "Que se passe-t-il avec deux listes sur la même table ?",
+     "options": [
+      {
+       "texte": "Elles se mélangent",
+       "juste": true
+      },
+      {
+       "texte": "Elles se renforcent",
+       "juste": false
+      },
+      {
+       "texte": "Aucun des deux",
+       "juste": false
+      }
+     ],
+     "explication": "C'est le piège de la fiche."
+    },
+    {
+     "question": "Retrouvez la troisième capitale.",
+     "memoriser": "Paris, Berne, Tunis",
+     "reponses": [
+      "Tunis"
+     ],
+     "explication": "Paris, Berne, Tunis."
+    }
+   ]
+  },
+  {
+   "id": "essai-02",
+   "titre": "Relire à voix haute",
+   "principe": "Seconde fiche fictive.",
+   "etapes": [],
+   "exemples": [],
+   "piege": "",
+   "passages": [
+    {
+     "page": "p. 2",
+     "resume": "Second passage fictif.",
+     "citation": ""
+    }
+   ],
+   "questions": [
+    {
+     "question": "Cette fiche est-elle tirée d'un vrai livre ?",
+     "options": [
+      {
+       "texte": "Non, elle est fictive",
+       "juste": true
+      },
+      {
+       "texte": "Oui",
+       "juste": false
+      },
+      {
+       "texte": "Aucun des deux",
+       "juste": false
+      }
+     ],
+     "explication": "Elle sert à l'essai."
+    },
+    {
+     "question": "Combien de questions au moins par fiche ?",
+     "options": [
+      {
+       "texte": "3",
+       "juste": true
+      },
+      {
+       "texte": "1",
+       "juste": false
+      },
+      {
+       "texte": "Aucun des deux",
+       "juste": false
+      }
+     ],
+     "explication": "L'import refuse en dessous de 3."
+    },
+    {
+     "question": "Que cite chaque passage ?",
+     "options": [
+      {
+       "texte": "Une page",
+       "juste": true
+      },
+      {
+       "texte": "Une couleur",
+       "juste": false
+      },
+      {
+       "texte": "Aucun des deux",
+       "juste": false
+      }
+     ],
+     "explication": "La page permet de vérifier."
+    }
+   ]
+  }
+ ]
+}

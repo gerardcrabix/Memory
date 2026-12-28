@@ -63,19 +63,33 @@ export async function deconnecter() {
   await (await ouvrir()).auth.signOut({ scope: 'local' }).catch(() => {});
 }
 
-async function tirer(c) {
-  const curseur = await base.lireCle('nuageCurseur');
+async function tirerTable(c, table, colonnes, cles, cleCurseur) {
+  const curseur = await base.lireCle(cleCurseur);
   const lignes = [];
   for (let i = 0; ; i += PAGE) {
-    let q = c.from('memoire_objets').select('magasin,id,contenu,supprime,modifie_le').order('modifie_le').order('magasin').order('id');
+    let q = c.from(table).select(colonnes);
+    for (const k of ['modifie_le', ...cles]) q = q.order(k);
     // Une minute de recouvrement : deux écritures simultanées peuvent arriver
     // dans le désordre. Les lignes déjà reçues sont reconnues à leur version.
     if (curseur) q = q.gte('modifie_le', new Date(Date.parse(curseur) - 6e4).toISOString());
     const L = await lire(q.range(i, i + PAGE - 1));
     lignes.push(...L);
-    if (L.length < PAGE) break;
+    if (L.length < PAGE) return [lignes, lignes.at(-1)?.modifie_le];
   }
-  await base.recevoir(lignes, lignes.at(-1)?.modifie_le);
+}
+async function tirer(c) {
+  await base.recevoir(...(await tirerTable(c, 'memoire_objets', 'magasin,id,contenu,supprime,modifie_le', ['magasin', 'id'], 'nuageCurseur')));
+  await base.rangerFiches(...(await tirerTable(c, 'memoire_fiches', 'id,contenu,supprime,modifie_le', ['id'], 'fichesCurseur')));
+  const [moi] = await lire(c.from('memoire_membres').select('user_id,admin'));
+  await base.regler('admin', !!moi?.admin);
+}
+
+// Ajoute, remplace ou retire des fiches de la bibliothèque commune, en une seule
+// requête : tout ou rien. Sans compte, elles restent sur cet appareil.
+export async function publierFiches(fiches, supprime = false) {
+  const lignes = fiches.map((f) => ({ id: f.id, contenu: f, supprime }));
+  if (connecte()) await lire((await ouvrir()).from('memoire_fiches').upsert(lignes, { onConflict: 'id' }));
+  await base.rangerFiches(lignes);
 }
 
 async function pousser(c, user_id) {
