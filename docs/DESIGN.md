@@ -11,6 +11,7 @@ Théorie, Formation, Documents et Histoires produisent tous le même objet, la c
 | Module | Entrée | Sortie | Écran |
 |---|---|---|---|
 | Théorie | PDF et EPUB de référence fournis par l'utilisateur | Leçons courtes, chaque idée liée au livre et à la page (ou à la section pour un EPUB) | Théorie |
+| Bibliothèque des méthodes | Livres et études déposés, nouvelles études proposées | Sources du cours, classées Expert ou Recherche | Bibliothèque des méthodes |
 | Formation | Techniques décrites dans la théorie | Séries d'exercices et mode examen | Formation |
 | Documents | Fichiers personnels | Cartes A/B/C/D ou réponse libre, validées avant révision | Mes documents, Carte de révision |
 | Histoires | Liste de données | Une scène par donnée, ton Sérieux ou Borderline, puis test | Histoires |
@@ -29,7 +30,14 @@ Un PDF scanné n'a pas de texte à comparer. Ses cartes sont signalées et deman
 
 **Histoires.** Le serveur vérifie que chaque donnée a une scène, dans l'ordre. L'utilisateur peut régénérer une scène seule.
 - Sérieux : images nettes, partageables au travail.
-- Borderline : absurde, humour noir, grotesque. Exclus : contenu sexuel explicite, haine visant un groupe, personnes réelles.
+- Borderline : absurde, trash, humour noir, vulgarité, sans filtre de ton. Restent exclus : toute sexualisation de mineurs, la haine visant un groupe, l'humiliation ou la sexualisation de personnes réelles. Le modèle d'IA a aussi ses propres refus, que l'application ne contourne pas : elle propose alors une autre version.
+- L'application étant multi-utilisateur, Borderline est désactivé par défaut et chaque compte l'active en confirmant être majeur.
+
+**Bibliothèque des méthodes.** Le cours ne s'écrit qu'à partir de sources déposées ou acceptées.
+- Dépôt de PDF et d'EPUB sans verrou numérique (DRM).
+- Veille : recherche périodique de nouvelles études. Chacune est proposée, jamais ajoutée seule.
+- Deux étiquettes : Expert (ce qu'un praticien recommande) et Recherche (ce qui a été mesuré). En cas de désaccord, la leçon montre les deux.
+- Exemple de désaccord : Dunlosky et al. (2013) classent l'auto-test et l'espacement en utilité élevée, mais le mot-clé mnémotechnique et l'imagerie pour l'apprentissage de textes en utilité faible. Conséquence : les histoires servent aux listes et données arbitraires, et finissent toujours par un test.
 
 ## 3. Architecture
 
@@ -50,10 +58,17 @@ Source : https://supabase.com/docs/guides/functions/limits
 
 ## 4. Données
 
-Toutes les tables portent `user_id` et une règle RLS `user_id = auth.uid()`. Même règle sur Storage, par dossier utilisateur.
+Plusieurs comptes, deux espaces :
+
+- **Personnel** : documents, cartes, histoires, révisions. Chaque table porte `user_id` et une règle RLS `user_id = auth.uid()`. Même règle sur Storage, par dossier utilisateur.
+- **Commun** : leçons et exercices, lisibles par tous les comptes, modifiables par les administrateurs. Les fichiers des livres ne sont lisibles que par les administrateurs.
+
+Un quota mensuel d'appels IA par compte évite qu'un utilisateur consomme le budget de tous.
 
 | Table | Colonnes principales |
 |---|---|
+| `profils` | `user_id`, rôle (membre, admin), `borderline_actif`, quota IA |
+| `sources` | titre, auteur, année, nature (expert, recherche), statut (proposee, acceptee, ignoree), `document_id` |
 | `documents` | titre, auteur, `role` (theorie, personnel), format, chemin Storage, statut, `texte_extrait` (oui, non) |
 | `passages` | `document_id`, ordre, page ou section, texte |
 | `lecons` | `document_id`, chapitre, contenu, ordre |
@@ -73,16 +88,21 @@ Le jaune signale ce qui demande une action, et le ton Borderline. Vert et rouge 
 
 ## 6. Ordre de construction
 
-1. Compte, base, import d'un document, cartes validées, révision espacée.
+1. Comptes et rôles, base, import d'un document, cartes validées, révision espacée.
 2. Histoires, deux tons, test à données cachées.
-3. Théorie, une fois les livres fournis.
+3. Bibliothèque des méthodes, puis Théorie à partir des livres déposés.
 4. Formation et mode examen.
 
 Le premier lot est utilisable seul. La théorie attend les livres : l'écrire sans eux reviendrait à inventer le cours.
 
-## 7. À décider
+## 7. Décisions prises
 
-- Usage personnel ou plusieurs comptes ? Le schéma accepte les deux.
-- Quel projet Supabase utiliser ?
-- Documents confidentiels ? Leur texte est envoyé au fournisseur d'IA : vérifier ses conditions de conservation avant tout import sensible.
-- Livres sous droits : usage privé supposé. Un partage du cours demanderait une vérification juridique.
+- Plusieurs utilisateurs.
+- Nouveau projet Supabase, à créer.
+- Documents non confidentiels. Un avertissement reste affiché à l'import, car d'autres utilisateurs pourraient en déposer.
+- Borderline sans filtre de ton, avec les exclusions de la section 2.
+
+## 8. À décider
+
+- **Accès** : sur invitation ou inscription libre ?
+- **Droits d'auteur** : le cours sera lu par plusieurs personnes. Il reformule les méthodes, cite court avec la source et ne diffuse jamais les fichiers. Une diffusion publique ou payante demande un avis juridique.
