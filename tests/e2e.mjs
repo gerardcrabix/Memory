@@ -117,6 +117,17 @@ try {
   await aller(j.p, '');
   await j.p.getByText('Capitales', { exact: true }).waitFor();
   assert.ok(pays);
+  // La table : rien tant que son système n'est pas là, puis ses mots seulement.
+  await aller(j.p, 'jeux/table');
+  await j.p.getByText('Votre major system n’est pas encore sur cet appareil.').waitFor();
+  assert.equal(await bouton(j.p, '2. Jeu éclair').count(), 0);
+  const image = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==';
+  const systeme = { titre: 'Mon système', cartes: ['01', '02', '03', '04', '05'].map((valeur) => ({ valeur, mot: `MOT${valeur}`, image })) };
+  await j.p.locator('input[type=file]').setInputFiles({ name: 's.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(systeme)) });
+  await j.p.getByText('Votre major system : 5 nombres sur 100.').waitFor();
+  await bouton(j.p, '2. Jeu éclair').click();
+  await j.p.getByText('1 sur 5', { exact: true }).waitFor();
+  assert.match((await j.p.locator('.quatre button').allTextContents()).join(' '), /^(MOT0\d ?){4}$|^(0\d ?){4}$/);
   await j.c.close();
 
   // Documents : lot refusé, puis accepté, validé et révisé.

@@ -1,13 +1,25 @@
 // Jeux éclair : quatre choix, on touche, on enchaîne. Fonctions pures.
 import { melanger } from './questions.js';
 
-// Une carte telle que la personne la veut : sa propre version d'abord, puis, pour
-// la table, le mot et l'image de son document.
+// Le major system de la personne : les images à deux chiffres de ses documents,
+// validées ou non, ce sont les siennes.
+export const siennes = (miennes = []) => miennes.filter((c) => c.statut !== 'ecartee' && c.image && !c.question && /^\d\d$/.test(c.valeur));
+
+// Une carte telle que la personne la veut. Pour la table, son système remplace
+// celui de l'app en entier : un nombre qu'elle n'a pas n'est pas inventé.
 export function tailler(cartes, perso = {}, miennes = []) {
-  const doc = new Map(miennes.filter((c) => c.statut === 'gardee' && c.image && !c.question).map((c) => [c.valeur, c]));
-  return cartes.map((c) => {
-    const d = c.nombre && doc.get(c.nombre);
-    return { ...c, ...(d && { verso: d.mot || c.verso, image: d.image, histoire: d.explication || d.mot }), ...perso[c.id] };
+  const doc = new Map();
+  for (const c of siennes(miennes)) {
+    const L = doc.get(c.valeur) ?? [];
+    if (!L.some((x) => x.mot === c.mot)) doc.set(c.valeur, [...L, c]);
+  }
+  return cartes.flatMap((c) => {
+    if (!c.nombre || !doc.size) return [{ ...c, ...perso[c.id] }];
+    const L = doc.get(c.nombre);
+    if (!L) return [];
+    const variantes = L.map(({ mot, image, explication }) => ({ mot, image, explication }));
+    const verso = L.map((x) => x.mot).filter(Boolean).join(' ou ') || c.nombre;
+    return [{ ...c, verso, sons: '', image: L[0].image, variantes, histoire: L.map((x) => x.explication).filter(Boolean).join(' · ') || verso, ...perso[c.id] }];
   });
 }
 

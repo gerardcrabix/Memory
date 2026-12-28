@@ -2,7 +2,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useMemoire } from '../Memoire.jsx';
-import { eclair, questionDeJeu, tailler } from '../moteur/eclair.js';
+import { eclair, questionDeJeu, siennes, tailler } from '../moteur/eclair.js';
+import { lireCartes } from '../moteur/lots.js';
 import { melanger } from '../moteur/questions.js';
 import { JEUX } from '../donnees/jeux.js';
 import * as base from '../donnees/base.js';
@@ -11,13 +12,26 @@ const DIZAINES = Array.from({ length: 10 }, (_, i) => `${i}0 à ${i}9`);
 
 export default function Jeu() {
   const { id } = useParams();
-  const { perso, cartes, resultats } = useMemoire();
+  const { perso, cartes, resultats, agir } = useMemoire();
+  const [exemple, setExemple] = useState(false);
   const jeu = JEUX.find((j) => j.id === id);
   const [tranche, setTranche] = useState(jeu?.id === 'table' ? '0' : 'tout');
   const [partie, setPartie] = useState(null);
   if (!jeu) return <main className="page"><p>Ce jeu n’existe pas.</p><Link className="retour" to="/formation">Formation</Link></main>;
   const toutes = tailler(jeu.cartes, perso, cartes);
-  const L = tranche === 'tout' ? toutes : toutes.slice(tranche * 10, tranche * 10 + 10);
+  const table = jeu.id === 'table';
+  const mienne = table && siennes(cartes).length > 0;
+  const L = !table || tranche === 'tout' ? toutes : toutes.filter((c) => c.nombre[0] === tranche);
+  const importer = async (e) => {
+    const [fichier] = e.target.files;
+    e.target.value = '';
+    if (!fichier) return;
+    await agir(async () => {
+      const lot = lireCartes(await fichier.text());
+      if (!siennes(lot.cartes).length) throw new Error('ce fichier ne contient aucune image de nombre à deux chiffres');
+      await base.ajouterCartes(lot, null, 'gardee');
+    }, 'Votre major system est dans la table');
+  };
   const quitter = () => setPartie(null);
   const dernier = resultats.filter((r) => r.test === `jeu:${jeu.id}`).sort((a, b) => b.id.localeCompare(a.id))[0];
   return (
@@ -25,19 +39,31 @@ export default function Jeu() {
       <div>{partie ? <button type="button" className="retour lien" onClick={quitter}>{jeu.nom}</button> : <Link className="retour" to="/formation">Formation</Link>}<h1>{jeu.nom}</h1></div>
       {!partie && (
         <>
-          {jeu.id === 'table' && <label className="champ">Cartes<select value={tranche} onChange={(e) => setTranche(e.target.value)}>{DIZAINES.map((n, i) => <option key={i} value={i}>{n}</option>)}<option value="tout">Les 100</option></select></label>}
+          {table && !mienne && (
+            <div className="carte memoriser">
+              <p><strong>Votre major system n’est pas encore sur cet appareil.</strong></p>
+              <p>Choisissez votre fichier « Major_system_CMO_cartes.json ». La table ne contiendra alors que vos mots et vos images.</p>
+              <label className="bouton plein">Importer mon major system<input type="file" className="masque" accept=".json,application/json" onChange={importer} /></label>
+              {!exemple && <button type="button" onClick={() => setExemple(true)}>Voir la table d’exemple (pas la vôtre)</button>}
+            </div>
+          )}
+          {mienne && <p>Votre major system : {toutes.length} nombres sur 100. Les nombres absents de votre document ne sont pas inventés.</p>}
+          {(!table || mienne || exemple) && (
+          <>
+          {table && <label className="champ">Cartes<select value={tranche} onChange={(e) => setTranche(e.target.value)}>{DIZAINES.map((n, i) => toutes.some((c) => c.nombre[0] === String(i)) && <option key={i} value={i}>{n}</option>)}<option value="tout">Toutes ({toutes.length})</option></select></label>}
           <div className="actions">
             <button type="button" className="plein" onClick={() => setPartie({ mode: 'voir', n: Date.now() })}>1. Apprendre les histoires</button>
             <button type="button" className="plein" onClick={() => setPartie({ mode: 'eclair', n: Date.now() })}>2. Jeu éclair</button>
           </div>
+          </>
+          )}
           {dernier && <p className="discret">Dernière partie : {dernier.juste} sur {dernier.total}.</p>}
-          {jeu.id === 'table' && toutes.some((c) => c.image) && <p className="discret">Vos mots et vos images de Documents remplacent ceux de l’app.</p>}
           <p className="discret">Chaque histoire se remplace par la vôtre, dans « Apprendre ».</p>
           <Link to={`/theorie/${jeu.lecon}`}>Relire la méthode</Link>
         </>
       )}
       {partie?.mode === 'voir' && <Apprendre key={partie.n} jeu={jeu} cartes={L} finir={quitter} />}
-      {partie?.mode === 'eclair' && <Eclair key={partie.n} jeu={jeu} cartes={L} refaire={() => setPartie({ mode: 'eclair', n: Date.now() })} finir={quitter} />}
+      {partie?.mode === 'eclair' && <Eclair key={partie.n} jeu={{ ...jeu, cartes: toutes }} cartes={L} refaire={() => setPartie({ mode: 'eclair', n: Date.now() })} finir={quitter} />}
     </main>
   );
 }
@@ -68,8 +94,8 @@ function Apprendre({ jeu, cartes, finir }) {
         {jeu.question && <p className="discret">{jeu.question}</p>}
         {vue && !saisie && (
           <>
-            {c.image && <img className="grande" src={c.image} alt="" />}
             <p className="donnees">{c.verso}</p>
+            <div className={c.variantes?.length > 1 ? 'deux' : 'une'}>{(c.variantes ?? (c.image ? [c] : [])).map((v) => <img key={v.image} className="grande" src={v.image} alt={v.mot ?? ''} />)}</div>
             {c.sons && !c.image && <p className="discret">{c.sons}</p>}
             <p>{c.histoire}</p>
           </>

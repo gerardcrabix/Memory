@@ -205,8 +205,11 @@ test('jeux éclair : table complète et juste, quatre choix sans doublon, cartes
   const dates = JEUX.find((j) => j.id === 'dates');
   for (const x of eclair(dates, dates.cartes)) assert.equal(new Set(x.choix.map((o) => o.texte.slice(0, 2))).size, 1, x.id);
   // Sa propre version, ou le mot et l'image de son document, remplacent ceux de l'app.
-  const [c] = tailler(table.slice(18, 19), { 'j-table-18': { histoire: 'La mienne' } }, [{ statut: 'gardee', valeur: '18', mot: 'DIVA', image: 'data:x', explication: 'D = 1, V = 8' }]);
-  assert.deepEqual([c.verso, c.image, c.histoire], ['DIVA', 'data:x', 'La mienne']);
+  const mes = [{ statut: 'a_valider', valeur: '18', mot: 'DIVA', image: 'data:x' }, { statut: 'gardee', valeur: '18', mot: 'DAUPHIN', image: 'data:y' }];
+  const L = tailler(table, { 'j-table-18': { histoire: 'La mienne' } }, mes);
+  // Son système remplace toute la table : rien d'inventé pour les autres nombres.
+  assert.deepEqual(L.map((x) => [x.nombre, x.verso, x.histoire]), [['18', 'DIVA ou DAUPHIN', 'La mienne']]);
+  const c = L[0];
   assert.ok(estJuste(questionDeJeu(c, JEUX[1]), 'diva'));
   assert.ok(estJuste(questionDeJeu(JEUX[0].cartes[6], JEUX[0]), 'ch j'));
 });

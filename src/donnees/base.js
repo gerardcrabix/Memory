@@ -159,9 +159,9 @@ export async function exporter() {
 }
 // Valide sans rien écrire : un mauvais fichier ne touche pas aux données.
 // Un lot de cartes devient un document, à valider avant toute révision.
-export async function ajouterCartes(lot, source) {
+export async function ajouterCartes(lot, source, statut = 'a_valider') {
   const p = { id: nouvelId(), titre: source?.titre || lot.titre, auteur: source?.auteur || lot.auteur };
-  await ecrire({ paquets: [p], cartes: lot.cartes.map((c) => ({ ...c, id: nouvelId(), paquet: p.id, statut: 'a_valider' })) });
+  await ecrire({ paquets: [p], cartes: lot.cartes.map((c) => ({ ...c, id: nouvelId(), paquet: p.id, statut })) });
   return p.id;
 }
 export function lireSauvegarde(texte) {
