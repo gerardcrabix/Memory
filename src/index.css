@@ -286,3 +286,13 @@ a.bande-tete .chevron { transform: rotate(-45deg); margin-top: 0; }
 .claude { display: grid; gap: 12px; justify-items: start; grid-template-columns: minmax(0, 1fr); }
 .attente { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 .claude > details > .pas-a-pas { margin-top: 12px; }
+.grande { width: min(100%, 340px); max-height: 46vh; object-fit: contain; border-radius: 16px; background: #fff; }
+.vignette { width: 100%; max-width: 180px; aspect-ratio: 1; object-fit: contain; border-radius: 12px; background: #fff; }
+.options.en-images { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 560px; }
+.en-images .option { display: grid; justify-items: center; gap: 6px; padding: 8px; position: relative; text-align: center; align-content: start; overflow-wrap: anywhere; }
+.en-images .option img { width: 100%; aspect-ratio: 1; object-fit: contain; border-radius: 10px; background: #fff; }
+.en-images .option b { position: absolute; top: 14px; left: 14px; width: 32px; height: 32px; }
+.validations.en-grille { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.validations.en-grille > li { align-content: start; border: 0; padding: 0; }
+.en-grille .actions { gap: 6px; }
+.en-grille .actions button { padding: 0 12px; }

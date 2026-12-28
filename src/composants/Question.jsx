@@ -35,19 +35,20 @@ export default function Question({ q, sujet, suite, repondre, bouton = 'Vérifie
   return (
     <form className="question" onSubmit={valider}>
       <div>{sujet && <p className="sujet">{sujet}</p>}<h2>{q.question}</h2></div>
+      {q.image && <img className="grande" src={q.image} alt="" />}
       {q.options ? (
         <>
           {plusieurs && <p className="discret">Plusieurs réponses à trouver.</p>}
-          <div className="options">
+          <div className={q.options.some((o) => o.image) ? 'options en-images' : 'options'}>
             {ordre.map((i, n) => (
               <button type="button" key={i} className={`option ${classe(i)}`} aria-pressed={choix.includes(i)} disabled={fini} onClick={() => toucher(i)}>
-                <b>{'ABCDEF'[n]}</b><span>{q.options[i].texte}{classe(i) && <small>{classe(i) === 'juste' ? 'bonne réponse' : 'votre choix, faux'}</small>}</span>
+                <b>{'ABCDEF'[n]}</b>{q.options[i].image && <img src={q.options[i].image} alt={q.options[i].texte} />}<span>{(!q.options[i].image || fini) && q.options[i].texte}{classe(i) && <small>{classe(i) === 'juste' ? 'bonne réponse' : 'votre choix, faux'}</small>}</span>
               </button>
             ))}
           </div>
         </>
       ) : (
-        <label className="reponse">Votre réponse<input value={texte} readOnly={fini} autoComplete="off" autoCapitalize="off" enterKeyHint="done" onChange={(e) => setTexte(e.target.value)} /></label>
+        <label className="reponse">Votre réponse<input value={texte} inputMode={q.nombre ? 'numeric' : undefined} readOnly={fini} autoComplete="off" autoCapitalize="off" enterKeyHint="done" onChange={(e) => setTexte(e.target.value)} /></label>
       )}
       {!fini && <button className="plein" disabled={!pret}>{bouton}</button>}
       {fini && (

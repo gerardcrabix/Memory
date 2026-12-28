@@ -8,7 +8,7 @@ import Revision from './pages/Revision.jsx';
 import Theorie from './pages/Theorie.jsx';
 import Lecon from './pages/Lecon.jsx';
 import Formation from './pages/Formation.jsx';
-import Epreuve from './pages/Epreuve.jsx';
+import Epreuve, { EpreuveDocument } from './pages/Epreuve.jsx';
 import Documents from './pages/Documents.jsx';
 import Document from './pages/Document.jsx';
 import Histoires from './pages/Histoires.jsx';
@@ -68,6 +68,7 @@ export default function App() {
           <Route path="/formation/:test" element={<Epreuve />} />
           <Route path="/documents" element={<Documents />} />
           <Route path="/documents/:id" element={<Document />} />
+          <Route path="/documents/:id/test/:combien" element={<EpreuveDocument />} />
           <Route path="/histoires" element={<Histoires />} />
           <Route path="/histoires/:id" element={<Histoire />} />
           <Route path="/reglages" element={<Reglages />} />

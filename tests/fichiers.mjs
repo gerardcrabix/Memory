@@ -1,12 +1,14 @@
 // Petits fichiers fabriqués pour les tests : PDF, EPUB, avec leurs défauts.
 import { strToU8, zipSync } from 'fflate';
 
+// Une page est une liste de lignes ; « [image] » y pose un carré rouge et bleu.
 export function pdf(pages) {
   const objets = ['<</Type/Catalog/Pages 2 0 R>>', `<</Type/Pages/Count ${pages.length}/Kids[${pages.map((_, i) => `${4 + i * 2} 0 R`).join(' ')}]>>`, '<</Type/Font/Subtype/Type1/BaseFont/Helvetica/Encoding/WinAnsiEncoding>>'];
   for (const [i, lignes] of pages.entries()) {
-    const flux = `BT /F1 12 Tf 14 TL 50 700 Td ${lignes.map((l) => `(${l}) Tj T*`).join(' ')} ET`;
-    objets.push(`<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Resources<</Font<</F1 3 0 R>>>>/Contents ${5 + i * 2} 0 R>>`, `<</Length ${flux.length}>>stream\n${flux}\nendstream`);
+    const flux = `BT /F1 12 Tf 14 TL 50 700 Td ${lignes.map((l) => (l === '[image]' ? '' : `(${l}) Tj T*`)).join(' ')} ET${lignes.includes('[image]') ? ' q 200 0 0 200 50 300 cm /I Do Q' : ''}`;
+    objets.push(`<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Resources<</Font<</F1 3 0 R>>/XObject<</I ${4 + pages.length * 2} 0 R>>>>/Contents ${5 + i * 2} 0 R>>`, `<</Length ${flux.length}>>stream\n${flux}\nendstream`);
   }
+  objets.push('<</Type/XObject/Subtype/Image/Width 2/Height 1/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/ASCIIHexDecode/Length 13>>stream\nFF00000000FF>\nendstream');
   let s = '%PDF-1.4\n';
   const places = objets.map((o, i) => {
     const place = s.length;

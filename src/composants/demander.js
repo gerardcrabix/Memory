@@ -16,14 +16,14 @@ export function useDemander() {
   useEffect(() => {
     let ici = true;
     acces ??= Promise.resolve(window.claude?.use?.('sample')).catch(() => null);
-    acces.then((f) => ici && f && setDemander(() => async (texte, options) => {
+    acces.then((f) => ici && f && setDemander(() => Object.assign(async (texte, options) => {
       try {
         return await f(texte, { cache: false, ...options });
       } catch (e) {
         if (e?.code === 'cancelled') return null;
         throw new Error(MESSAGES[e?.code] ?? 'Claude n’a pas pu répondre. Réessayez', { cause: e });
       }
-    }));
+    }, { limites: () => f.limits().catch(() => ({})) })));
     return () => { ici = false; };
   }, []);
   return demander;

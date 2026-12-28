@@ -75,7 +75,7 @@ Plan tiré de `docs/BASE_CONNAISSANCES.md`, qui donne pour chaque méthode la so
 
 **Livres.** Claude lit le PDF ou l'EPUB hors de l'app et rend un lot de fiches JSON : leçon, exemples, questions, passages avec page. Règles et format : [FICHES.md](FICHES.md). L'import refuse une fiche sans source ou avec moins de 3 questions.
 
-**Documents personnels.** L'app lit elle-même le PDF, l'EPUB ou le texte, sur l'appareil ; le fichier n'est pas conservé. On choisit un passage (150 000 caractères au plus), et une carte dont la citation n'est pas mot pour mot dans ce passage est écartée.
+**Documents personnels.** L'app lit elle-même le PDF, l'EPUB ou le texte, sur l'appareil ; le fichier n'est pas conservé. On choisit un passage (150 000 caractères au plus), et une carte dont la citation n'est pas mot pour mot dans ce passage est écartée. Pour un PDF en images, l'app découpe chaque image, Claude lit sa légende et situe la réponse écrite dessus, l'app la cache. La carte se pose dans les deux sens : image vers valeur, ou valeur vers image parmi quatre.
 
 ## 3. Architecture
 

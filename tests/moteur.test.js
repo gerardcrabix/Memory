@@ -2,8 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { aRevoir, joursAvant, noter, prevoir } from '../src/moteur/revision.js';
-import { composer, estJuste, normaliser } from '../src/moteur/questions.js';
-import { demandeCartes, demandeHistoire, lireCartes, lireDonnees, lireFiches, lireHistoire } from '../src/moteur/lots.js';
+import { poser, composer, estJuste, normaliser } from '../src/moteur/questions.js';
+import { demandeCartes, demandeHistoire, lireCartes, lireDonnees, lireFiches, lireHistoire, lireImages } from '../src/moteur/lots.js';
 import { chercheur, decouper, jusquOu } from '../src/moteur/document.js';
 import { ajouterJours, iso } from '../src/moteur/dates.js';
 
@@ -149,4 +149,23 @@ test('document lu dans l’app : passage, citations vérifiées, réponse coupé
   assert.throws(() => lireCartes(lot.slice(0, -12)), /JSON/);
   assert.throws(() => lireCartes(JSON.stringify({ cartes: [c('Phrase inventée ici')] }), { trouver, indulgent: true }), /aucune citation/);
   assert.match(demandeCartes(10, { titre: 'T', texte: 'corps' }), /<document>\ncorps/);
+});
+
+test('cartes-images : posées dans les deux sens, sans piège ni doublon', () => {
+  const image = (i) => `data:image/png;base64,AAA${i}`;
+  const lot = { titre: 'T', cartes: ['00', '00', '06', '12', '13'].map((valeur, i) => ({ image: image(i), valeur, mot: `M${i}` })) };
+  const { cartes } = lireCartes(JSON.stringify(lot));
+  const L = cartes.map((c, i) => ({ ...c, id: String(i), paquet: 'p' }));
+  const enImages = poser(L[0], L, () => 0.1);
+  assert.equal(enImages.options.length, 4);
+  assert.equal(enImages.options.filter((o) => o.juste).length, 1);
+  assert.ok(!enImages.options.some((o) => o.texte === 'M1'), 'une autre image du même nombre serait juste aussi');
+  const enNombre = poser(L[2], L, () => 0.9);
+  assert.ok(estJuste(enNombre, '6') && estJuste(enNombre, '06') && !estJuste(enNombre, '60'));
+  assert.ok(poser(L[0], L.slice(0, 3), () => 0.1).reponses, 'trop peu d’images : pas de choix');
+  const M = [...L, { ...L[0], id: 'x', valeur: '07' }];
+  assert.ok(estJuste(poser(L[0], M, () => 0.9), '7') && estJuste(poser(L[0], M, () => 0.9), '00'));
+  assert.throws(() => lireCartes(JSON.stringify({ titre: 'T', cartes: [{ image: 'https://x/y.png', valeur: '1' }] })), /image illisible/);
+  assert.deepEqual(lireImages('{"images":[{"id":1,"valeur":18,"cacher":[[1,2,3,4],[5,5,1,1],"x"]},{"id":2,"valeur":""}]}').map((x) => [x.valeur, x.cacher.length]), [['18', 1]]);
+  assert.match(demandeCartes(5), /Jamais sur la mise en page/);
 });

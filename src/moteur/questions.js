@@ -21,6 +21,24 @@ export function melanger(L, hasard = Math.random) {
   return T;
 }
 
+// Une carte-image se pose dans les deux sens : l'image fait dire la valeur, ou la
+// valeur fait retrouver l'image parmi quatre. Les autres cartes restent telles quelles.
+export const titreCarte = (c) => (c.image ? [c.valeur, c.mot].filter(Boolean).join(' : ') : c.question);
+export function poser(c, cartes, hasard = Math.random) {
+  if (!c.image) return c;
+  const nombre = /^\d+$/.test(c.valeur);
+  // La même image peut servir à deux valeurs : les deux réponses sont justes.
+  const jumelles = cartes.filter((x) => x.image === c.image && x.paquet === c.paquet && x.valeur !== c.valeur);
+  const explication = [titreCarte(c), c.explication, ...jumelles.map((x) => `Aussi ${titreCarte(x)}`)].filter(Boolean).join('. ');
+  const autres = new Map(melanger(cartes.filter((x) => x.image && x.image !== c.image && !x.question && x.paquet === c.paquet && x.valeur !== c.valeur && /^\d+$/.test(x.valeur) === nombre), hasard).map((x) => [x.valeur, x]));
+  if (!c.question && autres.size >= 3 && hasard() < 0.5) {
+    const options = [c, ...[...autres.values()].slice(0, 3)].map((x) => ({ image: x.image, texte: x.mot || x.valeur, juste: x === c }));
+    return { id: c.id, paquet: c.paquet, page: c.page, question: nombre ? `Quelle image représente le ${c.valeur} ?` : `Quelle image représente : ${c.valeur} ?`, options, explication };
+  }
+  const reponses = [c, ...jumelles].flatMap((x) => [x.valeur, ...(nombre ? [String(Number(x.valeur))] : [])]);
+  return { id: c.id, paquet: c.paquet, page: c.page, image: c.image, nombre, question: c.question ?? (nombre ? 'Quel nombre représente cette image ?' : 'Que représente cette image ?'), reponses, explication };
+}
+
 export const EXAMEN = { nombre: 40, seuil: 35 };
 export function composer(test, banque, hasard) {
   if (banque[test]) return melanger(banque[test], hasard);

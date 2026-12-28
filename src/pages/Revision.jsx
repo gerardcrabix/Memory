@@ -2,15 +2,16 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useMemoire } from '../Memoire.jsx';
 import Question from '../composants/Question.jsx';
+import { poser } from '../moteur/questions.js';
 import { joursAvant } from '../moteur/revision.js';
 
 const jours = (n) => (n === 1 ? 'demain' : `dans ${n} jours`);
 
 export default function Revision() {
-  const { file, etatDe, noterCarte, leconDeQuestion, paquets } = useMemoire();
+  const { file, etatDe, noterCarte, leconDeQuestion, paquets, cartes } = useMemoire();
   // La file est figée à l'ouverture ; une carte ratée repasse à la fin, sans
   // être notée une seconde fois.
-  const [L, setL] = useState(() => file.map((q) => ({ q })));
+  const [L, setL] = useState(() => file.map((q) => ({ q: poser(q, cartes) })));
   const [i, setI] = useState(0);
   const [envoi, setEnvoi] = useState(false);
   const c = L[i];

@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useMemoire } from '../Memoire.jsx';
 import { Bande, Rangee } from '../composants/Bande.jsx';
 import Claude from '../composants/Claude.jsx';
+import ImagesPdf from '../composants/ImagesPdf.jsx';
 import { demandeCartes, lireCartes } from '../moteur/lots.js';
 import { chercheur, enTexte, jusquOu, LIMITE, taille } from '../moteur/document.js';
 import { ACCEPTES, lireDocument } from '../moteur/lecture.js';
@@ -19,6 +20,7 @@ export default function Documents() {
   const [doc, setDoc] = useState(null);
   const [de, setDe] = useState(0);
   const [a, setA] = useState(0);
+  const [mode, setMode] = useState('texte');
   const [msg, setMsg] = useState('');
   const choix = useMemo(() => doc?.parties.slice(de, a + 1) ?? [], [doc, de, a]);
   const n = taille(choix);
@@ -32,9 +34,15 @@ export default function Documents() {
     setMsg('Lecture du fichier…');
     try {
       const d = await lireDocument(f, (x) => setMsg(`Lecture du fichier : ${Math.round(x * 100)} %`));
-      setDoc(d);
+      if (d.sorte === 'cartes') {
+        await recevoir(d.texte, { seul: true });
+        setMsg('');
+        return;
+      }
       setDe(0);
-      setA(jusquOu(d.parties, 0));
+      setA(d.parties.length ? jusquOu(d.parties, 0) : 0);
+      setMode(d.visuel ? 'images' : 'texte');
+      setDoc(d);
       setMsg('');
     } catch (err) {
       console.error(err);
@@ -45,11 +53,14 @@ export default function Documents() {
     setDe(i);
     if (a < i || taille(doc.parties.slice(i, a + 1)) > LIMITE) setA(jusquOu(doc.parties, i));
   };
-  const recevoir = async (texte, { direct } = {}) => {
-    const lot = lireCartes(texte, { trouver: doc && chercheur(choix), indulgent: direct });
-    const p = { id: base.nouvelId(), titre: doc?.titre || lot.titre, auteur: doc?.auteur || lot.auteur };
+  const recevoir = async (texte, { direct, seul } = {}) => {
+    const lot = lireCartes(texte, { trouver: !seul && doc && chercheur(choix), indulgent: direct });
+    await ranger(lot, seul ? null : doc);
+  };
+  const ranger = async (lot, source) => {
+    const p = { id: base.nouvelId(), titre: source?.titre || lot.titre, auteur: source?.auteur || lot.auteur };
     const L = lot.cartes.map((c) => ({ ...c, id: base.nouvelId(), paquet: p.id, statut: 'a_valider' }));
-    const mot = `${L.length} carte${L.length > 1 ? 's' : ''} à valider${lot.ecartees ? `, ${lot.ecartees} écartée${lot.ecartees > 1 ? 's' : ''} (citation introuvable ou question incomplète)` : ''}`;
+    const mot = `${L.length} carte${L.length > 1 ? 's' : ''} à valider${lot.ecartees ? `, ${lot.ecartees} écartée${lot.ecartees > 1 ? 's' : ''} (citation introuvable ou question incomplète)` : ''}${lot.oubliees ? `, ${lot.oubliees} image${lot.oubliees > 1 ? 's' : ''} sans réponse sûre` : ''}`;
     if (await agir(() => base.ecrire({ paquets: [p], cartes: L }), mot)) aller(`/documents/${p.id}`);
   };
   const sous = (p) => {
@@ -69,8 +80,9 @@ export default function Documents() {
           <p role="status" className="condition">{msg}</p>
           {doc && (
             <>
-              <p className="fichier"><strong>{doc.titre}</strong><span className="discret">{doc.auteur && `${doc.auteur}, `}{doc.parties.length > 1 ? `${doc.parties.length} ${doc.sorte === 'pdf' ? 'pages avec du texte' : 'sections'}` : `${nb(n)} caractères`}</span></p>
-              {doc.parties.length > 1 && (
+              <p className="fichier"><strong>{doc.titre}</strong><span className="discret">{doc.auteur && `${doc.auteur}, `}{doc.sorte === 'pdf' ? `${doc.pages} page${doc.pages > 1 ? 's' : ''}` : doc.parties.length > 1 ? `${doc.parties.length} sections` : `${nb(n)} caractères`}</span></p>
+              {doc.sorte === 'pdf' && <div className="choix-onglets" role="group" aria-label="Apprendre">{[['images', 'Les images', 'schémas, photos, dessins'], ['texte', 'Le texte', doc.parties.length ? 'questions sur ce qui est écrit' : 'aucun texte dans ce PDF']].map(([k, nom, aide]) => <button type="button" key={k} aria-pressed={mode === k} disabled={k === 'texte' && !doc.parties.length} onClick={() => setMode(k)}><span>{nom}<small>{aide}</small></span></button>)}</div>}
+              {mode === 'texte' && doc.parties.length > 1 && (
                 <>
                   <div className="etendue">
                     <label className="champ">De<select value={de} onChange={(e) => depuis(Number(e.target.value))}>{options}</select></label>
@@ -81,10 +93,12 @@ export default function Documents() {
               )}
             </>
           )}
+          {doc && mode === 'images' ? <ImagesPdf key={doc.fichier.name + doc.fichier.size} doc={doc} recevoir={(L, total) => ranger({ cartes: L, oubliees: total - L.length }, doc)} /> : <>
           <label className="champ">Nombre de questions<select value={nombre} onChange={(e) => setNombre(Number(e.target.value))}>{[10, 20, 40].map((x) => <option key={x}>{x}</option>)}</select></label>
           <Claude demande={demande} lire={recevoir} libelle="Ajouter les cartes" direct={`Créer ${nombre} questions`} compter={compter} bloque={n > LIMITE} sansTexte={!doc}>
             <p>{doc ? 'La demande contient le texte choisi : collez-la dans Claude.' : 'Sans fichier ici, joignez votre document dans Claude et collez la demande.'}</p>
           </Claude>
+          </>}
         </Bande>
       </div>
     </main>
