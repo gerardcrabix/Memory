@@ -46,7 +46,7 @@ function Ouverte({ h }) {
       {mode === 'ecrire' && (
         <div className="bandes">
           <Bande theme={{ id: 'claude', nom: 'Demander à Claude', icone: 'bulle', aide: 'il propose toutes les scènes' }} ouverte={!complete}>
-            <Claude demande={demandeHistoire(donnees, h.ton)} libelle="Utiliser cette histoire" lire={async (t) => { const x = lireHistoire(t, donnees); await garder(x.scenes, x.titre); }}><p>Collez cette demande dans Claude.</p></Claude>
+            <Claude demande={demandeHistoire(donnees, h.ton)} libelle="Utiliser cette histoire" direct="Inventer l’histoire" compter={(t) => `Claude écrit les scènes : ${t.split('"texte"').length - 1} sur ${donnees.length}.`} lire={async (t) => { const x = lireHistoire(t, donnees); await garder(x.scenes, x.titre); }}><p>Collez cette demande dans Claude.</p></Claude>
           </Bande>
           <Bande theme={{ id: 'ecrire', nom: 'Écrire moi-même', icone: 'perso', aide: 'souvent plus facile à retenir pour soi' }} ouverte={complete}>
             <form className="formulaire" onSubmit={(e) => { e.preventDefault(); garder(scenes.map((s) => ({ ...s, texte: s.texte.trim() }))); }}>

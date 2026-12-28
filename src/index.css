@@ -280,3 +280,9 @@ a.bande-tete .chevron { transform: rotate(-45deg); margin-top: 0; }
 .confirmer { width: min(calc(100% - 32px), 420px); margin: auto; border: 0; border-radius: 18px; padding: 20px; background: var(--carte); color: var(--encre); }
 .confirmer::backdrop { background: rgb(0 0 0 / .5); }
 .confirmer .actions { margin-top: 18px; justify-content: flex-end; }
+.etendue { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; width: 100%; }
+.etendue > *, .etendue select { min-width: 0; width: 100%; text-overflow: ellipsis; }
+.fichier { display: grid; overflow-wrap: anywhere; }
+.claude { display: grid; gap: 12px; justify-items: start; grid-template-columns: minmax(0, 1fr); }
+.attente { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.claude > details > .pas-a-pas { margin-top: 12px; }

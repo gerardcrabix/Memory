@@ -75,6 +75,8 @@ Plan tiré de `docs/BASE_CONNAISSANCES.md`, qui donne pour chaque méthode la so
 
 **Livres.** Claude lit le PDF ou l'EPUB hors de l'app et rend un lot de fiches JSON : leçon, exemples, questions, passages avec page. Règles et format : [FICHES.md](FICHES.md). L'import refuse une fiche sans source ou avec moins de 3 questions.
 
+**Documents personnels.** L'app lit elle-même le PDF, l'EPUB ou le texte, sur l'appareil ; le fichier n'est pas conservé. On choisit un passage (150 000 caractères au plus), et une carte dont la citation n'est pas mot pour mot dans ce passage est écartée.
+
 ## 3. Architecture
 
 - **Client** : React, Vite, application installable (PWA), HashRouter. Mêmes couleurs, polices et composants que Jardin.
@@ -111,5 +113,6 @@ Sur invitation : un compte sans ligne dans `memoire_membres` ne lit et n'écrit 
 
 ## 7. Pas construit
 
-- Lecture des PDF et EPUB dans l'app, et appel direct à une IA : demande une clé payante et une fonction serveur.
+- Appel direct à Claude dans la version finale : demande une clé payante et une fonction serveur. La version d'essai le fait avec le compte Claude de la personne ; ailleurs, l'app prépare la demande à copier.
+- Lecture des PDF scannés (images sans texte).
 - Droits d'auteur : reformuler les méthodes, citer court avec la source, ne jamais diffuser les fichiers, ni les mettre dans le dépôt.

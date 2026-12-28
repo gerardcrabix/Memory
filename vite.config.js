@@ -14,7 +14,7 @@ export default defineConfig(({ mode }) => ({
       // perdre une histoire en cours de saisie.
       registerType: 'prompt',
       injectRegister: null,
-      workbox: { globPatterns: ['**/*.{js,css,html,png,woff2}'], navigateFallback: 'index.html' },
+      workbox: { globPatterns: ['**/*.{js,mjs,css,html,png,woff2}'], navigateFallback: 'index.html', maximumFileSizeToCacheInBytes: 3 * 1024 * 1024 },
       manifest: {
         name: 'CAJAC-Mémoire',
         short_name: 'CAJAC-Mémoire',

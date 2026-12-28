@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { aRevoir, joursAvant, noter, prevoir } from '../src/moteur/revision.js';
 import { composer, estJuste, normaliser } from '../src/moteur/questions.js';
 import { demandeCartes, demandeHistoire, lireCartes, lireDonnees, lireFiches, lireHistoire } from '../src/moteur/lots.js';
+import { chercheur, decouper, jusquOu } from '../src/moteur/document.js';
 import { ajouterJours, iso } from '../src/moteur/dates.js';
 
 const json = (f) => JSON.parse(readFileSync(new URL(`../src/donnees/${f}.json`, import.meta.url)));
@@ -126,4 +127,26 @@ test('histoire : une scène par donnée, dans l’ordre', () => {
   assert.throws(() => lireHistoire(lot(['Mercure']), D), /3 scènes attendues/);
   assert.match(demandeHistoire(D, 'borderline'), /mineurs/);
   assert.match(demandeHistoire(['dit "oui"'], 'serieux'), /dit \\"oui\\"/);
+});
+
+test('document lu dans l’app : passage, citations vérifiées, réponse coupée', () => {
+  const parties = [{ nom: 'p. 1', texte: 'La mémoire se conso-\nlide pendant le som' }, { nom: 'p. 2', texte: 'meil, dit l’auteur. Un e\uFB03cace rappel aide.' }];
+  const trouver = chercheur(parties);
+  assert.equal(trouver('La mémoire se consolide pendant le sommeil'), 'p. 1');
+  assert.equal(trouver("dit l'auteur. Un efficace rappel"), 'p. 2');
+  assert.equal(trouver('La mémoire ne se consolide pas'), null);
+  assert.equal(trouver('…'), null);
+  assert.equal(jusquOu([{ texte: 'aaa' }, { texte: 'bbb' }, { texte: 'c' }], 0, 6), 1);
+  const long = 'mot mot\n'.repeat(50);
+  const L = decouper([{ nom: 'Ch. 1', texte: long }], 100);
+  assert.ok(L.every((p) => p.texte.length <= 100));
+  assert.equal(L.map((p) => p.texte).join(''), long);
+  const c = (citation) => ({ question: 'Quand ?', reponses: ['la nuit'], citation, page: 'p. 99' });
+  const lot = JSON.stringify({ titre: 'T', cartes: [c('La mémoire se consolide'), c('Phrase inventée de toutes pièces'), { question: 'x' }, c('dit l’auteur')] });
+  const r = lireCartes(lot, { trouver, indulgent: true });
+  assert.deepEqual([r.cartes.map((x) => x.page), r.ecartees], [['p. 1', 'p. 2'], 2]);
+  assert.equal(lireCartes(lot.slice(0, -12), { trouver, indulgent: true }).cartes.length, 1);
+  assert.throws(() => lireCartes(lot.slice(0, -12)), /JSON/);
+  assert.throws(() => lireCartes(JSON.stringify({ cartes: [c('Phrase inventée ici')] }), { trouver, indulgent: true }), /aucune citation/);
+  assert.match(demandeCartes(10, { titre: 'T', texte: 'corps' }), /<document>\ncorps/);
 });
