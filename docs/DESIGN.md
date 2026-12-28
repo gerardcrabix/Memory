@@ -1,46 +1,31 @@
-# Mémoire : proposition de design
+# CAJAC-Mémoire : conception
 
-Statut : proposition à valider, aucun code applicatif écrit.
-Maquette cliquable (lien privé) : https://claude.ai/artifact/HbkJm2N3S9oN9TWhPsRMom
+Même architecture et même apparence que Jardin-CAJAC, dans un dépôt et un projet Supabase distincts.
+Les sections 1 à 3 décrivent ce qui est construit. Ce qui ne l'est pas est en section 7.
 
-## 1. Principe
+## 1. Modules
 
-Une seule boucle, commune à tous les modules : **lire, se tester, corriger avec la source, revoir au bon moment.**
-Théorie, Formation, Documents et Histoires produisent tous le même objet, la carte. Il n'y a donc qu'un moteur de révision à construire.
-
-| Module | Entrée | Sortie | Écran |
-|---|---|---|---|
-| Théorie | PDF et EPUB de référence fournis par l'utilisateur | Leçons courtes avec exemples, chaque idée liée au livre et à la page (ou à la section pour un EPUB) | Théorie |
-| Bibliothèque des méthodes | Livres et études déposés, nouvelles études proposées | Sources du cours, classées Expert ou Recherche | Bibliothèque des méthodes |
-| Formation | Leçons de la théorie | Tests indépendants : par leçon, mélangé, examen | Formation, Un test en cours |
-| Documents | Fichiers personnels | Cartes A/B/C/D ou réponse libre, validées avant révision | Mes documents, Carte de révision |
-| Histoires | Liste de données | Une scène par donnée, ton Sérieux ou Borderline, puis test | Histoires |
+| Onglet | Rôle |
+|---|---|
+| Aujourd'hui | Cartes à revoir, prévision sur 15 jours, prochaine leçon, derniers tests |
+| Théorie | 16 leçons avec exemples, sans question notée |
+| Formation | 48 questions : par leçon, test mélangé, examen de 40 réussi à 35 |
+| Documents | Cartes tirées des textes de l'utilisateur, validées une par une |
+| Histoires | Une scène par donnée, ton Sérieux ou Borderline, puis test |
+| Réglages (icône) | Compte, synchronisation, sauvegarde, images des chiffres |
 
 ## 2. Règles de fonctionnement
 
-**Cartes façon code de la route.** Quatre réponses, une ou plusieurs justes. Toutes les bonnes réponses sont exigées. La correction explique chaque option et cite le passage.
-Les examens reprennent le barème du code : 40 questions, 35 bonnes réponses. La durée par question est un réglage.
+**Révision espacée.** Algorithme FSRS (`ts-fsrs`), au jour près. 10 nouvelles cartes par jour au plus. Une question de Formation ratée entre dans les révisions.
 
-**Du QCM à la réponse libre.** Reconnaître une réponse est plus facile que la retrouver. Une carte réussie plusieurs fois en QCM passe en réponse libre.
+**Cartes.** Choix unique, choix multiples (toutes les bonnes réponses, elles seules) ou réponse tapée. Chaque carte porte une citation. L'app vérifie que la citation est présente, pas qu'elle est exacte : c'est l'utilisateur qui compare, d'où l'étape Garder / Écarter.
 
-**Révision espacée.** Algorithme FSRS (bibliothèque libre `ts-fsrs`). Une erreur impose la note « à revoir » ; une réussite laisse choisir Difficile, Bien ou Facile. Les délais de la maquette sont des exemples, pas une sortie de FSRS.
+**Histoires.** L'app vérifie que chaque donnée a sa scène, dans l'ordre. Borderline demande une fois de confirmer sa majorité. Restent exclus : la sexualisation de mineurs, la haine visant un groupe, l'humiliation ou la sexualisation de personnes réelles.
 
-**Aucune carte sans preuve.** L'IA doit rendre une citation exacte avec chaque carte. Le serveur la recherche dans le texte extrait (espaces, apostrophes et césures normalisés). Introuvable : la carte est rejetée. Ce contrôle prouve que la citation existe, pas que la question est bien posée : d'où l'étape Garder / Écarter.
-Un PDF scanné n'a pas de texte à comparer. Ses cartes sont signalées et demandent une relecture humaine.
-
-**Histoires.** Le serveur vérifie que chaque donnée a une scène, dans l'ordre. L'utilisateur peut régénérer une scène seule.
-- Sérieux : images nettes, partageables au travail.
-- Borderline : absurde, trash, humour noir, vulgarité, sans filtre de ton. Restent exclus : toute sexualisation de mineurs, la haine visant un groupe, l'humiliation ou la sexualisation de personnes réelles. Le modèle d'IA a aussi ses propres refus, que l'application ne contourne pas : elle propose alors une autre version.
-- L'application étant multi-utilisateur, Borderline est désactivé par défaut et chaque compte l'active en confirmant être majeur.
-
-**Bibliothèque des méthodes.** Le cours ne s'écrit qu'à partir de sources déposées ou acceptées.
-- Dépôt de PDF et d'EPUB sans verrou numérique (DRM).
-- Veille : recherche périodique de nouvelles études. Chacune est proposée, jamais ajoutée seule.
-- Deux étiquettes : Expert (ce qu'un praticien recommande) et Recherche (ce qui a été mesuré). En cas de désaccord, la leçon montre les deux.
-- Exemple de désaccord : Dunlosky et al. (2013) classent l'auto-test et l'espacement en utilité élevée, mais le mot-clé mnémotechnique et l'imagerie pour l'apprentissage de textes en utilité faible. Conséquence : les histoires servent aux listes et données arbitraires, et finissent toujours par un test.
+**Claude reste hors de l'app**, comme dans Jardin. L'app copie une demande prête, l'utilisateur la colle dans Claude, puis colle la réponse dans l'app. Aucune clé d'IA à payer ni à protéger.
 
 **Leçons et tests sont séparés.**
-- **Théorie** contient les 16 leçons : principe, étapes, exemples travaillés, piège. Aucune question notée. Le sommaire des leçons reste visible sur chaque page.
+- **Théorie** contient les 16 leçons : principe, étapes, exemples travaillés, piège. Aucune question notée.
 - **Formation** contient les tests : une série de 3 questions par leçon, un test mélangé de 10 questions, un examen de 40 questions réussi à 35. Ils s'ouvrent sans avoir lu la leçon.
 - Un test reprend les tables à connaître (chiffres, lettres, personnages) mais pas les exemples de la leçon : sinon il mesurerait le souvenir de l'exemple, pas la maîtrise de la méthode.
 - Trois formes de question : choix unique, réponse tapée, données à mémoriser puis à restituer une fois cachées.
@@ -86,72 +71,41 @@ Plan tiré de `docs/BASE_CONNAISSANCES.md`, qui donne pour chaque méthode la so
 4. Quatre chiffres par scène au plus, chaque scène dans un lieu distinct.
 5. Un chiffre répété devient un objet dédoublé ou géant, choix à fixer par l'utilisateur.
 
-0 ballon et 8 sablier viennent de la base de connaissances. 5 main, 6 cerise, 7 faux et 9 raquette sont des propositions. Chaque utilisateur peut remplacer les dix, dans une table `images_chiffres` (`user_id`, chiffre, objet).
+0 ballon et 8 sablier viennent de la base de connaissances. 5 main, 6 cerise, 7 faux et 9 raquette sont des propositions. Chaque utilisateur peut remplacer les dix dans Réglages.
 
 ## 3. Architecture
 
-- **Client** : application web installable (PWA), React, TypeScript, Vite.
-- **Supabase** : Auth, Postgres, Storage (bucket privé), Edge Functions.
-- **IA** : appelée uniquement depuis les Edge Functions. La clé reste dans les secrets Supabase. Modèle configurable.
+- **Client** : React, Vite, application installable (PWA), HashRouter. Mêmes couleurs, polices et composants que Jardin.
+- **Stockage** : IndexedDB est la référence, tout marche hors ligne. Chaque changement attend dans `synchro` puis part vers Supabase. En cas de conflit, la dernière écriture l'emporte.
+- **Supabase** : comptes et Postgres. Une table `memoire_objets`, un objet JSON par ligne.
+- **GitHub** : un workflow vérifie chaque push, et publie `main` sur GitHub Pages si le dépôt est public.
 
-Chemin d'un document :
+### Ce qui diffère de Jardin
 
-1. Le navigateur extrait le texte (pdf.js pour PDF, décompression et XHTML pour EPUB), avec page ou section.
-2. Le fichier va dans Storage, les passages dans `passages`.
-3. Une tâche par section est placée dans `jobs`.
-4. Une Edge Function traite une tâche à la fois, génère, contrôle les citations, enregistre.
-5. L'utilisateur valide les cartes.
+| Sujet | Jardin | Mémoire | Raison |
+|---|---|---|---|
+| Données en ligne | partagées entre membres | une ligne appartient à un compte | cartes et résultats sont personnels |
+| Base sur l'appareil | une | une par compte | deux personnes peuvent partager un téléphone |
+| Clé de session | celle de Jardin | `cajac-memoire-session` | Pages sert les deux apps sous la même origine |
 
-L'extraction côté navigateur et le découpage en tâches ont une raison : les Edge Functions sont limitées à 256 Mo de mémoire, 2 s de calcul, et 150 s de durée en offre gratuite (400 s en payant). Un livre entier ne passerait pas en un appel.
-Source : https://supabase.com/docs/guides/functions/limits
+Les données créées sans compte rejoignent le premier compte qui se connecte sur l'appareil. À la déconnexion, la base locale du compte est effacée si tout est parti ; sinon elle attend sa prochaine connexion, non chiffrée, sur l'appareil.
 
-## 4. Données
+## 4. Accès
 
-Plusieurs comptes, deux espaces :
+Sur invitation : un compte sans ligne dans `memoire_membres` ne lit et n'écrit rien. La personne qui administre le projet Supabase peut lire toutes les données depuis sa console.
 
-- **Personnel** : documents, cartes, histoires, révisions. Chaque table porte `user_id` et une règle RLS `user_id = auth.uid()`. Même règle sur Storage, par dossier utilisateur.
-- **Commun** : leçons et exercices, lisibles par tous les comptes, modifiables par les administrateurs. Les fichiers des livres ne sont lisibles que par les administrateurs.
+## 5. Tests
 
-Un quota mensuel d'appels IA par compte évite qu'un utilisateur consomme le budget de tous.
+- `npm test` : règles de calcul, contrôle des lots, règles d'accès dans un vrai Postgres embarqué.
+- `npm run e2e` (après `npm run build`) : parcours complet, lisibilité à 320, 390 et 1280 px, clair et sombre, hors ligne ; puis deux comptes sur plusieurs appareils. La connexion et la passerelle REST y sont imitées, pas celles de Supabase.
 
-| Table | Colonnes principales |
-|---|---|
-| `profils` | `user_id`, rôle (membre, admin), `borderline_actif`, quota IA |
-| `sources` | titre, auteur, année, nature (expert, recherche), statut (proposee, acceptee, ignoree), `document_id` |
-| `documents` | titre, auteur, `role` (theorie, personnel), format, chemin Storage, statut, `texte_extrait` (oui, non) |
-| `passages` | `document_id`, ordre, page ou section, texte |
-| `lecons` | `document_id`, chapitre, contenu, ordre |
-| `lecon_sources` | `lecon_id`, `passage_id`, citation |
-| `cartes` | `origine` (document, formation, histoire), `passage_id`, type (qcm, libre), question, options (jsonb : texte, juste, explication), réponse, citation, `citation_verifiee`, statut (a_valider, gardee, ecartee) |
-| `etats_carte` | `carte_id`, stabilité, difficulté, échéance, état FSRS |
-| `revisions` | `carte_id`, date, réponse donnée, juste, note, durée (journal, jamais modifié) |
-| `sessions` | type (revision, serie, examen), début, fin, score |
-| `histoires` | titre, ton, données d'origine |
-| `scenes` | `histoire_id`, ordre, donnée, texte |
-| `jobs` | `document_id`, type, statut, tentatives, erreur |
+## 6. Décisions prises
 
-## 5. Direction visuelle
+- Plusieurs utilisateurs, projet Supabase séparé, documents non confidentiels.
+- Leçons dans Théorie, tests dans Formation.
 
-Signalétique routière, en clin d'œil au code : bleu `#0B3D91`, jaune `#FFC61A`, encre `#0F1A2E`, fond blanc. Police Overpass, inspirée du lettrage autoroutier américain.
-Le jaune signale ce qui demande une action, et le ton Borderline. Vert et rouge sont réservés à la correction, toujours accompagnés d'un mot.
+## 7. Pas construit
 
-## 6. Ordre de construction
-
-1. Comptes et rôles, base, import d'un document, cartes validées, révision espacée.
-2. Histoires, deux tons, test à données cachées.
-3. Bibliothèque des méthodes, puis Théorie à partir des livres déposés.
-4. Formation et mode examen.
-
-Le premier lot est utilisable seul. La théorie attend les livres : l'écrire sans eux reviendrait à inventer le cours.
-
-## 7. Décisions prises
-
-- Plusieurs utilisateurs.
-- Nouveau projet Supabase, à créer.
-- Documents non confidentiels. Un avertissement reste affiché à l'import, car d'autres utilisateurs pourraient en déposer.
-- Borderline sans filtre de ton, avec les exclusions de la section 2.
-
-## 8. À décider
-
-- **Accès** : sur invitation ou inscription libre ?
-- **Droits d'auteur** : le cours sera lu par plusieurs personnes. Il reformule les méthodes, cite court avec la source et ne diffuse jamais les fichiers. Une diffusion publique ou payante demande un avis juridique.
+- Lecture des PDF et EPUB dans l'app, et appel direct à une IA : demande une clé payante et une fonction serveur.
+- Ajout de leçons tirées des livres : attend les livres.
+- Droits d'auteur : reformuler les méthodes, citer court avec la source, ne jamais diffuser les fichiers.

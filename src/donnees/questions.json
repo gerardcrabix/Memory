@@ -1,0 +1,741 @@
+{
+ "oubli": [
+  {
+   "id": "f-oubli-0",
+   "question": "Quand oublie-t-on le plus vite ?",
+   "options": [
+    {
+     "texte": "Juste après l’apprentissage",
+     "juste": true
+    },
+    {
+     "texte": "Au bout d’un mois",
+     "juste": false
+    },
+    {
+     "texte": "Toujours au même rythme",
+     "juste": false
+    }
+   ],
+   "explication": "La chute est forte au début, puis ralentit."
+  },
+  {
+   "id": "f-oubli-1",
+   "question": "Qui a mesuré l’oubli sur lui-même au XIXe siècle ?",
+   "options": [
+    {
+     "texte": "Hermann Ebbinghaus",
+     "juste": true
+    },
+    {
+     "texte": "George Miller",
+     "juste": false
+    },
+    {
+     "texte": "Tony Buzan",
+     "juste": false
+    }
+   ],
+   "explication": "Miller a travaillé sur la mémoire de travail, Buzan sur la carte heuristique."
+  },
+  {
+   "id": "f-oubli-2",
+   "question": "Lequel n’est pas un des quatre piliers de Dehaene ?",
+   "options": [
+    {
+     "texte": "La relecture",
+     "juste": true
+    },
+    {
+     "texte": "L’attention",
+     "juste": false
+    },
+    {
+     "texte": "Le retour sur erreur",
+     "juste": false
+    }
+   ],
+   "explication": "Les quatre : attention, engagement actif, retour sur erreur, consolidation."
+  }
+ ],
+ "theorie": [
+  {
+   "id": "f-theorie-0",
+   "question": "Une semaine après, qui se rappelle le mieux ?",
+   "options": [
+    {
+     "texte": "Ceux qui se sont testés",
+     "juste": true
+    },
+    {
+     "texte": "Ceux qui ont relu",
+     "juste": false
+    },
+    {
+     "texte": "Aucune différence",
+     "juste": false
+    }
+   ],
+   "explication": "Résultat de Roediger et Karpicke (2006)."
+  },
+  {
+   "id": "f-theorie-1",
+   "question": "Et cinq minutes après ?",
+   "options": [
+    {
+     "texte": "Ceux qui ont relu",
+     "juste": true
+    },
+    {
+     "texte": "Ceux qui se sont testés",
+     "juste": false
+    },
+    {
+     "texte": "Aucune différence",
+     "juste": false
+    }
+   ],
+   "explication": "Relire gagne à court terme. C’est ce qui trompe."
+  },
+  {
+   "id": "f-theorie-2",
+   "question": "Vous finissez un chapitre. Que faire d’abord ?",
+   "options": [
+    {
+     "texte": "Fermer le livre et redire les idées",
+     "juste": true
+    },
+    {
+     "texte": "Surligner l’essentiel",
+     "juste": false
+    },
+    {
+     "texte": "Relire tout de suite",
+     "juste": false
+    }
+   ],
+   "explication": "Chercher de tête, puis vérifier."
+  }
+ ],
+ "espacement": [
+  {
+   "id": "f-espacement-0",
+   "question": "Une carte est réussie. Quand la revoir ?",
+   "options": [
+    {
+     "texte": "Plus tard que la fois précédente",
+     "juste": true
+    },
+    {
+     "texte": "Le lendemain, toujours",
+     "juste": false
+    },
+    {
+     "texte": "Plus jamais",
+     "juste": false
+    }
+   ],
+   "explication": "Chaque réussite allonge l’attente."
+  },
+  {
+   "id": "f-espacement-1",
+   "question": "Une carte est ratée. Que devient l’attente ?",
+   "options": [
+    {
+     "texte": "Elle redevient courte",
+     "juste": true
+    },
+    {
+     "texte": "Elle double",
+     "juste": false
+    },
+    {
+     "texte": "Elle ne change pas",
+     "juste": false
+    }
+   ],
+   "explication": "La règle simplifiée du cours la ramène à un jour."
+  },
+  {
+   "id": "f-espacement-2",
+   "question": "Réussite après 4 jours d’attente. Avec la règle simplifiée du cours, combien de jours ensuite ?",
+   "reponses": [
+    "8",
+    "huit",
+    "8 jours"
+   ],
+   "explication": "Une réussite double l’attente."
+  }
+ ],
+ "comprendre": [
+  {
+   "id": "f-comprendre-0",
+   "question": "Vous expliquez une idée simplement, et vous butez. Que faire ?",
+   "options": [
+    {
+     "texte": "Reprendre le cours sur ce point",
+     "juste": true
+    },
+    {
+     "texte": "Employer le mot savant",
+     "juste": false
+    },
+    {
+     "texte": "Passer à la suite",
+     "juste": false
+    }
+   ],
+   "explication": "L’endroit où l’on bute montre la lacune."
+  },
+  {
+   "id": "f-comprendre-1",
+   "question": "Pour quel contenu l’entrelacement est-il déconseillé ?",
+   "options": [
+    {
+     "texte": "Une liste de mots",
+     "juste": true
+    },
+    {
+     "texte": "Des problèmes de maths",
+     "juste": false
+    },
+    {
+     "texte": "Des notions proches",
+     "juste": false
+    }
+   ],
+   "explication": "Pour les mots, travailler par blocs fait mieux (Brunmair et Richter, 2019)."
+  },
+  {
+   "id": "f-comprendre-2",
+   "question": "Quand une carte heuristique teste-t-elle la mémoire ?",
+   "options": [
+    {
+     "texte": "Quand on la dessine de tête",
+     "juste": true
+    },
+    {
+     "texte": "Quand on la recopie",
+     "juste": false
+    },
+    {
+     "texte": "Quand on la colorie",
+     "juste": false
+    }
+   ],
+   "explication": "Recopier ne demande aucun rappel."
+  }
+ ],
+ "acronymes": [
+  {
+   "id": "f-acronymes-0",
+   "question": "Que cache le M ?",
+   "reponses": [
+    "médicaments",
+    "médicament"
+   ],
+   "explication": "AMIS : Adaptateur, Médicaments, Identité, Serviette.",
+   "memoriser": "Valise : AMIS. Adaptateur, Médicaments, Identité, Serviette."
+  },
+  {
+   "id": "f-acronymes-1",
+   "question": "« Mon Vieux, Tu M’as Jeté Sur Une Nappe » donne les planètes. Laquelle se cache derrière « Jeté » ?",
+   "reponses": [
+    "Jupiter"
+   ],
+   "explication": "Mercure, Vénus, Terre, Mars, Jupiter, Saturne, Uranus, Neptune."
+  },
+  {
+   "id": "f-acronymes-2",
+   "question": "Une phrase dont chaque mot donne une initiale est :",
+   "options": [
+    {
+     "texte": "Un acrostiche",
+     "juste": true
+    },
+    {
+     "texte": "Un acronyme",
+     "juste": false
+    },
+    {
+     "texte": "Un crochet",
+     "juste": false
+    }
+   ],
+   "explication": "L’acronyme est un mot, l’acrostiche une phrase."
+  }
+ ],
+ "chaine": [
+  {
+   "id": "f-chaine-0",
+   "question": "Que vient juste après la lampe ?",
+   "reponses": [
+    "corde"
+   ],
+   "explication": "Tente, marteau, lampe, corde, carte, gourde.",
+   "memoriser": "Tente, marteau, lampe, corde, carte, gourde"
+  },
+  {
+   "id": "f-chaine-1",
+   "question": "Quel est le dernier élément ?",
+   "reponses": [
+    "piano"
+   ],
+   "explication": "Clé, parapluie, banane, vélo, piano.",
+   "memoriser": "Clé, parapluie, banane, vélo, piano"
+  },
+  {
+   "id": "f-chaine-2",
+   "question": "Quel lien tiendra le mieux ?",
+   "options": [
+    {
+     "texte": "Le marteau fracasse la lampe",
+     "juste": true
+    },
+    {
+     "texte": "Le marteau est à côté de la lampe",
+     "juste": false
+    },
+    {
+     "texte": "Le marteau, puis la lampe",
+     "juste": false
+    }
+   ],
+   "explication": "Il faut une action entre les deux objets."
+  }
+ ],
+ "crochets": [
+  {
+   "id": "f-crochets-0",
+   "question": "Quel est le point 4 ?",
+   "reponses": [
+    "dentiste"
+   ],
+   "explication": "Le trèfle du 4 se coince entre les dents du dentiste.",
+   "memoriser": "1. Pain   2. Timbres   3. Peinture   4. Dentiste   5. Essence"
+  },
+  {
+   "id": "f-crochets-1",
+   "question": "Un cygne attaque le facteur. Quel est le numéro du facteur ?",
+   "reponses": [
+    "2",
+    "deux"
+   ],
+   "explication": "Le cygne est l’image du 2."
+  },
+  {
+   "id": "f-crochets-2",
+   "question": "Deux listes numérotées le même jour. Que faire ?",
+   "options": [
+    {
+     "texte": "Une table d’images par liste",
+     "juste": true
+    },
+    {
+     "texte": "Les mêmes crochets pour les deux",
+     "juste": false
+    },
+    {
+     "texte": "Réciter les deux d’affilée",
+     "juste": false
+    }
+   ],
+   "explication": "Les mêmes crochets feraient se mélanger les listes."
+  }
+ ],
+ "palais": [
+  {
+   "id": "f-palais-0",
+   "question": "Qu’y a-t-il dans la cuisine ?",
+   "reponses": [
+    "volcan"
+   ],
+   "explication": "Porte, ours. Escalier, violon. Cuisine, volcan. Lit, requin.",
+   "memoriser": "Porte : ours. Escalier : violon. Cuisine : volcan. Lit : requin."
+  },
+  {
+   "id": "f-palais-1",
+   "question": "Quel trajet choisir pour commencer ?",
+   "options": [
+    {
+     "texte": "Celui de votre logement",
+     "juste": true
+    },
+    {
+     "texte": "Un château imaginaire",
+     "juste": false
+    },
+    {
+     "texte": "Un couloir de portes identiques",
+     "juste": false
+    }
+   ],
+   "explication": "Un lieu connu se parcourt sans effort."
+  },
+  {
+   "id": "f-palais-2",
+   "question": "Combien d’images par lieu ?",
+   "options": [
+    {
+     "texte": "Une seule",
+     "juste": true
+    },
+    {
+     "texte": "Trois",
+     "juste": false
+    },
+    {
+     "texte": "Autant que possible",
+     "juste": false
+    }
+   ],
+   "explication": "Une image par lieu évite les confusions."
+  }
+ ],
+ "noms": [
+  {
+   "id": "f-noms-0",
+   "question": "Comment s’appelle la personne aux sourcils roux ?",
+   "reponses": [
+    "Renard"
+   ],
+   "explication": "Mme Renard : sourcils roux. M. Dupré : menton vert comme un pré.",
+   "memoriser": "Mme Renard a d’épais sourcils roux. M. Dupré a une barbe verte."
+  },
+  {
+   "id": "f-noms-1",
+   "question": "Quel trait est le plus sûr ?",
+   "options": [
+    {
+     "texte": "La mâchoire",
+     "juste": true
+    },
+    {
+     "texte": "Les lunettes",
+     "juste": false
+    },
+    {
+     "texte": "La coiffure",
+     "juste": false
+    }
+   ],
+   "explication": "Lunettes et coiffure changent."
+  },
+  {
+   "id": "f-noms-2",
+   "question": "Faut-il raconter l’image à la personne ?",
+   "options": [
+    {
+     "texte": "Non, jamais",
+     "juste": true
+    },
+    {
+     "texte": "Oui, toujours",
+     "juste": false
+    },
+    {
+     "texte": "Seulement si elle est drôle",
+     "juste": false
+    }
+   ],
+   "explication": "L’image caricature : elle reste dans votre tête."
+  }
+ ],
+ "vocabulaire": [
+  {
+   "id": "f-vocabulaire-0",
+   "question": "Que veut dire « ventana » ?",
+   "reponses": [
+    "fenêtre"
+   ],
+   "explication": "Le vent entre par la fenêtre.",
+   "memoriser": "« ventana » : fenêtre. Le vent entre par la fenêtre."
+  },
+  {
+   "id": "f-vocabulaire-1",
+   "question": "Que veut dire « cama » ?",
+   "reponses": [
+    "lit"
+   ],
+   "explication": "Un camarade dort dans votre lit.",
+   "memoriser": "« cama » : lit. Un camarade dort dans votre lit."
+  },
+  {
+   "id": "f-vocabulaire-2",
+   "question": "Que donne le mot-clé ?",
+   "options": [
+    {
+     "texte": "Le sens du mot",
+     "juste": true
+    },
+    {
+     "texte": "L’accent",
+     "juste": false
+    },
+    {
+     "texte": "La grammaire",
+     "juste": false
+    }
+   ],
+   "explication": "Pour l’accent, il faut écouter la vraie prononciation."
+  }
+ ],
+ "regrouper": [
+  {
+   "id": "f-regrouper-0",
+   "question": "Retapez les huit chiffres",
+   "reponses": [
+    "19452001"
+   ],
+   "explication": "Deux dates : 1945 et 2001.",
+   "memoriser": "19452001"
+  },
+  {
+   "id": "f-regrouper-1",
+   "question": "Comment découper ONUUEOTAN ?",
+   "options": [
+    {
+     "texte": "ONU · UE · OTAN",
+     "juste": true
+    },
+    {
+     "texte": "ONUU · EOTAN",
+     "juste": false
+    },
+    {
+     "texte": "ON · UU · EO · TAN",
+     "juste": false
+    }
+   ],
+   "explication": "On coupe là où le sens change."
+  },
+  {
+   "id": "f-regrouper-2",
+   "question": "Selon Cowan (2001), combien de paquets tient-on en tête ?",
+   "options": [
+    {
+     "texte": "Environ 4",
+     "juste": true
+    },
+    {
+     "texte": "Environ 7",
+     "juste": false
+    },
+    {
+     "texte": "Environ 12",
+     "juste": false
+    }
+   ],
+   "explication": "7, plus ou moins 2, était l’estimation de Miller (1956)."
+  }
+ ],
+ "chiffres": [
+  {
+   "id": "f-chiffres-0",
+   "question": "Quelle est l’image du 3 ?",
+   "reponses": [
+    "trident"
+   ],
+   "explication": "Trois pointes, comme le 3 couché."
+  },
+  {
+   "id": "f-chiffres-1",
+   "question": "Un cygne renverse un sablier, qui écrase une bougie. Quel nombre ?",
+   "reponses": [
+    "281"
+   ],
+   "explication": "Cygne 2, sablier 8, bougie 1."
+  },
+  {
+   "id": "f-chiffres-2",
+   "question": "Quelle scène convient pour 14 ?",
+   "options": [
+    {
+     "texte": "La bougie met le feu au trèfle",
+     "juste": true
+    },
+    {
+     "texte": "Le trèfle éteint la bougie",
+     "juste": false
+    },
+    {
+     "texte": "À 2 mètres de la bougie, un trèfle",
+     "juste": false
+    }
+   ],
+   "explication": "L’ordre compte, et aucun autre chiffre ne doit entrer dans la scène."
+  }
+ ],
+ "rimes": [
+  {
+   "id": "f-rimes-0",
+   "question": "Quel mot du cours rime avec 2 ?",
+   "reponses": [
+    "feu"
+   ],
+   "explication": "Deux, feu."
+  },
+  {
+   "id": "f-rimes-1",
+   "question": "Un roi glisse sur une truite. Quel nombre ?",
+   "reponses": [
+    "38"
+   ],
+   "explication": "Trois, roi. Huit, truite."
+  },
+  {
+   "id": "f-rimes-2",
+   "question": "Pourquoi ne pas mêler rimes et formes ?",
+   "options": [
+    {
+     "texte": "Un chiffre aurait deux images",
+     "juste": true
+    },
+    {
+     "texte": "Les rimes sont trop longues",
+     "juste": false
+    },
+    {
+     "texte": "Les formes sont plus justes",
+     "juste": false
+    }
+   ],
+   "explication": "Le 2 serait à la fois feu et cygne."
+  }
+ ],
+ "majeur": [
+  {
+   "id": "f-majeur-0",
+   "question": "Quel mot code 32 ?",
+   "options": [
+    {
+     "texte": "Mine",
+     "juste": true
+    },
+    {
+     "texte": "Lune",
+     "juste": false
+    },
+    {
+     "texte": "Reine",
+     "juste": false
+    }
+   ],
+   "explication": "M pour 3, N pour 2."
+  },
+  {
+   "id": "f-majeur-1",
+   "question": "Quel nombre code le mot « tasse » ?",
+   "reponses": [
+    "10"
+   ],
+   "explication": "T pour 1, S pour 0. Le double S ne fait qu’un son."
+  },
+  {
+   "id": "f-majeur-2",
+   "question": "Qu’est-ce qui ne compte jamais ?",
+   "options": [
+    {
+     "texte": "Les voyelles",
+     "juste": true
+    },
+    {
+     "texte": "Les M",
+     "juste": false
+    },
+    {
+     "texte": "Les R",
+     "juste": false
+    }
+   ],
+   "explication": "Seules les consonnes entendues comptent."
+  }
+ ],
+ "dominic": [
+  {
+   "id": "f-dominic-0",
+   "question": "Quelles initiales donne 25 ?",
+   "reponses": [
+    "BE",
+    "B E",
+    "B, E"
+   ],
+   "explication": "2 donne B, 5 donne E."
+  },
+  {
+   "id": "f-dominic-1",
+   "question": "Charlie Chaplin (33) cherche à la loupe, le geste d’Agatha Christie (13). Quels sont les quatre chiffres ?",
+   "reponses": [
+    "3313"
+   ],
+   "explication": "La personne d’abord, le geste ensuite."
+  },
+  {
+   "id": "f-dominic-2",
+   "question": "Dans quatre chiffres, que donnent les deux derniers ?",
+   "options": [
+    {
+     "texte": "Le geste",
+     "juste": true
+    },
+    {
+     "texte": "La personne",
+     "juste": false
+    },
+    {
+     "texte": "Le lieu",
+     "juste": false
+    }
+   ],
+   "explication": "Les deux premiers donnent la personne."
+  }
+ ],
+ "pao": [
+  {
+   "id": "f-pao-0",
+   "question": "« Ali Baba (40) ausculte (33) une voiture (07). » Quels sont les six chiffres ?",
+   "reponses": [
+    "403307"
+   ],
+   "explication": "Personnage, action, objet, dans cet ordre."
+  },
+  {
+   "id": "f-pao-1",
+   "question": "Que donnent les deux chiffres du milieu ?",
+   "options": [
+    {
+     "texte": "L’action",
+     "juste": true
+    },
+    {
+     "texte": "Le personnage",
+     "juste": false
+    },
+    {
+     "texte": "L’objet",
+     "juste": false
+    }
+   ],
+   "explication": "L’ordre est toujours personnage, action, objet."
+  },
+  {
+   "id": "f-pao-2",
+   "question": "Pour un simple code à quatre chiffres ?",
+   "options": [
+    {
+     "texte": "Les chiffres en images suffisent",
+     "juste": true
+    },
+    {
+     "texte": "Il faut une table PAO complète",
+     "juste": false
+    },
+    {
+     "texte": "Aucune méthode ne convient",
+     "juste": false
+    }
+   ],
+   "explication": "La table PAO demande 300 éléments : trop pour un code."
+  }
+ ]
+}

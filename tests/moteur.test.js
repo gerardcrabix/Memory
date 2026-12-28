@@ -1,0 +1,103 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { aRevoir, joursAvant, noter, prevoir } from '../src/moteur/revision.js';
+import { composer, estJuste, normaliser } from '../src/moteur/questions.js';
+import { demandeCartes, demandeHistoire, lireCartes, lireDonnees, lireHistoire } from '../src/moteur/lots.js';
+import { ajouterJours, iso } from '../src/moteur/dates.js';
+
+const json = (f) => JSON.parse(readFileSync(new URL(`../src/donnees/${f}.json`, import.meta.url)));
+const BANQUE = json('questions');
+const { groupes, lecons } = json('lecons');
+
+test('chaque leçon a son test, et chaque question une seule lecture possible', () => {
+  assert.equal(lecons.length, 16);
+  assert.deepEqual(Object.keys(BANQUE).sort(), lecons.map((l) => l.id).sort());
+  const ids = new Set();
+  for (const [lecon, Q] of Object.entries(BANQUE)) {
+    assert.ok(Q.length >= 3, lecon);
+    for (const q of Q) {
+      ids.add(q.id);
+      assert.ok(q.explication, q.id);
+      if (q.options) assert.equal(q.options.filter((o) => o.juste).length, 1, q.id);
+      else assert.ok(estJuste(q, q.reponses[0].toUpperCase()), q.id);
+    }
+  }
+  assert.equal(ids.size, 48);
+  for (const l of lecons) assert.ok(l.principe && l.piege && groupes.some((g) => g.id === l.groupe), l.id);
+});
+
+test('réponses tapées : accents, articles et pluriels ne comptent pas', () => {
+  assert.equal(normaliser('L’Évier'), 'evier');
+  assert.equal(normaliser('des Œufs'), 'oeuf');
+  assert.ok(estJuste({ reponses: ['fenêtre'] }, ' la FENETRE. '));
+  assert.ok(!estJuste({ reponses: ['fenêtre'] }, ''));
+  assert.ok(!estJuste({ reponses: ['10'] }, '100'));
+  // Un mot dans un autre alphabet doit rester comparable.
+  assert.ok(!estJuste({ reponses: ['мир'] }, 'дом'));
+});
+
+test('choix multiples : toutes les bonnes réponses, et elles seules', () => {
+  const q = { options: [{ juste: true }, { juste: false }, { juste: true }] };
+  assert.ok(estJuste(q, [2, 0]));
+  assert.ok(!estJuste(q, [0]));
+  assert.ok(!estJuste(q, [0, 1, 2]));
+});
+
+test('examen de 40 questions, test mélangé de 10, sans doublon', () => {
+  assert.equal(new Set(composer('examen', BANQUE).map((q) => q.id)).size, 40);
+  assert.equal(new Set(composer('melange', BANQUE).map((q) => q.id)).size, 10);
+  assert.equal(composer('palais', BANQUE).length, 3);
+});
+
+test('révision : une réussite éloigne, un échec rapproche', () => {
+  const t0 = new Date(2026, 11, 28, 10);
+  assert.ok(joursAvant(undefined, 'difficile', t0) <= joursAvant(undefined, 'bien', t0));
+  assert.ok(joursAvant(undefined, 'bien', t0) < joursAvant(undefined, 'facile', t0));
+  let e = noter(undefined, 'bien', t0);
+  assert.equal(typeof e.due, 'string');
+  const premier = new Date(e.due) - t0;
+  const t1 = new Date(e.due);
+  e = noter(e, 'bien', t1);
+  assert.ok(new Date(e.due) - t1 > premier);
+  const t2 = new Date(e.due);
+  assert.ok(joursAvant(e, 'rate', t2) < joursAvant(e, 'difficile', t2));
+});
+
+test('file du jour : échues, puis nouvelles dans la limite', () => {
+  const auj = '2026-12-28';
+  const etat = (id, n) => ({ id, due: new Date(`${ajouterJours(auj, n)}T20:00:00`).toISOString() });
+  const cartes = Array.from({ length: 20 }, (_, i) => ({ id: `c${i}` }));
+  const etats = [etat('c0', 0), etat('c1', -3), etat('c2', 1), etat('disparue', 0)];
+  const f = aRevoir(cartes, etats, auj, 4).map((c) => c.id);
+  assert.deepEqual(f.slice(0, 2), ['c1', 'c0']);
+  assert.equal(f.length, 2 + 6);
+  assert.ok(!f.includes('c2'));
+  const p = prevoir(cartes, etats, auj);
+  assert.deepEqual([p[0].n, p[1].n, p.length, p[0].d], [2, 1, 15, auj]);
+  assert.equal(iso(new Date(2026, 0, 1, 0, 30)), '2026-01-01');
+});
+
+test('lot de cartes : contrôlé avant toute écriture', () => {
+  const c = { question: 'Q', options: [{ texte: 'a', juste: true }, { texte: 'b', juste: false }], citation: 'passage', page: 'p. 1' };
+  const lot = (x) => JSON.stringify({ titre: 'T', cartes: [x] });
+  assert.equal(lireCartes(`Voici :\n\`\`\`json\n${lot(c)}\n\`\`\``).cartes[0].options.length, 2);
+  assert.throws(() => lireCartes('bonjour'), /JSON/);
+  assert.throws(() => lireCartes(lot({ ...c, citation: ' ' })), /carte 1 : aucune citation/);
+  assert.throws(() => lireCartes(lot({ ...c, options: [{ texte: 'a' }, { texte: 'b' }] })), /aucune option juste/);
+  assert.throws(() => lireCartes(lot({ ...c, options: undefined })), /ni options ni réponse/);
+  assert.throws(() => lireCartes('{"titre":"T","cartes":[]}'), /aucune carte/);
+  assert.match(demandeCartes(20), /20 questions/);
+});
+
+test('histoire : une scène par donnée, dans l’ordre', () => {
+  const D = lireDonnees('Mercure\n Vénus \n\nTerre');
+  assert.deepEqual(D, ['Mercure', 'Vénus', 'Terre']);
+  assert.deepEqual(lireDonnees('a, b;c'), ['a', 'b', 'c']);
+  const lot = (S) => JSON.stringify({ titre: 'T', scenes: S.map((donnee) => ({ donnee, texte: 'x' })) });
+  assert.equal(lireHistoire(lot(D), D).scenes.length, 3);
+  assert.throws(() => lireHistoire(lot(['Vénus', 'Mercure', 'Terre']), D), /scène 1/);
+  assert.throws(() => lireHistoire(lot(['Mercure']), D), /3 scènes attendues/);
+  assert.match(demandeHistoire(D, 'borderline'), /mineurs/);
+  assert.match(demandeHistoire(['dit "oui"'], 'serieux'), /dit \\"oui\\"/);
+});

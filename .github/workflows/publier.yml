@@ -1,0 +1,58 @@
+name: Vérifier et publier
+
+# Vérification à chaque push. Publication sur GitHub Pages depuis main
+# seulement, et seulement si le dépôt est public : sur un compte gratuit,
+# Pages ne fonctionne pas avec un dépôt privé.
+# À faire une fois : Settings > Pages > Source > « GitHub Actions ».
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      # Adresse et clé publique du projet Supabase : Settings > Secrets and
+      # variables > Actions > Variables. Sans elles, l'app reste locale.
+      - run: npm run build
+        env:
+          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_CLE: ${{ vars.VITE_SUPABASE_CLE }}
+      # Ouvre l'app dans un navigateur et mesure chaque texte des pages
+      # principales : une page illisible arrête la publication.
+      - run: npm install --no-save playwright@1.63.0
+      - run: npx playwright install --with-deps chromium
+      - run: npm run e2e
+        timeout-minutes: 5
+      - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main' && !github.event.repository.private
+        with:
+          path: dist
+
+  publier:
+    needs: verifier
+    if: github.ref == 'refs/heads/main' && !github.event.repository.private
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: true
+    environment:
+      name: github-pages
+      url: ${{ steps.publication.outputs.page_url }}
+    steps:
+      - id: publication
+        uses: actions/deploy-pages@v4
