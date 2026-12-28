@@ -8,7 +8,9 @@ import { melanger } from '../moteur/questions.js';
 import { JEUX } from '../donnees/jeux.js';
 import * as base from '../donnees/base.js';
 
-const DIZAINES = Array.from({ length: 10 }, (_, i) => `${i}0 à ${i}9`);
+// La table s'apprend par paquets de 20 nombres.
+const PAQUETS = ['00 à 19', '20 à 39', '40 à 59', '60 à 79', '80 à 99'];
+const paquet = (c) => String(Math.floor(c.nombre / 20));
 
 export default function Jeu() {
   const { id } = useParams();
@@ -21,7 +23,7 @@ export default function Jeu() {
   const toutes = tailler(jeu.cartes, perso, cartes);
   const table = jeu.id === 'table';
   const mienne = table && siennes(cartes).length > 0;
-  const L = !table || tranche === 'tout' ? toutes : toutes.filter((c) => c.nombre[0] === tranche);
+  const L = !table || tranche === 'tout' ? toutes : toutes.filter((c) => paquet(c) === tranche);
   const importer = async (e) => {
     const [fichier] = e.target.files;
     e.target.value = '';
@@ -50,7 +52,7 @@ export default function Jeu() {
           {mienne && <p>Votre major system : {toutes.length} nombres sur 100. Les nombres absents de votre document ne sont pas inventés.</p>}
           {(!table || mienne || exemple) && (
           <>
-          {table && <label className="champ">Cartes<select value={tranche} onChange={(e) => setTranche(e.target.value)}>{DIZAINES.map((n, i) => toutes.some((c) => c.nombre[0] === String(i)) && <option key={i} value={i}>{n}</option>)}<option value="tout">Toutes ({toutes.length})</option></select></label>}
+          {table && <label className="champ">Cartes<select value={tranche} onChange={(e) => setTranche(e.target.value)}>{PAQUETS.map((n, i) => { const k = toutes.filter((c) => paquet(c) === String(i)).length; return k > 0 && <option key={i} value={i}>{n} ({k} carte{k > 1 ? 's' : ''})</option>; })}<option value="tout">Toutes ({toutes.length})</option></select></label>}
           <div className="actions">
             <button type="button" className="plein" onClick={() => setPartie({ mode: 'voir', n: Date.now() })}>1. Apprendre les histoires</button>
             <button type="button" className="plein" onClick={() => setPartie({ mode: 'eclair', n: Date.now() })}>2. Jeu éclair</button>
@@ -121,7 +123,8 @@ function Apprendre({ jeu, cartes, finir }) {
 
 function Eclair({ jeu, cartes, refaire, finir }) {
   const { finirTest } = useMemoire();
-  const [Q] = useState(() => eclair(jeu, cartes));
+  // La table se joue paquet entier : 20 cartes au lieu de 10.
+  const [Q] = useState(() => eclair(jeu, cartes, jeu.id === 'table' ? 20 : 10));
   const [R, setR] = useState([]);
   const [choisi, setChoisi] = useState(null);
   const [debut] = useState(() => Date.now());
