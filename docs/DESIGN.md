@@ -39,6 +39,34 @@ Un PDF scanné n'a pas de texte à comparer. Ses cartes sont signalées et deman
 - Deux étiquettes : Expert (ce qu'un praticien recommande) et Recherche (ce qui a été mesuré). En cas de désaccord, la leçon montre les deux.
 - Exemple de désaccord : Dunlosky et al. (2013) classent l'auto-test et l'espacement en utilité élevée, mais le mot-clé mnémotechnique et l'imagerie pour l'apprentissage de textes en utilité faible. Conséquence : les histoires servent aux listes et données arbitraires, et finissent toujours par un test.
 
+**Chaque technique suit le même parcours.** Une leçon courte, les images à apprendre, un exercice sur une vraie donnée, puis un test sans aide. Leçon modèle : « Les chiffres en images ».
+
+### Programme de méthodes
+
+Plan de départ issu de connaissances générales, à confronter aux ouvrages déposés. Il n'est attribué à aucun auteur.
+
+| À retenir | Méthode | Principe | Niveau |
+|---|---|---|---|
+| Code, numéro court | Chiffres en images | Un objet par chiffre, de forme proche : 1 bougie, 2 cygne, 3 trident, 4 trèfle | Débutant |
+| Liste de courses, étapes | Histoire en chaîne | Chaque objet agit sur le suivant | Débutant |
+| Liste numérotée | Liste d'accroche | Les images des chiffres servent de crochets : l'élément 2 rencontre le cygne | Débutant |
+| Liste longue, discours | Palais de mémoire | Une image par lieu, sur un trajet connu | Intermédiaire |
+| Dates, longs nombres | Système majeur | Chaque chiffre a ses consonnes, le nombre devient un mot | Intermédiaire |
+| Noms et visages | Nom transformé en image | L'image du nom est accrochée à un trait du visage | Intermédiaire |
+| Vocabulaire étranger | Mot-clé | Un mot français de son proche, mis en scène avec le sens | Intermédiaire |
+| Très longs nombres, cartes | Personnage, action, objet | Trois éléments par scène | Avancé |
+| Cours, texte, concept | Auto-test et espacement | Retrouver de tête, à intervalles croissants | Socle de tout |
+
+### Règles d'une bonne scène de chiffres
+
+1. Les objets apparaissent dans l'ordre du numéro.
+2. Ils se touchent ou agissent l'un sur l'autre.
+3. Aucun chiffre parasite dans le récit (« à 2 cm », « deux pas »).
+4. Quatre chiffres par scène au plus, chaque scène dans un lieu distinct.
+5. Un chiffre répété devient un objet dédoublé ou géant, choix à fixer par l'utilisateur.
+
+Les images de 5 à 9 et de 0 sont des propositions. Chaque utilisateur peut remplacer les dix, dans une table `images_chiffres` (`user_id`, chiffre, objet).
+
 ## 3. Architecture
 
 - **Client** : application web installable (PWA), React, TypeScript, Vite.
