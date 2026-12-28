@@ -1,6 +1,6 @@
 # CAJAC-Mémoire : conception
 
-Même architecture et même apparence que Jardin-CAJAC, dans un dépôt et un projet Supabase distincts.
+Même architecture et même apparence que Jardin-CAJAC, dans un dépôt distinct. Le projet Supabase peut être séparé, ou partagé avec celui du jardin (tables et membres restent séparés).
 Les sections 1 à 3 décrivent ce qui est construit. Ce qui ne l'est pas est en section 7.
 
 ## 1. Modules

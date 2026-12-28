@@ -8,12 +8,27 @@ Libellés relevés le 28 décembre 2026 dans la documentation et le code publics
 
 ---
 
+## Avant tout : avez-vous une place libre dans Supabase ?
+
+**L'offre gratuite est limitée à 2 projets actifs par personne**, toutes organisations confondues. Un projet en pause ne compte pas. Ouvrez https://supabase.com/dashboard et comptez vos projets actifs.
+
+| Situation | Que faire | Coût |
+|---|---|---|
+| 0 ou 1 projet actif | Continuer en A1 | gratuit |
+| 2 actifs, dont un qui ne sert plus | Mettre celui-là en pause (**Settings**, **General**), puis A1. Son application s'arrête. Il se relance pendant un an, ensuite ce n'est plus possible depuis Supabase : exportez ses données d'abord | gratuit |
+| 2 actifs, tous deux utiles | Installer Mémoire dans le projet du jardin : **sauter A1**, faire A2 à A6 dans ce projet | gratuit |
+| Vous voulez un projet séparé sans rien arrêter | Offre Pro | à partir de 25 $ par mois |
+
+**Partager le projet du jardin.** Les tables ont des noms différents (`jardin_`, `memoire_`) et chaque app a sa propre liste de membres : un membre du jardin ne lit pas Mémoire, et inversement. Ce qui devient commun : les comptes (même e-mail et même mot de passe pour les deux apps), le réglage des inscriptions, l'espace de stockage de l'offre, et la mise en pause. En A4, ne recréez pas un compte qui existe déjà.
+
+---
+
 ## Partie A. Supabase (la base de données)
 
 ### A1. Créer le projet
 
 1. Ouvrez https://supabase.com/dashboard et connectez-vous.
-2. Cliquez **New project**. Ne réutilisez pas le projet du jardin.
+2. Cliquez **New project**.
 3. Remplissez :
    - **Name** : `cajac-memoire`
    - **Database Password** : cliquez pour en générer un, enregistrez-le dans votre gestionnaire. L'app ne s'en sert pas.
@@ -22,14 +37,12 @@ Libellés relevés le 28 décembre 2026 dans la documentation et le code publics
    - **Grant API access to new tables automatically** : décochez. Notre script donne lui-même les droits utiles.
 4. Cliquez **Create new project** et attendez que le projet soit prêt.
 
-L'offre gratuite permet deux projets actifs. Le jardin en occupe un.
-
 ### A2. Créer les tables
 
 1. Ouvrez [`supabase/0001_memoire.sql`](../supabase/0001_memoire.sql) sur GitHub et cliquez l'icône **Copy raw file**, en haut à droite du fichier.
 2. Dans Supabase, menu de gauche : **SQL Editor**, puis une nouvelle requête.
 3. Collez tout, puis **Run**.
-4. Une fenêtre « Potential issue detected » peut s'ouvrir. C'est attendu : le script remplace ses propres règles s'il est rejoué. Dans un projet neuf il n'y a rien à perdre : confirmez.
+4. Une fenêtre « Potential issue detected » peut s'ouvrir. C'est attendu : le script remplace ses propres règles s'il est rejoué. Il ne touche qu'aux éléments nommés `memoire_` : confirmez.
 
 **Vérifier** : le résultat est « Success ». Dans **Table Editor**, trois tables existent : `memoire_membres`, `memoire_objets`, `memoire_fiches`.
 
@@ -186,4 +199,4 @@ Un fichier d'essai avec un livre fictif existe : [`tests/fiches-essai.json`](../
 
 **Sauvegarde.** Exportez de temps en temps vos données : Réglages, Sauvegarde, Tout exporter. Chaque personne le fait pour elle.
 
-**Sources** : [clés API](https://supabase.com/docs/guides/getting-started/api-keys), [réglages des comptes](https://supabase.com/docs/guides/auth/general-configuration), [mise en pause](https://supabase.com/docs/guides/platform/free-project-pausing), [tarifs](https://supabase.com/pricing), [variables GitHub](https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-variables), [visibilité d'un dépôt](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/managing-repository-settings/setting-repository-visibility), [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
+**Sources** : [clés API](https://supabase.com/docs/guides/getting-started/api-keys), [réglages des comptes](https://supabase.com/docs/guides/auth/general-configuration), [mise en pause](https://supabase.com/docs/guides/platform/free-project-pausing), [limite de deux projets](https://supabase.com/docs/guides/platform/billing-faq), [tarifs](https://supabase.com/pricing), [variables GitHub](https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-variables), [visibilité d'un dépôt](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/managing-repository-settings/setting-repository-visibility), [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).

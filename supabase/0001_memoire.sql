@@ -1,4 +1,5 @@
--- CAJAC-Mémoire : schéma Supabase, à exécuter dans un projet NEUF.
+-- CAJAC-Mémoire : schéma Supabase. Tout est préfixé « memoire_ » : il peut
+-- occuper son propre projet, ou partager celui du jardin sans y toucher.
 -- À coller une fois dans SQL Editor, puis Run. Peut être rejoué sans risque.
 --
 -- Accès : la clé publique de l'app ne suffit pas, et créer un compte non plus.
