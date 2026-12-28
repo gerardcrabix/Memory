@@ -42,7 +42,7 @@ Un PDF scanné n'a pas de texte à comparer. Ses cartes sont signalées et deman
 **Leçons et tests sont séparés.**
 - **Théorie** contient les 16 leçons : principe, étapes, exemples travaillés, piège. Aucune question notée. Le sommaire des leçons reste visible sur chaque page.
 - **Formation** contient les tests : une série de 3 questions par leçon, un test mélangé de 10 questions, un examen de 40 questions réussi à 35. Ils s'ouvrent sans avoir lu la leçon.
-- Un test n'emploie jamais les données de la leçon : sinon il mesurerait le souvenir de l'exemple, pas la maîtrise de la méthode.
+- Un test reprend les tables à connaître (chiffres, lettres, personnages) mais pas les exemples de la leçon : sinon il mesurerait le souvenir de l'exemple, pas la maîtrise de la méthode.
 - Trois formes de question : choix unique, réponse tapée, données à mémoriser puis à restituer une fois cachées.
 - À l'examen, la correction n'arrive qu'à la fin et renvoie chaque erreur à sa leçon.
 
