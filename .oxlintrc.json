@@ -1,0 +1,5 @@
+{
+  "env": { "browser": true, "node": true, "es2024": true, "serviceworker": true },
+  "globals": { "__VERSION_BUILD__": "readonly" },
+  "rules": { "no-undef": "error" }
+}

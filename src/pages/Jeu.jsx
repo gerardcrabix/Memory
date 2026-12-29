@@ -14,9 +14,10 @@ const paquet = (c) => String(Math.floor(c.nombre / 20));
 export default function Jeu() {
   const { id } = useParams();
   const { perso, cartes, resultats } = useMemoire();
-    const jeu = JEUX.find((j) => j.id === id);
+  const jeu = JEUX.find((j) => j.id === id);
   const [tranche, setTranche] = useState(jeu?.id === 'table' ? '0' : 'tout');
   const [partie, setPartie] = useState(null);
+  const quitter = () => setPartie(null);
   if (!jeu) return <main className="page"><p>Ce jeu n’existe pas.</p><Link className="retour" to="/referentiel">Référentiel</Link></main>;
   const toutes = tailler(jeu.cartes, perso, cartes);
   const table = jeu.id === 'table';

@@ -242,6 +242,17 @@ try {
   await neuf.p.getByText('Le trident et le thermomètre').waitFor();
   await neuf.c.close();
 
+  // Les jeux de la table : chaque bouton répond, puis on revient.
+  await aller(p, 'jeux/table');
+  await bouton(p, '1. Apprendre les histoires').click();
+  await bouton(p, 'Retourner la carte').click();
+  await bouton(p, 'Je savais').click();
+  await p.locator('button.retour').click();
+  await bouton(p, '2. Jeu éclair').click();
+  await p.getByText('1 sur 20').waitFor();
+  await p.locator('button.retour').click();
+  await bouton(p, '2. Jeu éclair').waitFor();
+
   // Lisible partout : petit téléphone, grand écran, thème sombre.
   const id = await p.evaluate(() => new Promise((ok) => { const o = indexedDB.open('cajac-memoire'); o.onsuccess = () => { const t = o.result.transaction(['paquets', 'histoires']); const R = []; for (const s of ['paquets', 'histoires']) t.objectStore(s).getAllKeys().onsuccess = (e) => R.push(e.target.result[0]); t.oncomplete = () => { o.result.close(); ok(R); }; }; }));
   const routes = ['', 'theorie', ...lecons.map((l) => `theorie/${l.id}`), 'formation', 'formation/palais', 'formation/dominic', 'theorie/essai-01', 'formation/essai-01', 'jeux/table', 'referentiel', 'learnings', 'methodes/nombres', 'methodes/dates', 'documents', `documents/${id[0]}`, 'histoires', `histoires/${id[1]}`, 'reglages'];
