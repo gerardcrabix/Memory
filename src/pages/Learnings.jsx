@@ -10,6 +10,7 @@ import { DESSINS } from '../donnees/dessins.js';
 import { estJuste, melanger, normaliser } from '../moteur/questions.js';
 import { JEUX } from '../donnees/jeux.js';
 import * as base from '../donnees/base.js';
+import { chargeLe } from '../moteur/dates.js';
 
 export default function Learnings() {
   const { learnings, resultats, agir } = useMemoire();
@@ -19,7 +20,8 @@ export default function Learnings() {
     e.target.value = '';
     setMsg('');
     try {
-      const L = await Promise.all(F.map(async (f) => lireLearning(await f.text())));
+      const charge = Date.now();
+      const L = await Promise.all(F.map(async (f) => ({ ...lireLearning(await f.text()), charge })));
       if (L.length) await agir(() => base.regler('learnings', { ...learnings, ...Object.fromEntries(L.map((l) => [l.id, l])) }), `${L.length} learning${L.length > 1 ? 's' : ''} chargé${L.length > 1 ? 's' : ''}`);
     } catch (err) {
       setMsg(`Rien n'a été ajouté : ${err.message}.`);
@@ -29,9 +31,9 @@ export default function Learnings() {
     const r = resultats.filter((x) => x.test === `learning:${l.id}`).sort((a, b) => b.id.localeCompare(a.id))[0];
     return r ? `${r.juste} sur ${r.total}` : 'à découvrir';
   };
-  // Dans l’ordre du temps.
+  // Le dernier chargement d’abord ; dans un même envoi, l’ordre du temps.
   const debut = (l) => Number(l.etapes[0].dates[0]?.annee ?? 9999);
-  const L = Object.values(learnings).sort((a, b) => debut(a) - debut(b));
+  const L = Object.values(learnings).sort((a, b) => (b.charge ?? 0) - (a.charge ?? 0) || debut(a) - debut(b));
   return (
     <main className="page">
       <h1>Learnings</h1>
@@ -40,7 +42,7 @@ export default function Learnings() {
         <div className="bandes">
           {DOMAINES.map((d) => {
             const D = L.filter((l) => domaineDe(l) === d.cle);
-            return D.length > 0 && <Bande key={d.cle} theme={d} L={D} ouverte rendre={(l) => <Rangee key={l.id} vers={`/learnings/${l.id}`} titre={l.titre} sous={`${l.etapes.length} étapes`} bout={score(l)} />} />;
+            return D.length > 0 && <Bande key={d.cle} theme={d} L={D} ouverte rendre={(l) => <Rangee key={l.id} vers={`/learnings/${l.id}`} titre={l.titre} sous={`${l.etapes.length} étapes · ${chargeLe(l.charge)}`} bout={score(l)} />} />;
           })}
         </div>
       ) : <p className="vide">Aucun learning chargé.</p>}

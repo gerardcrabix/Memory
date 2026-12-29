@@ -1,3 +1,4 @@
+import { chargeLe, heureDe } from '../src/moteur/dates.js';
 import { domaineDe } from '../src/moteur/learnings.js';
 import { notionDe } from '../src/moteur/notions.js';
 import test from 'node:test';
@@ -256,4 +257,11 @@ test('un learning se range par domaine', () => {
   assert.equal(domaineDe({ id: 'livre-pi', titre: 'Martinez : Pi' }), 'nombres');
   assert.equal(domaineDe({ id: 'livre-nobel', titre: 'Les Prix Nobel français de littérature' }), 'culture');
   assert.equal(domaineDe({ id: 'x', titre: 'Divers', domaine: 'Géographie' }), 'geographie');
+});
+
+test('la date de chargement se lit dans l’identifiant', () => {
+  const t = Date.UTC(2026, 11, 29, 12);
+  assert.equal(heureDe(`${t.toString(36)}-abc`), t);
+  assert.equal(heureDe('essai-01'), 0);
+  assert.equal(chargeLe(0), 'date de chargement inconnue');
 });

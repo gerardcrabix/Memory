@@ -8,6 +8,7 @@ import { demandeCartes, lireCartes } from '../moteur/lots.js';
 import { chercheur, enTexte, jusquOu, LIMITE, taille } from '../moteur/document.js';
 import { ACCEPTES, lireDocument } from '../moteur/lecture.js';
 import * as base from '../donnees/base.js';
+import { chargeLe, heureDe } from '../moteur/dates.js';
 
 const T = { paquets: { id: 'documents', nom: 'Mes documents', icone: 'livre' }, ajout: { id: 'ajout', nom: 'Ajouter un document', icone: 'sauvegarde', aide: 'PDF, EPUB, texte ou jeu de cartes' } };
 const compter = (t) => `Claude écrit les questions : ${t.split('"question"').length - 1} pour l’instant.`;
@@ -74,7 +75,7 @@ export default function Documents() {
       <h1>Documents</h1>
       <p>Vos textes deviennent des questions. Chaque carte cite le passage d’où elle vient, et vous la validez avant de la réviser.</p>
       <div className="bandes">
-        {paquets.length > 0 && <Bande theme={T.paquets} L={[...paquets].sort((x, y) => x.titre.localeCompare(y.titre))} ouverte rendre={(p) => <Rangee key={p.id} vers={`/documents/${p.id}`} titre={p.titre} sous={p.auteur} bout={sous(p)} />} />}
+        {paquets.length > 0 && <Bande theme={T.paquets} L={[...paquets].sort((x, y) => heureDe(y.id) - heureDe(x.id))} ouverte rendre={(p) => <Rangee key={p.id} vers={`/documents/${p.id}`} titre={p.titre} sous={[chargeLe(heureDe(p.id)), p.auteur].filter(Boolean).join(' · ')} bout={sous(p)} />} />}
         <Bande theme={T.ajout} ouverte={!paquets.length}>
           <label className={doc ? 'bouton' : 'bouton plein'} htmlFor="document">{doc ? 'Changer de fichier' : 'Choisir un fichier'}<input id="document" className="masque" type="file" accept={ACCEPTES} onChange={ouvrir} /></label>
           {!doc && <p className="discret">PDF, EPUB, texte, ou jeu de cartes déjà prêt (.json).</p>}

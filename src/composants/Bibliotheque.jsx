@@ -7,6 +7,7 @@ import { confirmer } from './confirmer.js';
 import { estJeuDeCartes, lireCartes, lireFiches } from '../moteur/lots.js';
 import * as base from '../donnees/base.js';
 import * as nuage from '../donnees/nuage.js';
+import { chargeLe } from '../moteur/dates.js';
 
 const THEME = { id: 'biblio', nom: 'Fiches des livres', icone: 'livre' };
 
@@ -37,7 +38,8 @@ export default function Bibliotheque() {
         }
       }
       if (new Set(L.map((f) => f.id)).size < L.length) throw new Error('la même fiche est dans deux fichiers');
-      if (L.length) await agir(() => nuage.publierFiches(L), `${L.length} fiche${L.length > 1 ? 's' : ''} ajoutée${L.length > 1 ? 's' : ''}`);
+      const charge = Date.now();
+      if (L.length) await agir(() => nuage.publierFiches(L.map((f) => ({ ...f, charge }))), `${L.length} fiche${L.length > 1 ? 's' : ''} ajoutée${L.length > 1 ? 's' : ''}`);
     } catch (err) {
       setMsg(`Rien n'a été ajouté : ${err.message}.`);
     }
@@ -46,10 +48,11 @@ export default function Bibliotheque() {
     const L = fiches.filter((f) => f.livre.id === l.id);
     if (await confirmer(`Retirer « ${l.titre} » et ses ${L.length} fiches${nuageEtat.connecte ? ', pour tous les membres' : ''} ?`, 'Retirer le livre')) agir(() => nuage.publierFiches(L, true), 'Livre retiré');
   };
+  const chargement = (l) => Math.max(0, ...fiches.filter((f) => f.livre.id === l.id).map((f) => f.charge ?? 0));
   if (!peut && !livres.length) return null;
   return (
     <Bande theme={THEME} ouverte={peut} n={fiches.length || null} resume={peut ? 'importer un lot JSON' : ''}>
-      {livres.length > 0 && <ul className="livres">{livres.map((l) => <li key={l.id}><span><strong>{l.titre}</strong><span className="discret">{l.auteur}, {fiches.filter((f) => f.livre.id === l.id).length} fiches</span></span>{peut && <button className="danger" onClick={() => retirer(l)} aria-label={`Retirer ${l.titre}`}>Retirer</button>}</li>)}</ul>}
+      {livres.length > 0 && <ul className="livres">{[...livres].sort((a, b) => chargement(b) - chargement(a)).map((l) => <li key={l.id}><span><strong>{l.titre}</strong><span className="discret">{l.auteur}, {fiches.filter((f) => f.livre.id === l.id).length} fiches · {chargeLe(chargement(l))}</span></span>{peut && <button className="danger" onClick={() => retirer(l)} aria-label={`Retirer ${l.titre}`}>Retirer</button>}</li>)}</ul>}
       {peut && (
         <>
           <p>Claude prépare les fiches à partir de vos PDF et EPUB. Leurs leçons arrivent dans Théorie, leurs questions dans Questions{nuageEtat.connecte ? ', pour tous les membres' : ''}. Pour ouvrir vous-même un PDF ou un EPUB, passez par <Link to="/documents">Documents</Link>.</p>
