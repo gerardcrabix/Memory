@@ -12,7 +12,7 @@ const Detail = ({ c }) => (c.image ? <><img className="vignette" src={c.image} a
   <>
     {c.options ? <ul className="choix-liste">{c.options.map((o) => <li key={o.texte} className={o.juste ? 'bon' : ''}>{o.juste ? '✓ ' : '✕ '}{o.texte}</li>)}</ul> : <p className="bon">{bonneReponse(c)}</p>}
     {c.explication && <p>{c.explication}</p>}
-    <p className="discret">« {c.citation} »{c.page && ` (${c.page})`}</p>
+    {c.citation && <p className="discret">« {c.citation} »{c.page && ` (${c.page})`}</p>}
   </>
 );
 

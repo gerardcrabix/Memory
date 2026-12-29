@@ -138,7 +138,7 @@ try {
   await ordi.getByText('2 fiches ajoutées').waitFor();
   await pousser(tel);
   await aller(tel, 'theorie');
-  await tel.getByRole('button', { name: /Livre d'essai/ }).waitFor();
+  await tel.getByRole('button', { name: /^Livre d'essai/ }).waitFor();
 
   // Bruno, sur le même téléphone, après le départ d'Alice.
   await aller(tel, 'reglages');
@@ -152,7 +152,7 @@ try {
 
   // Simple membre : il lit les fiches, sans pouvoir en importer ni en retirer.
   await aller(tel, 'theorie');
-  await tel.getByRole('button', { name: /Livre d'essai/ }).waitFor();
+  await tel.getByRole('button', { name: /^Livre d'essai/ }).waitFor();
   await aller(tel, 'reglages');
   await tel.getByRole('button', { name: /Fiches des livres/ }).waitFor();
   assert.equal(await tel.locator('#fiches').count(), 0);
@@ -163,7 +163,7 @@ try {
   await pousser(tel);
   await aller(tel, 'theorie');
   await tel.getByRole('heading', { level: 1, name: 'Théorie' }).waitFor();
-  assert.equal(await tel.getByRole('button', { name: /Livre d'essai/ }).count(), 0);
+  assert.equal(await tel.getByRole('button', { name: /^Livre d'essai/ }).count(), 0);
 
   // Panne : le changement attend, survit à la déconnexion, et ne va qu'à son auteur.
   panne = true;

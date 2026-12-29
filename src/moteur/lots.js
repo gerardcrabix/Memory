@@ -101,6 +101,9 @@ function lireReponses(c, ko) {
 // formées, au lieu de refuser le lot.
 export function lireCartes(texte, { trouver, indulgent = false } = {}) {
   const lot = lireJson(texte, indulgent);
+  // Des questions à soi : « questions » à la place de « cartes », sans citation exigée.
+  const libres = !trouver && Array.isArray(lot.questions);
+  if (libres) lot.cartes = lot.questions;
   if (Array.isArray(lot.fiches)) throw new Error('ce fichier contient des fiches de livre. Importez-le dans Réglages, Fiches des livres');
   if (!mot(lot.titre) && !trouver) throw new Error('le titre du document manque');
   if (!Array.isArray(lot.cartes) || !lot.cartes.length) throw new Error('le lot ne contient aucune carte');
@@ -112,7 +115,7 @@ export function lireCartes(texte, { trouver, indulgent = false } = {}) {
       return { image: c.image, valeur: mot(c.valeur) || ko('image sans valeur'), mot: mot(c.mot), explication: mot(c.explication), page: mot(c.page), ...(mot(c.question) && { question: mot(c.question) }) };
     }
     const question = mot(c?.question) || ko('question vide');
-    const citation = mot(c.citation) || ko('aucune citation du document');
+    const citation = mot(c.citation) || (libres ? '' : ko('aucune citation du document'));
     const base = { question, citation, page: mot(c.page), explication: mot(c.explication) };
     return { ...base, ...lireReponses(c, ko) };
   };

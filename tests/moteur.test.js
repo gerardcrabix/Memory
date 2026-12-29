@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { JEUX } from '../src/donnees/jeux.js';
 import { METHODES, juste as bonne, niveau, partie } from '../src/moteur/methodes.js';
+import { lireLearning, paires } from '../src/moteur/learnings.js';
 import { eclair, questionDeJeu, tailler } from '../src/moteur/eclair.js';
 import { aRevoir, joursAvant, noter, prevoir } from '../src/moteur/revision.js';
 import { poser, composer, estJuste, normaliser } from '../src/moteur/questions.js';
@@ -205,9 +206,10 @@ test('jeux éclair : table complète et juste, quatre choix sans doublon, cartes
   // Sa propre version, ou le mot et l'image de son document, remplacent ceux de l'app.
   const mes = [{ statut: 'a_valider', valeur: '18', mot: 'DIVA', image: 'data:x' }, { statut: 'gardee', valeur: '18', mot: 'DAUPHIN', image: 'data:y' }];
   const L = tailler(table, { 'j-table-18': { histoire: 'La mienne' } }, mes);
-  // Son système remplace toute la table : rien d'inventé pour les autres nombres.
-  assert.deepEqual(L.map((x) => [x.nombre, x.verso, x.histoire]), [['18', 'DIVA ou DAUPHIN', 'La mienne']]);
-  const c = L[0];
+  // Ses mots passent avant ; les nombres absents sont complétés et marqués.
+  const c = L[18];
+  assert.deepEqual([L.length, c.verso, c.histoire, !!c.propose], [100, 'DIVA ou DAUPHIN', 'La mienne', false]);
+  assert.equal(L.filter((x) => x.propose).length, 99);
   assert.ok(estJuste(questionDeJeu(c), 'diva'));
   assert.ok(estJuste(questionDeJeu(JEUX[0].cartes[6]), 'ch j'));
 });
@@ -226,4 +228,13 @@ test('exercices de méthode : données neuves, à toutes les difficultés', () =
   assert.equal(niveau(METHODES[0]), 2);
   assert.equal(niveau(METHODES[0], { juste: 3, total: 3 }), 4);
   assert.equal(niveau(METHODES[0], { juste: 1, total: 3 }), 2);
+});
+
+test('learnings et questions à soi : lus, ou refusés en entier', () => {
+  const l = { type: 'learning', id: 'rois', titre: 'Rois', etapes: [{ nom: 'Louis XV', dates: [{ quand: 'Début', annee: '1715', saynete: 'x' }] }] };
+  assert.equal(lireLearning(JSON.stringify(l)).etapes[0].lieu, 'Lieu 1');
+  assert.deepEqual([paires('1715'), paires('800')], [['17', '15'], ['08', '00']]);
+  for (const faux of [{}, { ...l, id: '../x' }, { ...l, etapes: [] }, { ...l, etapes: [{ nom: 'a', dates: [{ annee: 'mille' }] }] }]) assert.throws(() => lireLearning(JSON.stringify(faux)));
+  const q = lireCartes(JSON.stringify({ titre: 'T', questions: [{ question: 'Qui ?', reponses: ['moi'] }] }));
+  assert.equal(q.cartes[0].citation, '');
 });

@@ -5,8 +5,8 @@ import { melanger } from './questions.js';
 // validées ou non, ce sont les siennes.
 export const siennes = (miennes = []) => miennes.filter((c) => c.statut !== 'ecartee' && c.image && !c.question && /^\d\d$/.test(c.valeur));
 
-// Une carte telle que la personne la veut. Pour la table, son système remplace
-// celui de l'app en entier : un nombre qu'elle n'a pas n'est pas inventé.
+// Une carte telle que la personne la veut. Pour la table, ses mots passent avant
+// ceux de l'app, qui complètent les nombres absents et restent marqués « proposé ».
 export function tailler(cartes, perso = {}, miennes = []) {
   const doc = new Map();
   for (const c of siennes(miennes)) {
@@ -14,9 +14,8 @@ export function tailler(cartes, perso = {}, miennes = []) {
     if (!L.some((x) => x.mot === c.mot)) doc.set(c.valeur, [...L, c]);
   }
   return cartes.flatMap((c) => {
-    if (!c.nombre || !doc.size) return [{ ...c, ...perso[c.id] }];
-    const L = doc.get(c.nombre);
-    if (!L) return [];
+    const L = c.nombre && doc.get(c.nombre);
+    if (!L) return [{ ...c, ...(c.nombre && { propose: true }), ...perso[c.id] }];
     const variantes = L.map(({ mot, image, explication }) => ({ mot, image, explication }));
     const verso = L.map((x) => x.mot).filter(Boolean).join(' ou ') || c.nombre;
     return [{ ...c, verso, sons: '', image: L[0].image, variantes, histoire: L.map((x) => x.explication).filter(Boolean).join(' · ') || verso, ...perso[c.id] }];

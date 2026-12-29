@@ -107,17 +107,35 @@ try {
   await bouton(j.p, 'Corriger').click();
   await j.p.getByText('1 sur 2').waitFor();
 
-  // La table : rien tant que son système n'est pas là, puis ses mots seulement.
-  await aller(j.p, 'jeux/table');
-  await j.p.getByText('Votre major system n’est pas encore sur cet appareil.').waitFor();
-  assert.equal(await bouton(j.p, '2. Jeu éclair').count(), 0);
+  // Référentiel : 100 mots proposés, puis les siens passent devant.
+  await j.p.getByRole('link', { name: 'Référentiel' }).click();
+  await j.p.getByText('Aucun mot à vous pour l’instant').waitFor();
   const image = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==';
   const systeme = { titre: 'Mon système', cartes: ['01', '02', '03', '04', '05'].map((valeur) => ({ valeur, mot: `MOT${valeur}`, image })) };
-  await j.p.locator('input[type=file]').setInputFiles({ name: 's.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(systeme)) });
-  await j.p.getByText('Votre major system : 5 nombres sur 100.').waitFor();
-  await bouton(j.p, '2. Jeu éclair').click();
-  await j.p.getByText('1 sur 5', { exact: true }).waitFor();
-  assert.match((await j.p.locator('.quatre button').allTextContents()).join(' '), /^(MOT0\d ?){4}$|^(0\d ?){4}$/);
+  await j.p.locator('#systeme').setInputFiles({ name: 's.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(systeme)) });
+  await j.p.getByText('5 nombres avec vos mots, 95 complétés').waitFor();
+  await j.p.getByText('MOT03').waitFor();
+  await cap(j.p, 'referentiel');
+
+  // Learnings : charger, lire une saynète, se tester sur le palais.
+  await j.p.getByRole('link', { name: 'Learnings' }).click();
+  const rois = { type: 'learning', id: 'essai', titre: 'Deux rois', etapes: [{ nom: 'Louis XIV', lieu: 'Le canapé', dates: [{ quand: 'Fin du règne', annee: '1715', saynete: 'Un tank écrase la télé.' }] }] };
+  await j.p.locator('#learning').setInputFiles({ name: 'r.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(rois)) });
+  await j.p.getByRole('link', { name: /Deux rois/ }).click();
+  await j.p.getByText('Fin du règne').click();
+  await j.p.getByText('Un tank écrase la télé.').waitFor();
+  await cap(j.p, 'learning');
+  await bouton(j.p, 'Cacher et me tester').click();
+  await j.p.getByLabel('Lieu 1, Le canapé : qui ou quoi ?').fill('louis XIV');
+  await j.p.getByLabel('Louis XIV, fin du règne').fill('1700');
+  await bouton(j.p, 'Corriger').click();
+  await j.p.getByText('1 sur 2').waitFor();
+
+  // Questions à soi, sans citation.
+  await j.p.getByRole('link', { name: 'Questions' }).click();
+  await j.p.locator('#questions').setInputFiles({ name: 'q.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify({ titre: 'Mon défi', questions: [{ question: 'Qui règne en 1700 ?', reponses: ['Louis XIV'] }] })) });
+  await j.p.getByRole('heading', { name: 'Mon défi' }).waitFor();
+  await cap(j.p, 'questions-document');
   await j.c.close();
 
   // Documents : lot refusé, puis accepté, validé et révisé.
@@ -187,7 +205,7 @@ try {
   await p.getByText('2 fiches ajoutées').waitFor();
   await cap(p, 'fiches');
   await aller(p, 'theorie');
-  await p.getByRole('button', { name: /Livre d'essai/ }).click();
+  await p.getByRole('button', { name: /^Livre d'essai/ }).click();
   await p.getByRole('link', { name: /La table du petit-déjeuner/ }).click();
   await p.getByRole('heading', { name: 'Exemple : trois capitales' }).waitFor();
   await p.getByText('Chaque place de la table garde une idée.').waitFor();
@@ -226,7 +244,7 @@ try {
 
   // Lisible partout : petit téléphone, grand écran, thème sombre.
   const id = await p.evaluate(() => new Promise((ok) => { const o = indexedDB.open('cajac-memoire'); o.onsuccess = () => { const t = o.result.transaction(['paquets', 'histoires']); const R = []; for (const s of ['paquets', 'histoires']) t.objectStore(s).getAllKeys().onsuccess = (e) => R.push(e.target.result[0]); t.oncomplete = () => { o.result.close(); ok(R); }; }; }));
-  const routes = ['', 'theorie', ...lecons.map((l) => `theorie/${l.id}`), 'formation', 'formation/palais', 'formation/dominic', 'theorie/essai-01', 'formation/essai-01', 'jeux/table', 'methodes/nombres', 'methodes/dates', 'documents', `documents/${id[0]}`, 'histoires', `histoires/${id[1]}`, 'reglages'];
+  const routes = ['', 'theorie', ...lecons.map((l) => `theorie/${l.id}`), 'formation', 'formation/palais', 'formation/dominic', 'theorie/essai-01', 'formation/essai-01', 'jeux/table', 'referentiel', 'learnings', 'methodes/nombres', 'methodes/dates', 'documents', `documents/${id[0]}`, 'histoires', `histoires/${id[1]}`, 'reglages'];
   await Promise.all([[320, 'light'], [390, 'dark'], [1280, 'light']].map(async ([width, colorScheme]) => {
     const v = await c.newPage();
     v.on('pageerror', (e) => erreurs.push(e.message));

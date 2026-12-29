@@ -20,11 +20,11 @@ export default function Epreuve() {
   const { test } = useParams();
   const { banque, livres } = useMemoire();
   const [tour, setTour] = useState(0);
-  if (test !== 'melange' && test !== 'examen' && !banque[test] && !livres.some((l) => `livre:${l.id}` === test)) return <main className="page"><p>Ce test n’existe pas.</p><Link className="retour" to="/formation">Formation</Link></main>;
+  if (test !== 'melange' && test !== 'examen' && !banque[test] && !livres.some((l) => `livre:${l.id}` === test)) return <main className="page"><p>Ce test n’existe pas.</p><Link className="retour" to="/formation">Questions</Link></main>;
   return <Deroule key={`${test}-${tour}`} test={test} refaire={() => setTour(tour + 1)} />;
 }
 
-function Deroule({ test, refaire, tirer, nom, retour = ['/formation', 'Formation'] }) {
+function Deroule({ test, refaire, tirer, nom, retour = ['/formation', 'Questions'] }) {
   const { finirTest, banque, leconDeQuestion, nomDuTest } = useMemoire();
   const examen = test === 'examen';
   const [Q] = useState(() => (tirer ? tirer() : composer(test, banque)));

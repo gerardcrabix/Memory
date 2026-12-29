@@ -5,7 +5,7 @@
 import { deleteDB, openDB } from 'idb';
 
 export const STORES = ['paquets', 'cartes', 'etats', 'revisions', 'histoires', 'resultats'];
-const REGLAGES = ['images', 'lues', 'borderline', 'perso'];
+const REGLAGES = ['images', 'lues', 'borderline', 'perso', 'learnings'];
 const COMPTE = 'cajac-memoire-compte';
 
 export const compteLocal = () => {
@@ -37,9 +37,9 @@ const marquer = async (tx, store, id) => {
 
 export async function toutLire(db0) {
   const db = db0 ?? (await ouvrir);
-  const valeurs = await Promise.all([...STORES.map((s) => db.getAll(s)), ...['images', 'lues', 'borderline', 'sauvegardeLe', 'nuageLe', 'perso'].map((k) => db.get('kv', k)), db.getAll('synchro'), db.getAll('fiches'), db.get('kv', 'admin')]);
-  const [paquets, cartes, etats, revisions, histoires, resultats, images, lues, borderline, sauvegardeLe, nuageLe, perso, synchro, fiches, admin] = valeurs;
-  return { paquets, cartes, etats, revisions, histoires, resultats, images: images ?? {}, lues: lues ?? {}, borderline: !!borderline, perso: perso ?? {}, sauvegardeLe, nuageLe, nbAttente: synchro.filter((x) => x.attente).length, fiches, admin: !!admin };
+  const valeurs = await Promise.all([...STORES.map((s) => db.getAll(s)), ...['images', 'lues', 'borderline', 'sauvegardeLe', 'nuageLe', 'perso', 'learnings'].map((k) => db.get('kv', k)), db.getAll('synchro'), db.getAll('fiches'), db.get('kv', 'admin')]);
+  const [paquets, cartes, etats, revisions, histoires, resultats, images, lues, borderline, sauvegardeLe, nuageLe, perso, learnings, synchro, fiches, admin] = valeurs;
+  return { paquets, cartes, etats, revisions, histoires, resultats, images: images ?? {}, lues: lues ?? {}, borderline: !!borderline, perso: perso ?? {}, learnings: learnings ?? {}, sauvegardeLe, nuageLe, nbAttente: synchro.filter((x) => x.attente).length, fiches, admin: !!admin };
 }
 
 // Écrit et efface en une fois : tout ou rien.

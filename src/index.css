@@ -313,3 +313,13 @@ button.lien { background: none; border: 0; padding: 0; color: var(--feuille); te
 .encoder { padding: 10px 0; font-size: 1.15rem; }
 .liste .deux { display: flex; gap: 8px; }
 .liste .deux img { max-width: 130px; }
+.referentiel { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 8px; }
+.referentiel li { display: grid; justify-items: center; align-content: start; gap: 4px; text-align: center; background: var(--carte); border-radius: 14px; padding: 8px; overflow-wrap: anywhere; }
+.referentiel b { font: 700 1.3rem var(--titre); color: var(--feuille); }
+.referentiel img { width: 100%; aspect-ratio: 1; object-fit: contain; border-radius: 8px; background: #fff; }
+.referentiel small { color: var(--discret); }
+.palais { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+.palais li { display: grid; gap: 8px; padding: 14px; }
+.palais figure { margin: 0; text-align: center; }
+.palais .deux { display: flex; flex-wrap: wrap; gap: 12px; }
+.palais .vignette { max-width: 110px; }

@@ -9,7 +9,7 @@ import * as base from '../donnees/base.js';
 export default function Methode() {
   const { id } = useParams();
   const m = METHODES.find((x) => x.id === id);
-  if (!m) return <main className="page"><p>Cet exercice n’existe pas.</p><Link className="retour" to="/formation">Formation</Link></main>;
+  if (!m) return <main className="page"><p>Cet exercice n’existe pas.</p><Link className="retour" to="/formation">Questions</Link></main>;
   return <Exercice key={m.id} m={m} />;
 }
 
@@ -51,7 +51,7 @@ function Exercice({ m }) {
   const bons = jeu ? jeu.questions.filter((l, i) => juste(l, saisies[i] ?? '')).length : 0;
   return (
     <main className="page epreuve">
-      <div><Link className="retour" to="/formation">Formation</Link><h1>{m.nom}</h1></div>
+      <div><Link className="retour" to="/formation">Questions</Link><h1>{m.nom}</h1></div>
       {phase === 'depart' && (
         <>
           <ol className="pas-a-pas">{m.etapes.map((x) => <li key={x}>{x}</li>)}</ol>

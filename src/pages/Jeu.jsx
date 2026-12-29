@@ -2,8 +2,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useMemoire } from '../Memoire.jsx';
-import { eclair, questionDeJeu, siennes, tailler } from '../moteur/eclair.js';
-import { lireCartes } from '../moteur/lots.js';
+import { eclair, questionDeJeu, tailler } from '../moteur/eclair.js';
 import { melanger } from '../moteur/questions.js';
 import { JEUX } from '../donnees/jeux.js';
 import * as base from '../donnees/base.js';
@@ -14,51 +13,25 @@ const paquet = (c) => String(Math.floor(c.nombre / 20));
 
 export default function Jeu() {
   const { id } = useParams();
-  const { perso, cartes, resultats, agir } = useMemoire();
-  const [exemple, setExemple] = useState(false);
-  const jeu = JEUX.find((j) => j.id === id);
+  const { perso, cartes, resultats } = useMemoire();
+    const jeu = JEUX.find((j) => j.id === id);
   const [tranche, setTranche] = useState(jeu?.id === 'table' ? '0' : 'tout');
   const [partie, setPartie] = useState(null);
-  if (!jeu) return <main className="page"><p>Ce jeu n’existe pas.</p><Link className="retour" to="/formation">Formation</Link></main>;
+  if (!jeu) return <main className="page"><p>Ce jeu n’existe pas.</p><Link className="retour" to="/referentiel">Référentiel</Link></main>;
   const toutes = tailler(jeu.cartes, perso, cartes);
   const table = jeu.id === 'table';
-  const mienne = table && siennes(cartes).length > 0;
   const L = !table || tranche === 'tout' ? toutes : toutes.filter((c) => paquet(c) === tranche);
-  const importer = async (e) => {
-    const [fichier] = e.target.files;
-    e.target.value = '';
-    if (!fichier) return;
-    await agir(async () => {
-      const lot = lireCartes(await fichier.text());
-      if (!siennes(lot.cartes).length) throw new Error('ce fichier ne contient aucune image de nombre à deux chiffres');
-      await base.ajouterCartes(lot, null, 'gardee');
-    }, 'Votre major system est dans la table');
-  };
-  const quitter = () => setPartie(null);
   const dernier = resultats.filter((r) => r.test === `jeu:${jeu.id}`).sort((a, b) => b.id.localeCompare(a.id))[0];
   return (
     <main className="page epreuve">
-      <div>{partie ? <button type="button" className="retour lien" onClick={quitter}>{jeu.nom}</button> : <Link className="retour" to="/formation">Formation</Link>}<h1>{jeu.nom}</h1></div>
+      <div>{partie ? <button type="button" className="retour lien" onClick={quitter}>{jeu.nom}</button> : <Link className="retour" to="/referentiel">Référentiel</Link>}<h1>{jeu.nom}</h1></div>
       {!partie && (
         <>
-          {table && !mienne && (
-            <div className="carte memoriser">
-              <p><strong>Votre major system n’est pas encore sur cet appareil.</strong></p>
-              <p>Choisissez votre fichier « Major_system_CMO_cartes.json ». La table ne contiendra alors que vos mots et vos images.</p>
-              <label className="bouton plein">Importer mon major system<input type="file" className="masque" accept=".json,application/json" onChange={importer} /></label>
-              {!exemple && <button type="button" onClick={() => setExemple(true)}>Voir la table d’exemple (pas la vôtre)</button>}
-            </div>
-          )}
-          {mienne && <p>Votre major system : {toutes.length} nombres sur 100. Les nombres absents de votre document ne sont pas inventés.</p>}
-          {(!table || mienne || exemple) && (
-          <>
-          {table && <label className="champ">Cartes<select value={tranche} onChange={(e) => setTranche(e.target.value)}>{PAQUETS.map((n, i) => { const k = toutes.filter((c) => paquet(c) === String(i)).length; return k > 0 && <option key={i} value={i}>{n} ({k} carte{k > 1 ? 's' : ''})</option>; })}<option value="tout">Toutes ({toutes.length})</option></select></label>}
+          {table && <label className="champ">Cartes<select value={tranche} onChange={(e) => setTranche(e.target.value)}>{PAQUETS.map((n, i) => <option key={i} value={i}>{n}</option>)}<option value="tout">Les 100</option></select></label>}
           <div className="actions">
             <button type="button" className="plein" onClick={() => setPartie({ mode: 'voir', n: Date.now() })}>1. Apprendre les histoires</button>
             <button type="button" className="plein" onClick={() => setPartie({ mode: 'eclair', n: Date.now() })}>2. Jeu éclair</button>
           </div>
-          </>
-          )}
           {dernier && <p className="discret">Dernière partie : {dernier.juste} sur {dernier.total}.</p>}
           <p className="discret">Chaque histoire se remplace par la vôtre, dans « Apprendre ».</p>
           <Link to={`/theorie/${jeu.lecon}`}>Relire la méthode</Link>

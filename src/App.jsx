@@ -11,6 +11,8 @@ import Formation from './pages/Formation.jsx';
 import Epreuve, { EpreuveDocument } from './pages/Epreuve.jsx';
 import Documents from './pages/Documents.jsx';
 import Document from './pages/Document.jsx';
+import Referentiel from './pages/Referentiel.jsx';
+import Learnings, { Learning } from './pages/Learnings.jsx';
 import Jeu from './pages/Jeu.jsx';
 import Methode from './pages/Methode.jsx';
 import Histoires from './pages/Histoires.jsx';
@@ -22,9 +24,9 @@ const Routeur = import.meta.env.MODE === 'essai' ? MemoryRouter : HashRouter;
 const ONGLETS = [
   ['/', 'soleil', "Aujourd'hui"],
   ['/theorie', 'livre', 'Théorie'],
-  ['/formation', 'test', 'Formation'],
-  ['/documents', 'cartes', 'Documents'],
-  ['/histoires', 'bulle', 'Histoires'],
+  ['/referentiel', 'chiffres', 'Référentiel'],
+  ['/learnings', 'idee', 'Learnings'],
+  ['/formation', 'test', 'Questions'],
 ];
 
 function HautDePage() {
@@ -71,6 +73,9 @@ export default function App() {
           <Route path="/documents" element={<Documents />} />
           <Route path="/documents/:id" element={<Document />} />
           <Route path="/documents/:id/test/:combien" element={<EpreuveDocument />} />
+          <Route path="/referentiel" element={<Referentiel />} />
+          <Route path="/learnings" element={<Learnings />} />
+          <Route path="/learnings/:id" element={<Learning />} />
           <Route path="/jeux/:id" element={<Jeu />} />
           <Route path="/methodes/:id" element={<Methode />} />
           <Route path="/histoires" element={<Histoires />} />

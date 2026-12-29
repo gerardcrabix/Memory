@@ -52,7 +52,7 @@ export default function Bibliotheque() {
       {livres.length > 0 && <ul className="livres">{livres.map((l) => <li key={l.id}><span><strong>{l.titre}</strong><span className="discret">{l.auteur}, {fiches.filter((f) => f.livre.id === l.id).length} fiches</span></span>{peut && <button className="danger" onClick={() => retirer(l)} aria-label={`Retirer ${l.titre}`}>Retirer</button>}</li>)}</ul>}
       {peut && (
         <>
-          <p>Claude prépare les fiches à partir de vos PDF et EPUB. Leurs leçons arrivent dans Théorie, leurs questions dans Formation{nuageEtat.connecte ? ', pour tous les membres' : ''}. Pour ouvrir vous-même un PDF ou un EPUB, passez par <Link to="/documents">Documents</Link>.</p>
+          <p>Claude prépare les fiches à partir de vos PDF et EPUB. Leurs leçons arrivent dans Théorie, leurs questions dans Questions{nuageEtat.connecte ? ', pour tous les membres' : ''}. Pour ouvrir vous-même un PDF ou un EPUB, passez par <Link to="/documents">Documents</Link>.</p>
           {!nuageEtat.connecte && <p className="discret">Sans compte connecté, les fiches importées restent sur cet appareil.</p>}
           <label className="bouton plein" htmlFor="fiches">Importer des fiches (JSON)<input id="fiches" className="masque" type="file" multiple accept="application/json,.json" onChange={importer} /></label>
           <p role="status" className="condition">{msg}</p>
