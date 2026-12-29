@@ -2,10 +2,10 @@
 import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useMemoire } from '../Memoire.jsx';
-import { Rangee } from '../composants/Bande.jsx';
+import { Bande, Rangee } from '../composants/Bande.jsx';
 import { confirmer } from '../composants/confirmer.js';
 import { tailler } from '../moteur/eclair.js';
-import { lireLearning, paires } from '../moteur/learnings.js';
+import { DOMAINES, domaineDe, lireLearning, paires } from '../moteur/learnings.js';
 import { DESSINS } from '../donnees/dessins.js';
 import { estJuste, melanger, normaliser } from '../moteur/questions.js';
 import { JEUX } from '../donnees/jeux.js';
@@ -36,7 +36,14 @@ export default function Learnings() {
     <main className="page">
       <h1>Learnings</h1>
       <p>Les méthodes appliquées à des cas concrets : un palais de mémoire, une saynète par date.</p>
-      {L.length > 0 ? <ul className="liste">{L.map((l) => <Rangee key={l.id} vers={`/learnings/${l.id}`} titre={l.titre} sous={`${l.etapes.length} étapes`} bout={score(l)} />)}</ul> : <p className="vide">Aucun learning chargé.</p>}
+      {L.length > 0 ? (
+        <div className="bandes">
+          {DOMAINES.map((d) => {
+            const D = L.filter((l) => domaineDe(l) === d.cle);
+            return D.length > 0 && <Bande key={d.cle} theme={d} L={D} ouverte rendre={(l) => <Rangee key={l.id} vers={`/learnings/${l.id}`} titre={l.titre} sous={`${l.etapes.length} étapes`} bout={score(l)} />} />;
+          })}
+        </div>
+      ) : <p className="vide">Aucun learning chargé.</p>}
       <label className="bouton plein">Charger un learning (JSON)<input id="learning" type="file" multiple className="masque" accept=".json,application/json" onChange={importer} /></label>
       <p role="status" className="condition">{msg}</p>
       <Link to="/histoires">Mes histoires à moi</Link>

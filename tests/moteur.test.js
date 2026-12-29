@@ -1,3 +1,4 @@
+import { domaineDe } from '../src/moteur/learnings.js';
 import { notionDe } from '../src/moteur/notions.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -247,4 +248,12 @@ test('une leçon se range par méthode, quel que soit son livre', () => {
   assert.equal(notionDe({ titre: 'Retenir un prénom' }), 'noms');
   assert.equal(notionDe({ titre: 'Introduction', principe: 'Le sommeil consolide.' }), 'reviser');
   assert.equal(notionDe({ titre: 'Introduction' }), 'autres');
+});
+
+test('un learning se range par domaine', () => {
+  assert.equal(domaineDe({ id: 'valois', titre: 'Valois (1328 à 1589)' }), 'histoire');
+  assert.equal(domaineDe({ id: 'livre-sommets', titre: 'Martinez : les 7 sommets des continents' }), 'geographie');
+  assert.equal(domaineDe({ id: 'livre-pi', titre: 'Martinez : Pi' }), 'nombres');
+  assert.equal(domaineDe({ id: 'livre-nobel', titre: 'Les Prix Nobel français de littérature' }), 'culture');
+  assert.equal(domaineDe({ id: 'x', titre: 'Divers', domaine: 'Géographie' }), 'geographie');
 });

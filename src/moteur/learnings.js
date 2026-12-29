@@ -26,8 +26,25 @@ export function lireLearning(texte) {
     });
     return { nom, lieu: mot(e.lieu, 80) || `Lieu ${i + 1}`, image: mot(e.image), dates };
   });
-  return { id, titre, intro: mot(d.intro), etapes };
+  return { id, titre, intro: mot(d.intro), domaine: mot(d.domaine, 40), etapes };
 }
 
 // Les paires d'une année : 1715 donne 17 et 15.
 export const paires = (annee) => (annee.length === 4 ? [annee.slice(0, 2), annee.slice(2)] : [annee.slice(0, 1).padStart(2, '0'), annee.slice(1)]);
+
+// Les learnings rangés par domaine. Le champ « domaine » du fichier décide, sinon son titre.
+export const DOMAINES = [
+  { cle: 'histoire', id: 'cours', icone: 'livre', nom: 'Histoire', mots: 'histoire|\\brois?\\b|merovingien|carolingien|capetien|valois|bourbon|napoleon|dynast|guerre|revolution|\\bonu\\b|secretaire|president' },
+  { cle: 'geographie', id: 'bases', icone: 'idee', nom: 'Géographie', mots: 'geograph|sommet|montagne|capitale|\\bpays\\b|fleuve|departement|ocean|continent' },
+  { cle: 'culture', id: 'listes', icone: 'liste', nom: 'Littérature et arts', mots: 'litterature|nobel|\\barts?\\b|peint|cinema|musique|roman|poe[ms]' },
+  { cle: 'sciences', id: 'biblio', icone: 'idee', nom: 'Sciences', mots: 'science|element|atome|anatomie|\\bos\\b|muscle|planete|corps' },
+  { cle: 'nombres', id: 'chiffres', icone: 'chiffres', nom: 'Nombres', mots: '\\bpi\\b|decimale|nombre|chiffre' },
+  { cle: 'autres', id: 'livre', icone: 'livre', nom: 'Autres', mots: null },
+];
+const plat = (s) => (s ?? '').normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
+export function domaineDe(l) {
+  const dit = DOMAINES.find((d) => plat(d.nom) === plat(l.domaine) || d.cle === plat(l.domaine));
+  if (dit) return dit.cle;
+  const t = plat(`${l.id} ${l.titre}`);
+  return (DOMAINES.find((d) => d.mots && new RegExp(d.mots).test(t)) ?? DOMAINES.at(-1)).cle;
+}
