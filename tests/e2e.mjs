@@ -122,7 +122,7 @@ try {
   const rois = { type: 'learning', id: 'essai', titre: 'Deux rois', etapes: [{ nom: 'Louis XIV', lieu: 'Le canapé', dates: [{ quand: 'Fin du règne', annee: '1715', saynete: 'Un tank écrase la télé.' }] }] };
   await j.p.locator('#learning').setInputFiles({ name: 'r.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(rois)) });
   await j.p.getByRole('link', { name: /Deux rois/ }).click();
-  await j.p.getByText('Fin du règne').click();
+  await j.p.getByText('(17) + ').waitFor();
   await j.p.getByText('Un tank écrase la télé.').waitFor();
   await cap(j.p, 'learning');
   await bouton(j.p, 'Cacher et me tester').click();

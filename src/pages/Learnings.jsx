@@ -6,7 +6,7 @@ import { Rangee } from '../composants/Bande.jsx';
 import { confirmer } from '../composants/confirmer.js';
 import { tailler } from '../moteur/eclair.js';
 import { lireLearning, paires } from '../moteur/learnings.js';
-import { estJuste, melanger } from '../moteur/questions.js';
+import { estJuste, melanger, normaliser } from '../moteur/questions.js';
 import { JEUX } from '../donnees/jeux.js';
 import * as base from '../donnees/base.js';
 
@@ -28,7 +28,9 @@ export default function Learnings() {
     const r = resultats.filter((x) => x.test === `learning:${l.id}`).sort((a, b) => b.id.localeCompare(a.id))[0];
     return r ? `${r.juste} sur ${r.total}` : 'à découvrir';
   };
-  const L = Object.values(learnings);
+  // Dans l’ordre du temps.
+  const debut = (l) => Number(l.etapes[0].dates[0]?.annee ?? 9999);
+  const L = Object.values(learnings).sort((a, b) => debut(a) - debut(b));
   return (
     <main className="page">
       <h1>Learnings</h1>
@@ -39,6 +41,13 @@ export default function Learnings() {
       <Link to="/histoires">Mes histoires à moi</Link>
     </main>
   );
+}
+
+// L’image du mot choisi dans la saynète, quand un nombre a plusieurs mots.
+function Image({ c, mots }) {
+  const simple = (x) => normaliser(x ?? '');
+  const image = c?.variantes?.find((v) => v.mot && simple(mots).includes(simple(v.mot)))?.image ?? c?.image;
+  return image ? <img className="vignette" src={image} alt="" /> : null;
 }
 
 export function Learning() {
@@ -85,12 +94,12 @@ export function Learning() {
                 <h2>{e.nom}</h2>
                 {e.image && <p>{e.image}</p>}
                 {e.dates.map((d) => (
-                  <details key={d.quand + d.annee}>
-                    <summary><span><strong>{d.annee}</strong> {d.quand}</span></summary>
-                    <div className="deux">{paires(d.annee).map((p, k) => <figure key={k}>{table.get(p)?.image && <img className="vignette" src={table.get(p).image} alt="" />}<figcaption>{p} : {table.get(p)?.verso}</figcaption></figure>)}</div>
-                    {d.mots && <p className="discret">Mots de la saynète : {d.mots}</p>}
+                  <section key={d.quand + d.annee} className="date">
+                    <p><strong>{d.quand} : {d.annee}</strong></p>
+                    <p className="code">{d.mots || paires(d.annee).map((p) => `${table.get(p)?.verso} (${p})`).join(' + ')}</p>
+                    <div className="deux">{paires(d.annee).map((p, k) => <Image key={k} c={table.get(p)} mots={d.mots} />)}</div>
                     <p>{d.saynete}</p>
-                  </details>
+                  </section>
                 ))}
               </li>
             ))}

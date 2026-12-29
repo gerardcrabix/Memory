@@ -61,44 +61,44 @@ const TABLE = `
 45|ROULEAU|R L|Un rouleau à pâtisserie aplatit la voiture du voisin.
 46|RUCHE|R CH|Vous mettez la ruche sur la tête en croyant mettre un casque.
 47|ROCK|R K|Au concert de rock, la guitare explose en confettis.
-48|RAVIN|R V|Le bus s’arrête, deux roues au-dessus du ravin.
-49|ROBE|R B|La robe s’accroche à la porte et se détricote.
+48|RÊVE|R V|Dans votre rêve, le réveil ronfle plus fort que vous.
+49|RAP|R P|Votre banquier annonce votre découvert en rap.
 50|LASSO|L S|Un cow-boy attrape votre valise au lasso à la gare.
-51|LAITUE|L T|Une laitue s’évente avec ses propres feuilles.
+51|LATTE|L T|Une latte du plancher se dresse et vous gifle.
 52|LUNE|L N|La lune tombe dans la piscine et l’éclabousse.
 53|LAMA|L M|Le lama crache sur l’écran de votre téléphone.
-54|LOIR|L R|Un loir ronfle dans la théière.
-55|LILAS|L L|Le lilas pousse dans l’oreille du jardinier.
+54|LIRE|L R|Il veut tellement lire qu’il dévore le livre avec du sel.
+55|LOLO|L L|Une vache verse le lolo directement dans votre chaussure.
 56|LUGE|L J|Une luge dévale l’escalier de l’immeuble.
 57|LAC|L K|On tire la bonde et le lac entier se vide.
 58|LAVE|L V|La lave coule dans l’évier et fait la vaisselle.
 59|LOUPE|L P|Sous la loupe, la fourmi porte une cravate.
 60|CHAISE|CH Z|La chaise recule juste quand vous vous asseyez.
 61|CHÂTEAU|CH T|La marée emporte le château avec le roi dedans.
-62|CHAÎNE|CH N|Un vélo traîne une chaîne d’ancre de bateau.
+62|CHÊNE|CH N|Un chêne éternue et mitraille la ville de glands.
 63|CHAMEAU|CH M|Le chameau boit toute la fontaine à la paille.
-64|CHAR|CH R|Un char romain grille le feu rouge.
-65|CHALET|CH L|Le chalet glisse sur la piste et double les skieurs.
-66|CHOUCHOU|CH CH|Un chouchou à cheveux géant coiffe l’obélisque.
+64|JOUR|J R|Le jour se lève à minuit, en pyjama.
+65|CHÂLE|CH L|Le châle de mamie s’envole et capture un pigeon.
+66|JUGE|J J|Le juge frappe si fort que sa perruque décolle.
 67|CHÈQUE|CH K|Un chèque géant ne passe pas la porte de la banque.
 68|CHEF|CH F|Le chef sale la soupe avec sa toque.
-69|CHAPEAU|CH P|Le lapin tire le magicien de son chapeau.
-70|GAZ|G Z|Gonflé au gaz, votre oncle flotte au plafond.
-71|GÂTEAU|G T|Le gâteau souffle ses bougies lui-même.
-72|CANOË|K N|Un canoë descend les Champs-Élysées sous l’orage.
-73|GOMME|G M|La gomme efface les pieds du professeur.
-74|GARE|G R|Toute la gare part, le train reste à quai.
-75|KOALA|K L|Le koala s’accroche à votre jambe et s’endort.
+69|CHOPE|CH P|Une chope géante déborde et noie le comptoir.
+70|CAISSE|K S|La caisse s’ouvre et mord la main du voleur.
+71|COUTEAU|K T|Un couteau fait des claquettes sur la table.
+72|CANE|K N|La cane et ses petits bloquent l’autoroute.
+73|GAMME|G M|Le piano monte la gamme et ne redescend plus.
+74|CAR|K R|Le car scolaire fait une roue arrière.
+75|COLLE|K L|Vous restez collé à la poignée par la colle.
 76|CAGE|K J|Le dompteur est dans la cage, les lions applaudissent.
-77|COQ|K K|Le coq sonne avec un réveil autour du cou.
-78|CAFÉ|K F|Le café est si fort que la cuillère tient debout.
+77|CAKE|K K|Un cake explose et mitraille des fruits confits.
+78|CAVE|K V|La cave recrache toutes les bouteilles par l’escalier.
 79|CAPE|K P|La cape s’envole sans son super-héros.
-80|FUSÉE|F Z|La fusée décolle avec le linge encore accroché.
-81|PHOTO|F T|Sur la photo, votre grand-père cligne de l’œil.
+80|FOSSE|F S|La fosse avale la pelleteuse qui la creuse.
+81|FOOT|F T|Au foot, le ballon tacle l’arbitre.
 82|VAN|V N|Le van de camping se gare sur la plage, dans l’eau.
-83|FUMÉE|F M|La fumée sort de vos oreilles après le piment.
+83|FEMME|F M|Une femme en armure traverse la boulangerie à cheval.
 84|PHARE|F R|Le phare cherche ses clés avec sa lampe.
-85|VÉLO|V L|Le vélo pédale sur le dos de son cycliste.
+85|FOLLE|F L|La folle danse avec un lampadaire.
 86|VACHE|V CH|La vache fait la queue à la fromagerie.
 87|PHOQUE|F K|Le phoque jongle avec vos œufs.
 88|FÈVE|F V|Vous croquez la fève : la dent reste dans la galette.
