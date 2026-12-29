@@ -100,4 +100,15 @@ export const DESSINS = {
   'BAGUE': '💍',
   'BŒUF': '🐮',
   'POPPY': '🌺',
+  // Mots de l’histoire de Pi (S. Martinez).
+  'TALON': '👠',
+  'PANNEAU': '🪧',
+  'MALLE': '🧳',
+  'VAMPIRE': '🧛',
+  'MINE': '⛏️',
+  'RUCHE': '🐝',
+  'NEIGE': '❄️',
+  'RAME': '🛶',
+  'TAPIS': '🧶',
+  'CADEAU': '🎁',
 };

@@ -54,7 +54,8 @@ function codes(d, table) {
 function Dessin({ c, nombre, mot }) {
   const simple = (x) => normaliser(x ?? '');
   const choisie = c?.variantes?.find((v) => v.image && simple(v.mot) === simple(mot));
-  const image = choisie?.image ?? (c?.variantes?.length ? null : c?.image);
+  // Jamais l’image d’un autre mot : elle induirait en erreur.
+  const image = choisie?.image ?? (!c?.variantes?.length && simple(c?.verso) === simple(mot) ? c.image : null);
   return (
     <figure className="dessin">
       {image ? <img src={image} alt={mot} /> : <span role="img" aria-label={mot}>{DESSINS[mot.split(' ou ')[0]] ?? '❓'}</span>}
