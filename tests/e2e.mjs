@@ -50,6 +50,10 @@ try {
   // Théorie : chaque leçon s'ouvre, sans question notée.
   await p.getByRole('link', { name: 'Théorie' }).click();
   await cap(p, 'theorie');
+  // Par méthode d'abord : les leçons sont rangées par notion, tous livres confondus.
+  await p.getByRole('button', { name: /^2\. Réviser au bon moment/ }).click();
+  await p.getByRole('link', { name: 'Pourquoi on oublie' }).waitFor();
+  await bouton(p, 'Par livre').click();
   await p.getByRole('link', { name: 'Pourquoi on oublie' }).click();
   await bouton(p, 'Retirer les révisions').click();
   assert.equal(await p.getByText('Avec trois révisions').count(), 0);
@@ -205,6 +209,7 @@ try {
   await p.getByText('2 fiches ajoutées').waitFor();
   await cap(p, 'fiches');
   await aller(p, 'theorie');
+  await bouton(p, 'Par livre').click();
   await p.getByRole('button', { name: /^Livre d'essai/ }).click();
   await p.getByRole('link', { name: /La table du petit-déjeuner/ }).click();
   await p.getByRole('heading', { name: 'Exemple : trois capitales' }).waitFor();

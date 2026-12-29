@@ -138,6 +138,7 @@ try {
   await ordi.getByText('2 fiches ajoutées').waitFor();
   await pousser(tel);
   await aller(tel, 'theorie');
+  await bouton(tel, 'Par livre').click();
   await tel.getByRole('button', { name: /^Livre d'essai/ }).waitFor();
 
   // Bruno, sur le même téléphone, après le départ d'Alice.
@@ -152,6 +153,7 @@ try {
 
   // Simple membre : il lit les fiches, sans pouvoir en importer ni en retirer.
   await aller(tel, 'theorie');
+  await bouton(tel, 'Par livre').click();
   await tel.getByRole('button', { name: /^Livre d'essai/ }).waitFor();
   await aller(tel, 'reglages');
   await tel.getByRole('button', { name: /Fiches des livres/ }).waitFor();
@@ -162,6 +164,7 @@ try {
   await ordi.getByText('Livre retiré').waitFor();
   await pousser(tel);
   await aller(tel, 'theorie');
+  await bouton(tel, 'Par livre').click();
   await tel.getByRole('heading', { level: 1, name: 'Théorie' }).waitFor();
   assert.equal(await tel.getByRole('button', { name: /^Livre d'essai/ }).count(), 0);
 

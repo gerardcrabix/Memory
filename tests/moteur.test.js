@@ -1,3 +1,4 @@
+import { notionDe } from '../src/moteur/notions.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -237,4 +238,13 @@ test('learnings et questions à soi : lus, ou refusés en entier', () => {
   for (const faux of [{}, { ...l, id: '../x' }, { ...l, etapes: [] }, { ...l, etapes: [{ nom: 'a', dates: [{ annee: 'mille' }] }] }]) assert.throws(() => lireLearning(JSON.stringify(faux)));
   const q = lireCartes(JSON.stringify({ titre: 'T', questions: [{ question: 'Qui ?', reponses: ['moi'] }] }));
   assert.equal(q.cartes[0].citation, '');
+});
+
+test('une leçon se range par méthode, quel que soit son livre', () => {
+  assert.equal(notionDe({ titre: 'Le palais de la mémoire' }), 'palais');
+  assert.equal(notionDe({ titre: 'La répétition espacée' }), 'reviser');
+  assert.equal(notionDe({ titre: 'Le Major System' }), 'chiffres');
+  assert.equal(notionDe({ titre: 'Retenir un prénom' }), 'noms');
+  assert.equal(notionDe({ titre: 'Introduction', principe: 'Le sommeil consolide.' }), 'reviser');
+  assert.equal(notionDe({ titre: 'Introduction' }), 'autres');
 });
