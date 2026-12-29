@@ -6,6 +6,7 @@ import { Rangee } from '../composants/Bande.jsx';
 import { confirmer } from '../composants/confirmer.js';
 import { tailler } from '../moteur/eclair.js';
 import { lireLearning, paires } from '../moteur/learnings.js';
+import { DESSINS } from '../donnees/dessins.js';
 import { estJuste, melanger, normaliser } from '../moteur/questions.js';
 import { JEUX } from '../donnees/jeux.js';
 import * as base from '../donnees/base.js';
@@ -43,11 +44,23 @@ export default function Learnings() {
   );
 }
 
-// L’image du mot choisi dans la saynète, quand un nombre a plusieurs mots.
-function Image({ c, mots }) {
+// « TANK (17) + TÉLÉ (15) » : le mot écrit dans le learning, sinon celui de la table.
+function codes(d, table) {
+  const ecrits = [...(d.mots ?? '').matchAll(/([^+()]+?)\s*\((\d\d)\)/g)];
+  return paires(d.annee).map((p) => ({ nombre: p, mot: ecrits.find((m) => m[2] === p)?.[1].trim() ?? table.get(p)?.verso ?? '' }));
+}
+
+// Chaque paire de chiffres a toujours son dessin : votre image, sinon un dessin de secours.
+function Dessin({ c, nombre, mot }) {
   const simple = (x) => normaliser(x ?? '');
-  const image = c?.variantes?.find((v) => v.mot && simple(mots).includes(simple(v.mot)))?.image ?? c?.image;
-  return image ? <img className="vignette" src={image} alt="" /> : null;
+  const choisie = c?.variantes?.find((v) => v.image && simple(v.mot) === simple(mot));
+  const image = choisie?.image ?? (c?.variantes?.length ? null : c?.image);
+  return (
+    <figure className="dessin">
+      {image ? <img src={image} alt={mot} /> : <span role="img" aria-label={mot}>{DESSINS[mot.split(' ou ')[0]] ?? '❓'}</span>}
+      <figcaption><strong>{nombre}</strong> {mot}</figcaption>
+    </figure>
+  );
 }
 
 export function Learning() {
@@ -96,8 +109,7 @@ export function Learning() {
                 {e.dates.map((d) => (
                   <section key={d.quand + d.annee} className="date">
                     <p><strong>{d.quand} : {d.annee}</strong></p>
-                    <p className="code">{d.mots || paires(d.annee).map((p) => `${table.get(p)?.verso} (${p})`).join(' + ')}</p>
-                    <div className="deux">{paires(d.annee).map((p, k) => <Image key={k} c={table.get(p)} mots={d.mots} />)}</div>
+                    <div className="deux">{codes(d, table).map((x, k) => <Dessin key={k} c={table.get(x.nombre)} {...x} />)}</div>
                     <p>{d.saynete}</p>
                   </section>
                 ))}
