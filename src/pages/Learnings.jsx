@@ -5,7 +5,7 @@ import { useMemoire } from '../Memoire.jsx';
 import { Bande, Rangee } from '../composants/Bande.jsx';
 import { confirmer } from '../composants/confirmer.js';
 import { tailler } from '../moteur/eclair.js';
-import { DOMAINES, domaineDe, lireLearning, paires } from '../moteur/learnings.js';
+import { DOMAINES, domaineDe, lireLearnings, paires } from '../moteur/learnings.js';
 import { DESSINS } from '../donnees/dessins.js';
 import { estJuste, melanger, normaliser } from '../moteur/questions.js';
 import { JEUX } from '../donnees/jeux.js';
@@ -21,7 +21,7 @@ export default function Learnings() {
     setMsg('');
     try {
       const charge = Date.now();
-      const L = await Promise.all(F.map(async (f) => ({ ...lireLearning(await f.text()), charge })));
+      const L = (await Promise.all(F.map(async (f) => lireLearnings(await f.text())))).flat().map((l) => ({ ...l, charge }));
       if (L.length) await agir(() => base.regler('learnings', { ...learnings, ...Object.fromEntries(L.map((l) => [l.id, l])) }), `${L.length} learning${L.length > 1 ? 's' : ''} chargé${L.length > 1 ? 's' : ''}`);
     } catch (err) {
       setMsg(`Rien n'a été ajouté : ${err.message}.`);

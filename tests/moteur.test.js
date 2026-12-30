@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { JEUX } from '../src/donnees/jeux.js';
 import { METHODES, juste as bonne, niveau, partie } from '../src/moteur/methodes.js';
-import { lireLearning, paires } from '../src/moteur/learnings.js';
+import { lireLearning, lireLearnings, paires } from '../src/moteur/learnings.js';
 import { eclair, questionDeJeu, tailler } from '../src/moteur/eclair.js';
 import { aRevoir, joursAvant, noter, prevoir } from '../src/moteur/revision.js';
 import { poser, composer, estJuste, normaliser } from '../src/moteur/questions.js';
@@ -249,6 +249,14 @@ test('une leçon se range par méthode, quel que soit son livre', () => {
   assert.equal(notionDe({ titre: 'Retenir un prénom' }), 'noms');
   assert.equal(notionDe({ titre: 'Introduction', principe: 'Le sommeil consolide.' }), 'reviser');
   assert.equal(notionDe({ titre: 'Introduction' }), 'autres');
+});
+
+test('plusieurs learnings dans un seul fichier', () => {
+  const l = { type: 'learning', id: 'a', titre: 'A', etapes: [{ nom: 'x' }] };
+  const tout = (L) => JSON.stringify({ type: 'learnings', learnings: L });
+  assert.deepEqual(lireLearnings(tout([l, { ...l, id: 'b' }])).map((x) => x.id), ['a', 'b']);
+  assert.equal(lireLearnings(JSON.stringify(l)).length, 1);
+  for (const faux of [[], [l, l], [l, { ...l, id: '../x' }]]) assert.throws(() => lireLearnings(tout(faux)));
 });
 
 test('un learning se range par domaine', () => {

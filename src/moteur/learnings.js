@@ -3,13 +3,33 @@
 //   "dates": [{ "quand", "annee", "mots", "saynete" }] }] }
 const mot = (x, max = 600) => (typeof x === 'string' ? x.trim().slice(0, max) : '');
 
-export function lireLearning(texte) {
-  let d;
+function lire(texte) {
   try {
-    d = JSON.parse(texte.replace(/^\uFEFF/, '').trim());
+    return JSON.parse(texte.replace(/^\uFEFF/, '').trim());
   } catch {
     throw new Error('ce fichier n’est pas un JSON lisible');
   }
+}
+
+// Un fichier : un learning, ou plusieurs avec { "type": "learnings", "learnings": [...] }.
+export function lireLearnings(texte) {
+  const d = lire(texte);
+  if (d?.type !== 'learnings') return [unLearning(d)];
+  if (!Array.isArray(d.learnings) || !d.learnings.length || d.learnings.length > 200) throw new Error('il faut de 1 à 200 learnings');
+  const L = d.learnings.map((l, i) => {
+    try {
+      return unLearning(l);
+    } catch (e) {
+      throw new Error(`learning ${i + 1} : ${e.message}`);
+    }
+  });
+  if (new Set(L.map((l) => l.id)).size < L.length) throw new Error('deux learnings ont le même identifiant');
+  return L;
+}
+
+export const lireLearning = (texte) => unLearning(lire(texte));
+
+function unLearning(d) {
   if (d?.type !== 'learning') throw new Error('ce fichier n’est pas un learning');
   const id = mot(d.id, 40);
   if (!/^[a-z0-9-]+$/.test(id)) throw new Error('identifiant de learning absent ou invalide');
